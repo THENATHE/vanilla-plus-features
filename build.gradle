@@ -1,0 +1,128 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19.7' }
+
+version = project.mod_version
+group = 'com.thenathe'
+base { archivesName = 'vanilla-plus-features' }
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.4'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.169.2+26.4'
+    // Mod Menu is optional at runtime; its entrypoint only loads when Mod Menu is installed.
+    compileOnly 'com.terraformersmc:modmenu:21.0.0'
+    // Protection and shops keep their data in SQLite, as Vanilla Friendly Protection and Shop did; the driver ships
+    // inside the jar.
+    implementation 'org.xerial:sqlite-jdbc:3.53.1.0'
+    include 'org.xerial:sqlite-jdbc:3.53.1.0'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+    // The armored chestplate icons are mod assets as well, so a client with the mod has them even with the
+    // bundled pack switched off: the server may set them as the item model, and a missing one draws as magenta.
+    from('src/main/resources/resourcepacks/vanilla_plus_features/assets/vanilla_plus_features') {
+        include 'items/**', 'models/item/**', 'textures/item/**'
+        into 'assets/vanilla_plus_features'
+    }
+    // Chalk's models, textures and names too, as Vanilla Chalk shipped them in its jar.
+    from('src/main/resources/resourcepacks/vanilla_plus_features/assets/vanilla_chalk') {
+        into 'assets/vanilla_chalk'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs << '-Xlint:deprecation'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from('LICENSE')
+    from('licenses') { into 'licenses' }
+}
+
+test {
+    useJUnitPlatform()
+    maxHeapSize = '1G'
+}
+
+// The bundled resource pack is also released on its own, so vanilla clients can install it by hand.
+tasks.register('resourcePackZip', Zip) {
+    group = 'build'
+    description = 'Packs the bundled resource pack as a standalone ZIP.'
+    archiveFileName = "vanilla-plus-features-resources-${project.version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    // Fixed timestamps and order keep the SHA-1 stable between identical builds, for server.properties.
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from('src/main/resources/resourcepacks/vanilla_plus_features')
+    from('LICENSE')
+}
+build.dependsOn tasks.named('resourcePackZip')
+
+// Protection and shop checks, kept from Vanilla Friendly Protection and Shop. Each is a plain program that exits
+// with an error when a check fails.
+[
+    claimGeometryTest: ['com.thenathe.vanillaplus.protection.ClaimGeometryTest', 'Claim geometry and access-control checks.'],
+    debugSettingsTest: ['com.thenathe.vanillaplus.protection.config.DebugSettingsTest', 'Temporary debug override checks.'],
+    storageDatabaseTest: ['com.thenathe.vanillaplus.protection.storage.StorageDatabaseTest', 'SQLite persistence, rollback and corrupt-schema checks.'],
+    shopTradeTest: ['com.thenathe.vanillaplus.shop.ShopTradeTest', 'Shop parsing and atomic exchange checks against vanilla containers.'],
+    shopDonationTest: ['com.thenathe.vanillaplus.shop.ShopDonationTest', 'Whole-stack donation and item-component checks.'],
+].each { name, details ->
+    def check = tasks.register(name, JavaExec) {
+        group = 'verification'
+        description = details[1]
+        dependsOn tasks.named('testClasses')
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = details[0]
+        maxHeapSize = '1G'
+    }
+    tasks.named('check') { dependsOn check }
+}
+
+// "More stonecutter recipes" are generated from the game's own recipes and src/recipegen/rules.json each build.
+// The generator stops the build if any recipe of ours would let players gain items, and its report lists the routes
+// vanilla already has and the ones still missing.
+sourceSets {
+    recipegen {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
+def stonecutterData = layout.buildDirectory.dir('generated/stonecutter')
+def stonecutterReport = layout.buildDirectory.file('reports/stonecutter-recipes.txt')
+def generateStonecutterRecipes = tasks.register('generateStonecutterRecipes', JavaExec) {
+    group = 'build'
+    description = 'Generates the stonecutter, recycling and slab recipes and checks them for item gains.'
+    classpath = sourceSets.recipegen.runtimeClasspath
+    mainClass = 'com.thenathe.vanillaplus.recipegen.StonecutterRecipes'
+    maxHeapSize = '512m'
+    def rules = file('src/recipegen/rules.json')
+    inputs.file(rules)
+    inputs.files(sourceSets.recipegen.runtimeClasspath)
+    outputs.dir(stonecutterData)
+    outputs.file(stonecutterReport)
+    args rules.absolutePath, stonecutterData.get().asFile.absolutePath, stonecutterReport.get().asFile.absolutePath
+}
+sourceSets.main.resources.srcDir(files(stonecutterData).builtBy(generateStonecutterRecipes))
+sourceSets.test {
+    compileClasspath += sourceSets.recipegen.output
+    runtimeClasspath += sourceSets.recipegen.output
+}

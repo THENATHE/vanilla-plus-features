@@ -1,0 +1,301 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_post"
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side",
+        "uvlock": true
+      },
+      "when": {
+        "AND": [
+          {
+            "north": "low"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "east": "low|tall"
+              },
+              {
+                "south": "low|tall"
+              },
+              {
+                "west": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "east": "low"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "north": "low|tall"
+              },
+              {
+                "south": "low|tall"
+              },
+              {
+                "west": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "AND": [
+          {
+            "south": "low"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "north": "low|tall"
+              },
+              {
+                "east": "low|tall"
+              },
+              {
+                "west": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "AND": [
+          {
+            "west": "low"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "north": "low|tall"
+              },
+              {
+                "east": "low|tall"
+              },
+              {
+                "south": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side_tall",
+        "uvlock": true
+      },
+      "when": {
+        "AND": [
+          {
+            "north": "tall"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "east": "low|tall"
+              },
+              {
+                "south": "low|tall"
+              },
+              {
+                "west": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side_tall",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "east": "tall"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "north": "low|tall"
+              },
+              {
+                "south": "low|tall"
+              },
+              {
+                "west": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side_tall",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "AND": [
+          {
+            "south": "tall"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "north": "low|tall"
+              },
+              {
+                "east": "low|tall"
+              },
+              {
+                "west": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mossy_stone_brick_wall_side_tall",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "AND": [
+          {
+            "west": "tall"
+          },
+          {
+            "OR": [
+              {
+                "up": "true"
+              },
+              {
+                "north": "low|tall"
+              },
+              {
+                "east": "low|tall"
+              },
+              {
+                "south": "low|tall"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "vanilla_plus_features:block/gravestone"
+      },
+      "when": {
+        "east": "none",
+        "south": "none",
+        "west": "none",
+        "up": "false",
+        "north": "low|tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "vanilla_plus_features:block/gravestone",
+        "y": 90
+      },
+      "when": {
+        "north": "none",
+        "south": "none",
+        "west": "none",
+        "up": "false",
+        "east": "low|tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "vanilla_plus_features:block/gravestone",
+        "y": 180
+      },
+      "when": {
+        "north": "none",
+        "east": "none",
+        "west": "none",
+        "up": "false",
+        "south": "low|tall"
+      }
+    },
+    {
+      "apply": {
+        "model": "vanilla_plus_features:block/gravestone",
+        "y": 270
+      },
+      "when": {
+        "north": "none",
+        "east": "none",
+        "south": "none",
+        "up": "false",
+        "west": "low|tall"
+      }
+    }
+  ]
+}

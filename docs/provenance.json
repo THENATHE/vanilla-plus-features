@@ -1,0 +1,522 @@
+{
+  "mod": "vanilla_plus_features",
+  "version": "1.3.0+26.4",
+  "generated": "2026-12-08",
+  "author_records_checked_on": "2026-10-12",
+  "author_records_source": "https://api.modrinth.com/v2/project/{slug} and /team/{team}/members",
+  "note": "Original projects' licenses describe those projects; they do not relicense this mod's independently written code (MIT). Idea-only features copy no code or assets.",
+  "features": [
+    {
+      "feature": "Drops into Shulker",
+      "original_title": "Drops into Shulker",
+      "modrinth": "https://modrinth.com/mod/drops-into-shulker",
+      "source": "https://github.com/1bacon/drops-into-shulker",
+      "creators": [
+        "1bacon"
+      ],
+      "license": "CC0-1.0",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "idea only; independent implementation carried over from Vanilla++"
+    },
+    {
+      "feature": "Better Beacon Placement",
+      "original_title": "Better Beacon Placement",
+      "modrinth": "https://modrinth.com/mod/better-beacon-placement",
+      "source": "https://github.com/Serilum/Better-Beacon-Placement",
+      "creators": [
+        "Serilum"
+      ],
+      "license": "LicenseRef-All-Rights-Reserved",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "idea only; no code or assets copied"
+    },
+    {
+      "feature": "Better Conduit Placement",
+      "original_title": "Better Conduit Placement",
+      "modrinth": "https://modrinth.com/mod/better-conduit-placement",
+      "source": "https://github.com/Serilum/Better-Conduit-Placement",
+      "creators": [
+        "Serilum"
+      ],
+      "license": "LicenseRef-All-Rights-Reserved",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "idea only; no code or assets copied"
+    },
+    {
+      "feature": "Grind Enchantments",
+      "original_title": "Grind enchantments",
+      "modrinth": "https://modrinth.com/mod/grind-enchantments",
+      "source": "https://code.mschae23.de/mschae23/grind-enchantments",
+      "creators": [
+        "mschae23"
+      ],
+      "license": "GPL-3.0-or-later",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "idea only; no code copied; cost formulas reimplemented with numeric settings"
+    },
+    {
+      "feature": "Netherite Instamine",
+      "original_title": "Netherite Instamine",
+      "modrinth": "https://modrinth.com/datapack/netherite-instamine",
+      "source": "https://github.com/TheLokin/mc-packs",
+      "creators": [
+        "TheLokin"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native attribute modifier replacing the datapack's commands"
+    },
+    {
+      "feature": "No Enderman Grief",
+      "original_title": "No Enderman Grief",
+      "modrinth": "https://modrinth.com/datapack/no-enderman-grief",
+      "source": "https://codeberg.org/jodeks-datapacks/No-Enderman-Grief",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native mixin replacing commands"
+    },
+    {
+      "feature": "Swift Flight",
+      "original_title": "Swift Flight",
+      "modrinth": "https://modrinth.com/datapack/swift-flight",
+      "source": "https://codeberg.org/jodeks-datapacks/Swift-Flight",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "1.2.0 (Modrinth version lJ17PHg5)",
+      "relationship": "enchantment definition, non_treasure tag entry and 32 harness recipes adapted from the MIT data (notice in licenses/swift-flight-LICENSE.txt); speed switch and End City loot native"
+    },
+    {
+      "feature": "Transfer Pet Owner",
+      "original_title": "Transfer Pet Owner",
+      "modrinth": "https://modrinth.com/datapack/transfer-pet-owner",
+      "source": "https://codeberg.org/jodeks-datapacks/Transfer-Pet-Owner",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native"
+    },
+    {
+      "feature": "Call your pet (parrot)",
+      "original_title": "Call Your Parrot",
+      "modrinth": "https://modrinth.com/datapack/call-your-parrot",
+      "source": "https://codeberg.org/jodeks-datapacks/Call-Your-Parrot",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native horn binding and calling"
+    },
+    {
+      "feature": "Call your pet (nautilus)",
+      "original_title": "Call Your Nautilus",
+      "modrinth": "https://modrinth.com/datapack/call-your-nautilus",
+      "source": "https://codeberg.org/jodeks-datapacks/Call-Your-Nautilus",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native horn binding and calling"
+    },
+    {
+      "feature": "Call your pet (horse)",
+      "original_title": "Call Your Horse",
+      "modrinth": "https://modrinth.com/datapack/call-your-horse",
+      "source": "https://codeberg.org/jodeks-datapacks/Call-Your-Horse",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native horn binding and calling"
+    },
+    {
+      "feature": "Call your pet (happy ghast)",
+      "original_title": "Call Your Happy Ghast",
+      "modrinth": "https://modrinth.com/datapack/call-your-happy-ghast",
+      "source": "https://codeberg.org/jodeks-datapacks/Call-Your-Happy-Ghast",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native horn binding and calling"
+    },
+    {
+      "feature": "Call your pet (dog)",
+      "original_title": "Call Your Dog",
+      "modrinth": "https://modrinth.com/datapack/call-your-dog",
+      "source": "https://codeberg.org/jodeks-datapacks/Call-Your-Dog",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native horn binding and calling"
+    },
+    {
+      "feature": "Call your pet (cat)",
+      "original_title": "Call Your Cat",
+      "modrinth": "https://modrinth.com/datapack/call-your-cat",
+      "source": "https://codeberg.org/jodeks-datapacks/Call-Your-Cat",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native horn binding and calling"
+    },
+    {
+      "feature": "Trident All Weather Channeling",
+      "original_title": "Trident All Weather Channeling",
+      "modrinth": "https://modrinth.com/datapack/trident-all-weather-channeling",
+      "source": "https://codeberg.org/jodeks-datapacks/Trident-All-Weather-Channeling",
+      "creators": [
+        "Jodek"
+      ],
+      "license": "MIT",
+      "version_adopted": "behavior as audited 2026-10-12",
+      "relationship": "native"
+    },
+    {
+      "feature": "Amethyst Curse Cleanser",
+      "original_title": "Amethyst Curse Cleanser",
+      "modrinth": null,
+      "source": "https://github.com/THENATHE/amethyst-curse-cleanser",
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "1.0.1+26.3",
+      "relationship": "the author's own code, carried over with an on/off switch"
+    },
+    {
+      "feature": "Vanilla++ suite native features",
+      "original_title": "Vanilla++ Quality of Life Suite",
+      "modrinth": null,
+      "source": "https://github.com/THENATHE/vanilla-plusplus-quality-of-life-suite",
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "1.5.3 source tree (features, pets, pickup packages)",
+      "relationship": "the author's own code, reused without its Fzzy Config and Polymer dependencies"
+    },
+    {
+      "feature": "Armored elytra",
+      "original_title": null,
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "new in 1.0.0",
+      "relationship": "written from a description of the wanted behavior; no code or assets from other armored-elytra mods; the resource pack names vanilla textures, and the wing layer behind the item icons is drawn pixel by pixel in tools/armored_icons.py, not derived from the elytra texture"
+    },
+    {
+      "feature": "Settings screen look (House / Minecraft)",
+      "original_title": null,
+      "modrinth": null,
+      "source": "Minecraft/design-kits (private)",
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "design kit 2026-11-11",
+      "relationship": "styling concept used with the BuildPrint/Sorted developer's verbal permission; rebuilt in this mod's own code with no code, assets or strings from those mods"
+    },
+    {
+      "feature": "Import from Armored Elytra",
+      "original_title": "Armored Elytra",
+      "modrinth": "https://modrinth.com/mod/elytra-armor",
+      "source": "https://github.com/DorkixAzIgazi/armored-elytra",
+      "creators": [
+        "Dorkix"
+      ],
+      "license": "MIT",
+      "version_adopted": "storage format of 1.0.0 to 1.16.0, read 2026-11-14 from the 1.11.0, 1.12.0 and 1.16.0 JARs and the repository",
+      "relationship": "data format only, to convert that mod's saved items; no code or assets copied"
+    },
+    {
+      "feature": "Graves",
+      "original_title": "Graves",
+      "modrinth": "https://modrinth.com/datapack/ly-graves",
+      "source": "https://github.com/lullaby6/data-packs/tree/main/26.3/Graves",
+      "creators": [
+        "lullaby6 (Modrinth: lullaby)"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "version_adopted": "datapack 3.0.1 for 26.3 (Modrinth, published 2026-10-06); source read at commit ccea5be144 (2026-10-13), studied 2026-11-15",
+      "relationship": "idea only: behavior and default options (config/load/options.mcfunction) studied; no code, functions, text or assets copied; native implementation with a wall-block grave, saved data and real commands"
+    },
+    {
+      "feature": "Unbreakable Leads",
+      "original_title": "Strong Leads",
+      "modrinth": "https://modrinth.com/mod/strong-leads",
+      "source": "https://github.com/Kim-Lan/strong-leads",
+      "creators": [
+        "Kim-Lan"
+      ],
+      "license": "LicenseRef-All-Rights-Reserved",
+      "version_adopted": "1.0.0+26.3; public Modrinth description read 2026-11-15",
+      "relationship": "idea only; no code or assets copied; written from the public description"
+    },
+    {
+      "feature": "Time keeps passing",
+      "original_title": "Unloaded Activity",
+      "modrinth": "https://modrinth.com/mod/unloaded-activity",
+      "source": null,
+      "creators": [
+        "Moono (GitHub KeMoonoDev, formerly InZan17)"
+      ],
+      "license": "LGPL-3.0-only",
+      "version_adopted": "public description read 2026-12-08",
+      "relationship": "idea only; no code or assets copied; written from a description of the behavior and the game's own code"
+    },
+    {
+      "feature": "Gravestone model and textures",
+      "original_title": null,
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "new in 1.1.0",
+      "relationship": "drawn pixel by pixel in tools/gravestone.py; the blockstate is vanilla's mossy stone brick wall blockstate with the grave states added"
+    },
+    {
+      "feature": "Chalk",
+      "original_title": "Chalk; Chalk Colorful Addon",
+      "modrinth": "https://modrinth.com/mod/chalk",
+      "source": "https://github.com/DaFuqs/Chalk",
+      "creators": [
+        "mortuusars",
+        "DaFuqs"
+      ],
+      "license": "MIT",
+      "version_adopted": "Chalk 3.2.0+26.3, through Vanilla Chalk 1.1.0+26.4",
+      "relationship": "carried over from the author's Vanilla Chalk (All Rights Reserved, licenses/vanilla-chalk-LICENSE.txt), which reimplemented Chalk's behavior; no code or artwork from Chalk or the addon is included; their MIT notices are in licenses/"
+    },
+    {
+      "feature": "Protection fields and shops",
+      "original_title": "PreciousStones",
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "Vanilla Friendly Protection and Shop 0.5.3+26.3, ported to 26.4",
+      "relationship": "the author's own code, carried over; protection fields written from the public behavior documentation of the PreciousStones Bukkit plugin, which publishes no license; no code, text, artwork or configuration copied"
+    },
+    {
+      "feature": "Hopper modules",
+      "original_title": "Hopper Gadgetry",
+      "modrinth": "https://modrinth.com/mod/hopper-gadgetry",
+      "source": null,
+      "creators": [
+        "Fuzs"
+      ],
+      "license": "MPL-2.0",
+      "version_adopted": "public Modrinth page, licence as recorded in the feature spec on 2026-12-08",
+      "relationship": "idea only (Idea by Fuzs): the general idea of a hopper that collects only chosen items; modules in ordinary hoppers are this mod's own design; no code or assets copied; module icons drawn in tools/hopper_modules.py"
+    },
+    {
+      "feature": "More stonecutter recipes",
+      "original_title": "OmniCut",
+      "modrinth": "https://modrinth.com/datapack/omnicut-better-wood-stone-cutter",
+      "source": null,
+      "creators": [
+        "MeeniMC"
+      ],
+      "license": "CC-BY-NC-SA-4.0",
+      "version_adopted": "public Modrinth page, licence as recorded in the feature spec on 2026-12-08",
+      "relationship": "idea only (Idea by MeeniMC); every recipe is generated at build time from vanilla's recipes and this mod's rules file (src/recipegen); none of OmniCut's recipe files or prices copied"
+    },
+    {
+      "feature": "Fast leaf decay",
+      "original_title": "Leaves Be Gone",
+      "modrinth": "https://modrinth.com/mod/leaves-be-gone",
+      "source": null,
+      "creators": [
+        "Fuzs"
+      ],
+      "license": "MPL-2.0",
+      "version_adopted": "public Modrinth page, licence as recorded in the feature spec on 2026-12-08",
+      "relationship": "idea only (Idea by Fuzs); no code copied"
+    },
+    {
+      "feature": "Tree felling",
+      "original_title": null,
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "new, unreleased",
+      "relationship": "own design; behavior surveyed from the public pages of FallingTree (Rakambda, LGPL-3.0-only), Tree Harvester (Serilum, All Rights Reserved), HT's TreeChop (hammertater, MIT), Timber (o-Peepo, All Rights Reserved) and Tree Capitator (SJAR, MIT); no code from any of them"
+    },
+    {
+      "feature": "Villager inventories",
+      "original_title": "VillagerViewer",
+      "modrinth": "https://modrinth.com/mod/villagerviewer",
+      "source": null,
+      "creators": [
+        "Quackster (Modrinth: PtolemaicQueen)"
+      ],
+      "license": "GPL-3.0-or-later",
+      "version_adopted": "public description as summarized in the 2026-12 rebuild specs",
+      "relationship": "idea only; no code, assets or layout; the server screen is vanilla's one-row chest and the client screen is this mod's own layout"
+    },
+    {
+      "feature": "Bulk trading",
+      "original_title": "Fast Trading; SpeedTrading",
+      "modrinth": "https://modrinth.com/mod/fast-trading",
+      "source": null,
+      "creators": [
+        "bendy1234",
+        "ModsByLeo"
+      ],
+      "license": "MIT",
+      "version_adopted": "public description as summarized in the 2026-12 rebuild specs",
+      "relationship": "idea only; no code; builds on vanilla's own shift-click on a trade result"
+    },
+    {
+      "feature": "Mob counts per category",
+      "original_title": "Fabric per player spawns; Proper Mobcap Modifier",
+      "modrinth": "https://modrinth.com/mod/fabric-per-player-spawns",
+      "source": null,
+      "creators": [
+        "vlad2305m (from LambdaCraft's version, a port of Paper's per-player mob spawning patch)"
+      ],
+      "license": "GPL-3.0-only (Fabric per player spawns); MIT (Proper Mobcap Modifier)",
+      "version_adopted": "public descriptions as summarized in the 2026-12 rebuild specs",
+      "relationship": "idea only; no code; built on vanilla 26.4's own per-player check"
+    },
+    {
+      "feature": "Clearable outposts",
+      "original_title": "Depillage",
+      "modrinth": "https://modrinth.com/mod/depillage",
+      "source": null,
+      "creators": [
+        "pajic (GitHub: pajicadvance)"
+      ],
+      "license": "MIT",
+      "version_adopted": "public description as summarized in the 2026-12 rebuild specs",
+      "relationship": "idea only; no code; no import of that mod's progress"
+    },
+    {
+      "feature": "Harder mobs",
+      "original_title": null,
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "new, unreleased",
+      "relationship": "own design, from the author's 2026-12-08 list; elites follow vanilla's own leader zombies and the gear follows vanilla's mob equipment rules; no other mod's code or data"
+    },
+    {
+      "feature": "Pet collars",
+      "original_title": null,
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "new, unreleased",
+      "relationship": "own design, the author's own idea, 2026-11-22; no other mod named as its source; the collar icon is drawn by tools/pet_collar.py"
+    },
+    {
+      "feature": "Healthier pets",
+      "original_title": null,
+      "modrinth": null,
+      "source": null,
+      "creators": [
+        "THENATHE"
+      ],
+      "license": "MIT",
+      "version_adopted": "new, unreleased",
+      "relationship": "own design, the author's own idea, 2026-11-22; no other mod named as its source"
+    },
+    {
+      "feature": "Roomier advancements",
+      "original_title": "Better Advancements",
+      "modrinth": "https://modrinth.com/mod/better-advancements",
+      "source": null,
+      "creators": [
+        "way2muchnoise"
+      ],
+      "license": "LicenseRef-Dont-Be-a-Jerk",
+      "version_adopted": "public description read 2026-12-08",
+      "relationship": "idea only; no code, textures or layout copied"
+    },
+    {
+      "feature": "Compact bars",
+      "original_title": "Overflowing Bars",
+      "modrinth": "https://modrinth.com/mod/overflowing-bars",
+      "source": null,
+      "creators": [
+        "Fuzs",
+        "LocusWay",
+        "Vazkii",
+        "cadaverous_queen",
+        "mDiyo"
+      ],
+      "license": "MPL-2.0 (page text says All rights reserved)",
+      "version_adopted": "public description read 2026-12-08",
+      "relationship": "idea only; layer heart and toughness sprites drawn in tools/hud_icons.py; the original's page credits LocusWay, Vazkii, cadaverous_queen and mDiyo for parts of the idea"
+    },
+    {
+      "feature": "Riding keeps your bars",
+      "original_title": "Leave My Bars Alone",
+      "modrinth": "https://modrinth.com/mod/leave-my-bars-alone",
+      "source": null,
+      "creators": [
+        "Fuzs",
+        "DouweKoopmans"
+      ],
+      "license": "MPL-2.0 (page text says All rights reserved)",
+      "version_adopted": "public description read 2026-12-08",
+      "relationship": "idea only; the original was inspired by DouweKoopmans' Better Horse Hud"
+    },
+    {
+      "feature": "Roomier stonecutter",
+      "original_title": "Stonecutting Upgrade",
+      "modrinth": "https://modrinth.com/mod/stonecutting-upgrade",
+      "source": null,
+      "creators": [
+        "Fuzs",
+        "weirdbrackets"
+      ],
+      "license": "MPL-2.0 (page text says All rights reserved)",
+      "version_adopted": "public description read 2026-12-08",
+      "relationship": "idea only; the original was inspired by weirdbrackets' Portable Stonecutter; the widened background is cut from vanilla's own stonecutter texture at run time"
+    },
+    {
+      "feature": "Riding through leaves",
+      "original_title": "Leaf Me Alone",
+      "modrinth": "https://modrinth.com/mod/leaf-me-alone",
+      "source": null,
+      "creators": [
+        "Nord_Act"
+      ],
+      "license": "MIT",
+      "version_adopted": "public description read 2026-12-08",
+      "relationship": "idea only"
+    }
+  ]
+}

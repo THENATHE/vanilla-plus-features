@@ -1,0 +1,44 @@
+{
+    "wood": {
+        "stick": "minecraft:stick",
+        "stick_value": "1/2",
+        "price_overrides": {
+            "_stairs": "1",
+            "_slab": "1/2"
+        },
+        "deny": [],
+        "recycle_to_sticks": ["_fence", "_fence_gate"]
+    },
+    "copper": {
+        "unit_values": {
+            "minecraft:copper_ingot": "1",
+            "minecraft:copper_nugget": "1/9"
+        },
+        "block_value": "9",
+        "variants": {
+            "minecraft:copper_block": "",
+            "minecraft:exposed_copper": "exposed_",
+            "minecraft:weathered_copper": "weathered_",
+            "minecraft:oxidized_copper": "oxidized_",
+            "minecraft:waxed_copper_block": "waxed_",
+            "minecraft:waxed_exposed_copper": "waxed_exposed_",
+            "minecraft:waxed_weathered_copper": "waxed_weathered_",
+            "minecraft:waxed_oxidized_copper": "waxed_oxidized_"
+        },
+        "products": [
+            "minecraft:copper_door",
+            "minecraft:copper_trapdoor",
+            "minecraft:copper_bars",
+            "minecraft:copper_chain",
+            "minecraft:lightning_rod"
+        ]
+    },
+    "stone": {
+        "deny": [
+            "minecraft:stone_pressure_plate",
+            "minecraft:polished_blackstone_pressure_plate"
+        ],
+        "crafted_shapes": ["_button", "_pressure_plate"]
+    },
+    "max_count": 64
+}

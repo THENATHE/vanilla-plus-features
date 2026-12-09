@@ -1,0 +1,43 @@
+{
+    "schemaVersion": 1,
+    "id": "vanilla_plus_features",
+    "version": "${version}",
+    "name": "Vanilla+ Features",
+    "description": "Quality-of-life features that work with vanilla clients: open shulker boxes and ender chests from your inventory, armored elytra, graves, unbreakable leads, chalk marks, protection fields, sign shops and chest locks, better beacon and conduit building, grindstone enchantment extraction, pet calls and more. Every feature can be switched off. Replaces the standalone Vanilla Chalk and Vanilla Friendly Protection and Shop mods: remove them before installing.",
+    "authors": ["THENATHE"],
+    "contributors": [
+        "Feature ideas and original projects: 1bacon (Drops into Shulker), Serilum (Better Beacon/Conduit Placement), mschae23 (Grind Enchantments), TheLokin (Netherite Instamine), Jodek (No Enderman Grief, Swift Flight, Transfer Pet Owner, Call Your Pet, Trident All Weather Channeling), lullaby6 (Graves), Kim-Lan (Strong Leads), Quackster (VillagerViewer), bendy1234 and ModsByLeo (Fast Trading, SpeedTrading), vlad2305m (Fabric per player spawns, Proper Mobcap Modifier), pajic (Depillage), Fuzs (Hopper Gadgetry, Leaves Be Gone, Overflowing Bars, Leave My Bars Alone, Stonecutting Upgrade), MeeniMC (OmniCut), way2muchnoise (Better Advancements), Nord_Act (Leaf Me Alone), Moono (Unloaded Activity)",
+        "Chalk gameplay reimplemented from Chalk by mortuusars and DaFuqs (contributors MCLegoMan, Pint\u00e9r G\u00e1bor) and the Chalk Colorful Addon by DaFuqs; see licenses/ and docs/provenance.json",
+        "Protection fields independently implemented from the public behavior documentation of the PreciousStones Bukkit plugin; no code or assets copied"
+    ],
+    "license": ["MIT", "LicenseRef-All-Rights-Reserved"],
+    "icon": "assets/vanilla_plus_features/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["com.thenathe.vanillaplus.VanillaPlusFeatures"],
+        "client": ["com.thenathe.vanillaplus.client.VanillaPlusClient"],
+        "modmenu": ["com.thenathe.vanillaplus.client.VanillaPlusModMenu"]
+    },
+    "mixins": [
+        "vanilla_plus_features.mixins.json",
+        {
+            "config": "vanilla_plus_features.client.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "fabric-api": ">=0.169.2",
+        "minecraft": ">=26.4 <26.5",
+        "java": ">=25"
+    },
+    "suggests": {
+        "modmenu": "*"
+    },
+    "breaks": {
+        "vpp_mod_suite": "*",
+        "vanilla_chalk": "*",
+        "preciousstones": "*",
+        "chalk": "*"
+    }
+}

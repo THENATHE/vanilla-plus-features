@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "vanilla_chalk:item/glow_chalk",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16383998
+      }
+    ]
+  }
+}

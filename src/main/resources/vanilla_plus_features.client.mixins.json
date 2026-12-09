@@ -1,0 +1,26 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.thenathe.vanillaplus.client.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "client": [
+        "AbstractContainerScreenAccessor",
+        "AdvancementTabAccessor",
+        "AdvancementTabMixin",
+        "AdvancementTabTypeMixin",
+        "AdvancementWidgetAccessor",
+        "AdvancementWidgetMixin",
+        "AdvancementsScreenMixin",
+        "CreativeModeInventoryScreenMixin",
+        "CreativeModeTabsAccessor",
+        "HudAccessor",
+        "HudBarsMixin",
+        "SlotWidgetMixin",
+        "StonecutterMenuMixin",
+        "StonecutterScreenMixin",
+        "villagerinventory.MenuScreensMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

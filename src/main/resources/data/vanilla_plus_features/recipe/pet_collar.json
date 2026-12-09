@@ -1,0 +1,44 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanilla_plus_features:pet_collars_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:string",
+    "L": "minecraft:leather",
+    "N": "#minecraft:metal_nuggets"
+  },
+  "pattern": [
+    " S ",
+    "L L",
+    " N "
+  ],
+  "result": {
+    "id": "minecraft:name_tag",
+    "components": {
+      "minecraft:item_name": {
+        "translate": "item.vanilla_plus_features.pet_collar",
+        "fallback": "Pet Collar"
+      },
+      "minecraft:custom_model_data": {
+        "strings": [
+          "vanilla_plus_features:pet_collar"
+        ]
+      },
+      "minecraft:lore": [
+        {
+          "translate": "item.vanilla_plus_features.pet_collar.lore",
+          "fallback": "Put it on a tamed animal of yours",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:custom_data": {
+        "vanilla_plus_features:pet_collar": {}
+      }
+    }
+  }
+}

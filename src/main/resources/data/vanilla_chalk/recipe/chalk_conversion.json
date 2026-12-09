@@ -1,0 +1,9 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanilla_plus_features:feature_enabled",
+      "feature": "chalk"
+    }
+  ],
+  "type": "vanilla_chalk:chalk_conversion"
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vanilla_plus_features:item/armored_elytra_wings",
+    "layer1": "minecraft:item/leather_chestplate",
+    "layer2": "minecraft:item/leather_chestplate_overlay",
+    "layer3": "minecraft:trims/items/chestplate_trim_copper"
+  }
+}

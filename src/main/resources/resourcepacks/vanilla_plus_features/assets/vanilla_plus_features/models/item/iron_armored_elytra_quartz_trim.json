@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vanilla_plus_features:item/armored_elytra_wings",
+    "layer1": "minecraft:item/iron_chestplate",
+    "layer2": "minecraft:trims/items/chestplate_trim_quartz"
+  }
+}

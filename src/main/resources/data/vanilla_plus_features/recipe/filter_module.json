@@ -1,0 +1,57 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanilla_plus_features:settings",
+      "settings": [
+        "hopperModules"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "vanilla_plus_features:hopper_module",
+  "ingredients": [
+    "minecraft:gold_nugget",
+    "minecraft:gold_nugget",
+    "minecraft:redstone",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "minecraft:bordure_indented_banner_pattern",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "vanilla_plus_features:hopper_module": {
+          "kind": "filter",
+          "version": 1
+        }
+      },
+      "!minecraft:provides_banner_patterns": {},
+      "minecraft:max_stack_size": 16,
+      "minecraft:item_name": {
+        "translate": "item.vanilla_plus_features.filter_module",
+        "fallback": "Filter Module"
+      },
+      "minecraft:lore": [
+        {
+          "translate": "item.vanilla_plus_features.filter_module.lore.1",
+          "fallback": "Hopper slot 4: only items matching the",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "translate": "item.vanilla_plus_features.filter_module.lore.2",
+          "fallback": "one in slot 5 may enter the hopper",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:custom_model_data": {
+        "strings": [
+          "vanilla_plus_features:filter_module"
+        ]
+      }
+    }
+  }
+}

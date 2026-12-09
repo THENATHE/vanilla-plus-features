@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vanilla_plus_features:item/pet_collar_strap",
+    "layer1": "vanilla_plus_features:item/pet_collar_buckle"
+  }
+}

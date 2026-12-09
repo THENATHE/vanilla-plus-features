@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vanilla_chalk:item/chalk",
+    "layer1": "vanilla_chalk:item/glow_chalk_sparkles"
+  }
+}

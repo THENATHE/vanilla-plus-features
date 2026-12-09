@@ -1,0 +1,36 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanilla_plus_features:feature_enabled",
+      "feature": "chalk"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "vanilla_chalk:chalk",
+  "ingredients": [
+    "minecraft:calcite",
+    "minecraft:calcite",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "minecraft:flower_banner_pattern",
+    "components": {
+      "minecraft:item_model": "vanilla_chalk:blue_chalk",
+      "minecraft:item_name": {
+        "translate": "item.vanilla_chalk.blue_chalk",
+        "fallback": "Blue Chalk"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:max_damage": 64,
+      "minecraft:damage": 0,
+      "minecraft:custom_data": {
+        "vanilla_chalk": {
+          "color": "blue",
+          "glow": false
+        }
+      },
+      "!minecraft:provides_banner_patterns": {}
+    }
+  }
+}
