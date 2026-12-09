@@ -22,7 +22,7 @@ Vanilla Chalk and Vanilla Friendly Protection and Shop are now part of this mod,
   - Serve this release's resource pack instead of the Vanilla Chalk pack or the "merged with Vanilla Chalk" pack; it has chalk's files under the same paths. A player who still has the old chalk pack sees no conflict.
   - A server that updates from Vanilla+ Features alone gets chalk recipes and claims (sneak-placing a diamond block) switched on; switch them off on the settings screen if they aren't wanted.
 - **Ported to 26.4 in the protection code:** 26.4 removed `SharedSuggestionProvider` and only accepts command requirements and argument types it can send to clients, so the commands use Minecraft's own argument types, server-side suggestions and Fabric permission predicates. All 19 of its mixins applied unchanged.
-- **Licenses.** The chalk code and art came from Vanilla Chalk, released All Rights Reserved; its notice is in `licenses/vanilla-chalk-LICENSE.txt`, with Chalk's and the Colorful Addon's MIT notices beside it. The rest of the mod stays MIT. `fabric.mod.json` lists both.
+- **Licenses.** The chalk code and art came from Vanilla Chalk, which carried an All Rights Reserved placeholder at the time of this release (withdrawn since: see Unreleased above). Chalk's and the Colorful Addon's MIT notices are in `licenses/`. The rest of the mod is MIT. This version's `fabric.mod.json` lists both.
 
 **New on the server** (all of them work for players without the mod)
 
