@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Saves a collared pet as it dies, before anything drops. The saved pet keeps its equipment, inventory and experience,
+ * Saves a pet that leaves a collar as it dies, before anything drops. The saved pet keeps its equipment, inventory and experience,
  * so its death drops nothing: dropping them too would copy them when the pet comes back.
  */
 @Mixin(LivingEntity.class)

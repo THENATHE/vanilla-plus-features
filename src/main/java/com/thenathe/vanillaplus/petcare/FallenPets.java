@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Every collared pet that died and hasn't come back yet, in the overworld's saved data
+ * Every pet that died leaving a collar and hasn't come back yet, in the overworld's saved data
  * ({@code data/vanilla_plus_features/pet_collars.dat}). Records stay there until a collar brings the pet back, with
  * the feature switched off as well, so no pet is ever lost by switching it off and on again.
  */
@@ -41,6 +42,8 @@ public final class FallenPets extends SavedData {
             Identifier.fromNamespaceAndPath("vanilla_plus_features", "pet_collars"), FallenPets::new, CODEC, null);
 
     private final Map<Integer, FallenPet> byId = new LinkedHashMap<>();
+    /** The record of each pet by the pet's UUID, so a death can find an earlier record without a search. */
+    private final Map<UUID, Integer> byPet = new HashMap<>();
     /** Entries that couldn't be read. They are logged once and saved back exactly as they were. */
     private final List<CompoundTag> unreadable = new ArrayList<>();
     private int nextId = 1;
@@ -55,6 +58,7 @@ public final class FallenPets extends SavedData {
             if (read.result().isPresent()) {
                 FallenPet pet = read.result().get();
                 byId.put(pet.id(), pet);
+                byPet.put(pet.pet(), pet.id());
                 nextId = Math.max(nextId, pet.id() + 1);
             } else {
                 unreadable.add(entry);
@@ -100,9 +104,27 @@ public final class FallenPets extends SavedData {
         return owned;
     }
 
+    public @Nullable FallenPet forPet(UUID pet) {
+        Integer id = byPet.get(pet);
+        return id == null ? null : byId.get(id);
+    }
+
     public void put(FallenPet pet) {
         byId.put(pet.id(), pet);
+        byPet.put(pet.pet(), pet.id());
         setDirty();
+    }
+
+    /**
+     * Keeps a pet that just died and returns its record, numbered. A pet that is still waiting can only die again by
+     * some trick that copied it; it then keeps its number, the newer death replaces the older one, and the older
+     * collar stops working as a replaced one does, so one pet never has two collars that work.
+     */
+    public FallenPet recordDeath(FallenPet died) {
+        FallenPet earlier = forPet(died.pet());
+        FallenPet recorded = earlier == null ? died.numbered(takeNextId(), 1) : died.numbered(earlier.id(), earlier.copy() + 1);
+        put(recorded);
+        return recorded;
     }
 
     /** Removes the record and says whether it was still there, so two collars can never both bring the pet back. */
@@ -110,6 +132,7 @@ public final class FallenPets extends SavedData {
         if (byId.remove(pet.id()) == null) {
             return false;
         }
+        byPet.remove(pet.pet(), pet.id());
         setDirty();
         return true;
     }

@@ -269,6 +269,7 @@ public final class VanillaPlusSettings {
     private static void petCareRows(SettingsPage page, ServerConfig server, ServerConfig defaults) {
         page.caption("pet_collars")
                 .add(toggle("pet_collars", defaults.petCollars, () -> server.petCollars, value -> server.petCollars = value))
+                .add(toggle("every_pet_leaves_collar", defaults.everyPetLeavesCollar, () -> server.everyPetLeavesCollar, value -> server.everyPetLeavesCollar = value))
                 .caption("healthier_pets")
                 .add(toggle("healthier_pets", defaults.healthierPets, () -> server.healthierPets, value -> server.healthierPets = value))
                 .add(percent("pet_health_bonus", defaults.petHealthBonus, 0, 300, 5, () -> server.petHealthBonus, value -> server.petHealthBonus = value))

@@ -1,6 +1,9 @@
 package com.thenathe.vanillaplus.petcare;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
@@ -41,5 +44,66 @@ class FallenPetTest {
         assertEquals(CollarItems.DEFAULT_COLOUR, CollarItems.collarColour(wolf));
         wolf.putByte("CollarColor", (byte) 11);
         assertEquals(0x3C44AA, CollarItems.collarColour(wolf));
+    }
+
+    private static FallenPet died(UUID owner, UUID pet, String name) {
+        return new FallenPet(0, 0, owner, pet, Identifier.withDefaultNamespace("wolf"), name,
+                Identifier.withDefaultNamespace("overworld"), BlockPos.ZERO, 0, 4800, new CompoundTag(), true, true);
+    }
+
+    @Test
+    void eachDeathGetsItsOwnNumberAndOneWorkingCollar() {
+        FallenPets fallenPets = new FallenPets();
+        UUID owner = UUID.randomUUID();
+        FallenPet rex = fallenPets.recordDeath(died(owner, UUID.randomUUID(), "Rex"));
+        FallenPet tom = fallenPets.recordDeath(died(owner, UUID.randomUUID(), "Tom"));
+        assertNotEquals(rex.id(), tom.id());
+        assertEquals(1, rex.copy());
+        assertEquals(1, tom.copy());
+        assertEquals(2, fallenPets.ownedBy(owner).size());
+    }
+
+    @Test
+    void aPetThatDiesTwiceKeepsOneRecordAndOnlyTheNewestCollarWorks() {
+        FallenPets fallenPets = new FallenPets();
+        UUID pet = UUID.randomUUID();
+        FallenPet first = fallenPets.recordDeath(died(UUID.randomUUID(), pet, "Rex"));
+        FallenPet second = fallenPets.recordDeath(died(UUID.randomUUID(), pet, "Rex"));
+
+        assertEquals(first.id(), second.id());
+        assertEquals(first.copy() + 1, second.copy(), "the first collar's copy no longer matches, so it is refused");
+        assertEquals(1, fallenPets.all().size());
+        assertEquals(second, fallenPets.forPet(pet));
+        assertTrue(fallenPets.ownedBy(first.owner()).isEmpty(), "the older death no longer counts for anyone");
+    }
+
+    @Test
+    void aPetBroughtBackAndDyingAgainGetsAFreshCollar() {
+        FallenPets fallenPets = new FallenPets();
+        UUID pet = UUID.randomUUID();
+        FallenPet first = fallenPets.recordDeath(died(UUID.randomUUID(), pet, "Rex"));
+        assertTrue(fallenPets.remove(first));
+        assertFalse(fallenPets.remove(first), "a record is removed only once, so a pet comes back only once");
+        assertNull(fallenPets.forPet(pet));
+
+        FallenPet again = fallenPets.recordDeath(died(first.owner(), pet, "Rex"));
+        assertNotEquals(first.id(), again.id(), "the old collar points at a record that is gone");
+        assertEquals(1, again.copy());
+        assertEquals(again, fallenPets.get(again.id()));
+    }
+
+    @Test
+    void recordsFoundByPetAfterSavingAndLoading() {
+        FallenPets fallenPets = new FallenPets();
+        UUID pet = UUID.randomUUID();
+        FallenPet first = fallenPets.recordDeath(died(UUID.randomUUID(), pet, "Rex"));
+
+        Tag saved = FallenPets.CODEC.encodeStart(NbtOps.INSTANCE, fallenPets).getOrThrow();
+        FallenPets loaded = FallenPets.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow();
+        assertEquals(first, loaded.forPet(pet));
+        FallenPet second = loaded.recordDeath(died(first.owner(), pet, "Rex"));
+        assertEquals(first.id(), second.id());
+        FallenPet other = loaded.recordDeath(died(first.owner(), UUID.randomUUID(), "Tom"));
+        assertTrue(other.id() > first.id(), "numbers keep counting after loading");
     }
 }

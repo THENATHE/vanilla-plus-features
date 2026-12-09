@@ -60,13 +60,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Pet collars. A collar put on a tamed animal brings it back after it dies: the pet leaves its collar where it fell,
- * and the collar used on a charged respawn anchor in the Nether spends one charge and brings the pet back beside the
- * anchor, whole and at full health.
+ * Pet collars. A tamed pet that dies leaves a collar where it fell, and the collar used on a charged respawn anchor in
+ * the Nether spends one charge and brings the pet back beside the anchor, whole and at full health. Every tamed pet
+ * with an owner leaves one; with "every tamed pet leaves a collar" switched off, only pets wearing a crafted collar do.
  *
- * <p>Wearing a collar is an entity tag on the pet. A dying collared pet is saved, exactly as it was, in the server's
- * saved data ({@link FallenPets}); its armour, saddle, chest and everything it carried stay with it instead of
- * dropping, and it drops no loot or experience. The collar only points at that record, and the record is removed
+ * <p>Wearing a collar is an entity tag on the pet. A dying pet that leaves a collar is saved, exactly as it was, in the
+ * server's saved data ({@link FallenPets}); its armour, saddle, chest and everything it carried stay with it instead
+ * of dropping, and it drops no loot or experience. The collar only points at that record, and the record is removed
  * before the pet comes back, so no collar, copy or replacement can bring a pet back twice, and a lost collar loses
  * nothing: {@code /collar replace} makes a new one.
  */
@@ -143,8 +143,13 @@ public final class PetCollars {
         entity.addTag(COLLAR_TAG);
         held.consume(1, player);
         level.playSound(null, entity, SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.NEUTRAL, 1, 1);
-        tell(serverPlayer, message("put_on", "%s now wears a collar. If it dies, use the collar it leaves on a charged respawn anchor in the Nether.",
-                entity.getName()));
+        if (ServerConfig.get().everyPetLeavesCollar) {
+            tell(serverPlayer, message("put_on_every_pet", "%s now wears a collar, so it leaves one when it dies even if this server stops giving every pet a collar.",
+                    entity.getName()));
+        } else {
+            tell(serverPlayer, message("put_on", "%s now wears a collar. If it dies, use the collar it leaves on a charged respawn anchor in the Nether.",
+                    entity.getName()));
+        }
         return InteractionResult.SUCCESS;
     }
 
@@ -159,38 +164,43 @@ public final class PetCollars {
     // ---- dying ---------------------------------------------------------------------------------
 
     /**
-     * Called as a living entity dies, before anything drops. A collared pet is saved with everything it carries and
-     * leaves its collar; the return value tells the caller to drop nothing else. With the feature off, a collared
-     * pet dies as in vanilla and its collar drops as a blank one, so the collar is never lost.
+     * Called as a living entity dies, before anything drops. A pet that leaves a collar (every tamed pet with an owner,
+     * or with "every tamed pet leaves a collar" off only one wearing a collar) is saved with everything it carries and
+     * leaves its collar; the return value tells the caller to drop nothing else. With the feature off, a collared pet
+     * dies as in vanilla and its collar drops as a blank one, so the collar is never lost.
      */
     public static boolean saveDyingPet(LivingEntity entity) {
-        if (!entity.entityTags().contains(COLLAR_TAG) || !(entity.level() instanceof ServerLevel level)) {
+        if (!(entity.level() instanceof ServerLevel level)) {
             return false;
         }
-        UUID owner = TamedPets.owner(entity);
-        if (!ServerConfig.get().petCollars || !TamedPets.isPet(entity) || owner == null) {
-            entity.removeTag(COLLAR_TAG);
-            entity.spawnAtLocation(level, CollarItems.blank());
+        boolean wearsCollar = entity.entityTags().contains(COLLAR_TAG);
+        if (!wearsCollar && !TamedPets.canBePet(entity)) {
             return false;
         }
-        CompoundTag snapshot = snapshot(entity);
+        CollarOnDeath outcome = CollarOnDeath.decide(ServerConfig.get(), wearsCollar, TamedPets.isPet(entity));
+        CompoundTag snapshot = outcome == CollarOnDeath.SAVED ? snapshot(entity) : null;
         if (snapshot == null) {
-            LOGGER.error("Couldn't save the collared pet {} as it died; it dies as usual and drops a blank collar.", entity);
-            entity.removeTag(COLLAR_TAG);
-            entity.spawnAtLocation(level, CollarItems.blank());
+            if (outcome == CollarOnDeath.SAVED) {
+                LOGGER.error("Couldn't save the pet {} as it died; it dies as usual, and a collar it wore drops as a blank one.", entity);
+            }
+            // A crafted collar it wore is never lost, whatever happens to the pet.
+            if (wearsCollar) {
+                entity.removeTag(COLLAR_TAG);
+                entity.spawnAtLocation(level, CollarItems.blank());
+            }
             return false;
         }
 
+        UUID owner = TamedPets.owner(entity);
         MinecraftServer server = level.getServer();
         FallenPets fallenPets = FallenPets.get(server);
         ServerPlayer ownerOnline = server.getPlayerList().getPlayer(owner);
         BlockPos pos = entity.blockPosition();
         boolean safeSpot = hasGroundBelow(level, pos);
-        FallenPet fallen = new FallenPet(fallenPets.takeNextId(), 1, owner, entity.getUUID(),
+        FallenPet fallen = fallenPets.recordDeath(new FallenPet(0, 0, owner, entity.getUUID(),
                 BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()), entity.getName().getString(),
                 level.dimension().identifier(), pos, level.getGameTime(), SharedConstants.getCurrentVersion().dataVersion().version(),
-                snapshot, ownerOnline != null, safeSpot || ownerOnline != null);
-        fallenPets.put(fallen);
+                snapshot, ownerOnline != null, safeSpot || ownerOnline != null));
 
         ItemStack collar = CollarItems.forFallen(fallen, level.registryAccess());
         if (safeSpot) {
@@ -226,7 +236,7 @@ public final class PetCollars {
             tag.remove("Passengers");
             return tag;
         } catch (RuntimeException failure) {
-            LOGGER.error("Saving a collared pet failed", failure);
+            LOGGER.error("Saving a dying pet failed", failure);
             return null;
         }
     }

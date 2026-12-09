@@ -48,7 +48,7 @@ final class CollarCommands {
         }
         List<FallenPet> waiting = FallenPets.get(source.getServer()).ownedBy(player.getUUID());
         if (waiting.isEmpty()) {
-            source.sendSuccess(() -> gray(PetCollars.message("list_none", "None of your collared pets is waiting to come back.")), false);
+            source.sendSuccess(() -> gray(PetCollars.message("list_none", "None of your pets is waiting to come back.")), false);
             return 0;
         }
         source.sendSuccess(() -> gray(PetCollars.message("list_title", "Your pets waiting to come back:")), false);

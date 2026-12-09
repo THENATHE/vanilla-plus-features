@@ -300,8 +300,9 @@ public final class ServerConfig {
     public int mobPackSize = 3;
     public int mobPackLeaderBonus = 1;
 
-    // Pet collars
+    // Pet collars. With everyPetLeavesCollar off, only pets wearing a collar leave one when they die, as in 1.3.0.
     public boolean petCollars = true;
+    public boolean everyPetLeavesCollar = true;
 
     // Healthier pets. The bonus is a share of the animal's own maximum health; overrides are "type=percent".
     public boolean healthierPets = true;

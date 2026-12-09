@@ -7,6 +7,15 @@ Nothing is renamed: every ID, namespace, saved-data key, permission node, comman
 was, so there is no conversion step and nothing for an older version to miss. The one change is where settings live;
 those are read once from the old files, which are left exactly as they were.
 
+## From 1.3.0+26.4 to 1.3.1+26.4
+
+Replace the JAR; the resource pack stays the same. Everything 1.3.0 stored loads unchanged: the settings file, pets
+waiting to come back (`vanilla_plus_features:pet_collars`), collars lying in the world or carried, and pets wearing a
+collar. One setting is new, `everyPetLeavesCollar` ("Every tamed pet leaves a collar"). It starts on for an updating
+server too, so from the first start every tamed pet leaves a collar when it dies, not only pets wearing one; switch
+it off on the settings screen to keep 1.3.0's way. The settings file gets the new key the next time the settings
+are saved; until then it is on as its default. Everything below is about updating to 1.3.0 from older releases.
+
 ## Steps for a server
 
 1. Stop the server and back up the world and the `config` folder.

@@ -9,7 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 
 /**
- * A collared pet that died, waiting at the server for its collar to be used on a respawn anchor. The pet itself is
+ * A pet that died leaving a collar, waiting at the server for its collar to be used on a respawn anchor. The pet itself is
  * kept here, whole, as the NBT the game saved it with and the data version it was saved in; the collar item only
  * points at it. A collar that is copied or replaced can never bring the pet back twice: using one removes this
  * record first, and a replaced collar's {@code copy} no longer matches.
@@ -37,6 +37,10 @@ public record FallenPet(int id, int copy, UUID owner, UUID pet, Identifier type,
             Codec.BOOL.optionalFieldOf("notified", true).forGetter(FallenPet::notified),
             Codec.BOOL.optionalFieldOf("delivered", true).forGetter(FallenPet::delivered)
     ).apply(instance, FallenPet::new));
+
+    public FallenPet numbered(int newId, int newCopy) {
+        return new FallenPet(newId, newCopy, owner, pet, type, name, dimension, pos, diedAt, dataVersion, entity, notified, delivered);
+    }
 
     public FallenPet withCopy(int newCopy) {
         return new FallenPet(id, newCopy, owner, pet, type, name, dimension, pos, diedAt, dataVersion, entity, notified, delivered);

@@ -232,7 +232,7 @@
       ],
       "license": "MIT",
       "version_adopted": "design kit 2026-11-11",
-      "relationship": "styling concept used with the BuildPrint/Sorted developer's verbal permission; rebuilt in this mod's own code with no code, assets or strings from those mods"
+      "relationship": "menu styling of VoxelSprout UI (inside BuildPrint and Sorted) used with written permission from its author, L4stIdi0t; layout, colours, measurements and widget drawing are closely modelled on that library; no files or assets from those mods are included"
     },
     {
       "feature": "Import from Armored Elytra",

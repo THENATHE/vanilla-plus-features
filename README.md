@@ -51,7 +51,7 @@ Each feature can be switched off on its settings page. Everything is on by defau
 | Containers | Open shulker boxes in hand, Open ender chests in hand, Open boxes inside boxes, Show the hint to vanilla players, Mark the open box for vanilla players, Opening sounds, Pickups fill offhand box, Ender chests drop themselves, Hopper modules |
 | Repairs and enchanting | Free repairs keep the cost, Diamonds repair netherite, Netherite scrap clears the cost, Armored elytra, Import from Armored Elytra, Amethyst lifts curses, Grind enchantments |
 | Building and mining | Build beacon bases, Build conduit frames, Netherite instamine, More stonecutter recipes, Fast leaf decay, Tree felling |
-| Mobs and pets | Endermen leave blocks alone, Channeling in any weather, Swift Flight, Give pets away, Call parrots, nautiluses, horses, happy ghasts, dogs and cats (one switch each), Unbreakable leads, Ride through leaves, Pet collars, Healthier pets |
+| Mobs and pets | Endermen leave blocks alone, Channeling in any weather, Swift Flight, Give pets away, Call parrots, nautiluses, horses, happy ghasts, dogs and cats (one switch each), Unbreakable leads, Ride through leaves, Pet collars, Every tamed pet leaves a collar, Healthier pets |
 | Graves | Graves |
 | Villagers and trading | Villager inventories, Bulk trading |
 | Spawning | Mob counts, Per-player spawning (**off**), Clearable outposts |
@@ -228,15 +228,16 @@ Chopping a tree's log with an axe brings the whole tree down, log by log, throug
 
 ### Pet collars and healthier pets
 
-- **Pet collars.** Craft a collar from string over two leather and a metal nugget, and use it on a tamed animal of yours: any tamed wolf, cat, parrot, horse, donkey, mule, llama, camel or nautilus. When a collared pet dies, for any reason, its collar is left where it fell. Use the collar on a charged respawn anchor in the Nether: it spends one charge and the pet comes back beside the anchor at full health.
+- **Pet collars.** When a tamed pet dies, for any reason, it leaves a collar where it fell. Use the collar on a charged respawn anchor in the Nether: it spends one charge and the pet comes back beside the anchor at full health. A tamed pet is any animal with an owner: wolves, cats, parrots and nautiluses once tamed, and horses, donkeys, mules, llamas and camels, their undead kinds included, once tamed by a player. Wild and ownerless animals never leave collars; that includes happy ghasts and the skeleton horses of a skeleton trap, which come tame but belong to nobody.
+  - **Every pet, or only collared ones.** "Every tamed pet leaves a collar" is on by default, so a pet needs nothing put on it. Switched off, only a pet wearing a crafted collar leaves one, as in 1.3.0: craft it from string over two leather and a metal nugget and use it on a tamed animal of yours. A worn collar works either way, so a pet wearing one stays covered if the setting is switched off later, and a pet that wore one leaves exactly one collar.
   - **What comes back.** The pet exactly as it was: its name, owner, armour, saddle, chest and what it carried, and the colour of a wolf's or cat's collar. Its death drops none of that, and no loot or experience, so nothing can be copied by bringing it back. A lead it wore drops as usual.
   - **The collar** remembers the pet's name, where it fell and its collar colour. It can't burn and never despawns where it lies. Anyone can carry and use it; the pet still belongs to its owner.
   - **Only in the Nether.** Respawn anchors work only there, so an anchor elsewhere refuses the collar and doesn't explode.
-  - **Taking one off.** Crouch and use shears on your collared pet; the collar comes back to you.
+  - **Taking one off.** Crouch and use shears on your collared pet; the collar comes back to you. A pet that comes back is as it was: wearing a collar only if it wore one before.
   - **Owner away.** If the owner is offline, they are told where their pet fell when they next join. A pet that falls into the void leaves no collar on the ground: it goes to its owner's inventory, then or when they next join.
   - **Lost a collar?** `/collar list` shows your pets waiting to come back, with numbers; `/collar replace <number>` gives you a new collar, and the old one stops working.
-  - **No pet lost or doubled.** The pet itself is kept in the server's saved data, with the game's data version, not in the item. Bringing it back removes that record before the pet appears, so a copied, duplicated or replaced collar can't bring a pet back twice. A pet that can't be read is kept as it is and logged for an operator.
-  - **Players without the mod** see the collar as a name tag called "Pet Collar" without the resource pack, and as a collar in its pet's colour with it. Switching collars off stops new collars working and removes the recipe (the data packs reload); a collared pet then dies as usual and drops a plain collar, and pets already waiting keep waiting.
+  - **No pet lost or doubled.** The pet itself is kept in the server's saved data, with the game's data version, not in the item. Bringing it back removes that record before the pet appears, so a copied, duplicated or replaced collar can't bring a pet back twice. One death leaves one collar and one message. If a pet still waiting dies again (only possible if something copied it), the newer death replaces the older and only the newest collar works. A pet that can't be read is kept as it is and logged for an operator.
+  - **Players without the mod** see the collar as a name tag called "Pet Collar" without the resource pack, and as a collar in its pet's colour with it. Switching pet collars off stops collars working and removes the recipe (the data packs reload); every pet then dies as usual, a collared one drops a plain collar, and pets already waiting keep waiting.
 - **Healthier pets.** Tamed animals get half as much maximum health again, and heal half a heart every 5 seconds while nothing has hurt them for 5 seconds. One setting covers every pet; "Extra health by kind" sets single kinds apart (`wolf=100`, `parrot=200`). The extra health is a vanilla attribute modifier; switching the feature off takes it away again.
 
 ### Unbreakable leads
@@ -477,7 +478,7 @@ Authors and licenses were checked against Modrinth on 2026-10-12, and for Graves
 - **Hopper module icons** were drawn for this mod (`tools/hopper_modules.py`). The pack's `minecraft:items/globe_banner_pattern.json` and `bordure_indented_banner_pattern.json` pick them by custom model data and draw every other banner pattern as vanilla does.
 - **Gravestone.** The model and its two textures were drawn for this mod (`tools/gravestone.py`); the blockstate is vanilla's own mossy stone brick wall blockstate with the grave states added.
 - **Opening sounds, "Open now", the Close button and the greyed-out box** were the author's own ideas.
-- **Settings screen.** Its look follows a layout and style the author has the BuildPrint/Sorted developer's verbal permission to use. It is rebuilt in this mod's own code, with no code, assets or text from those mods.
+- **Settings screen.** It follows the menu styling of VoxelSprout UI, the library inside BuildPrint and Sorted, with written permission from its author, L4stIdi0t: the layout, colours, measurements and the way its widgets are drawn are closely modelled on that library. No files or assets from those mods are included.
 
 ## Building
 

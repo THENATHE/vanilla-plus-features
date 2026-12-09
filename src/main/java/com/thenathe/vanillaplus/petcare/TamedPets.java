@@ -18,7 +18,7 @@ final class TamedPets {
     private TamedPets() {
     }
 
-    /** Animals that can ever become pets, so their loading is worth noticing. */
+    /** Animals that can ever become pets, so their loading or dying is worth noticing. */
     static boolean canBePet(Entity entity) {
         return entity instanceof TamableAnimal || entity instanceof AbstractHorse;
     }
