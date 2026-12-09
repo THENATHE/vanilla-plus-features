@@ -305,7 +305,7 @@
       ],
       "license": "MIT",
       "version_adopted": "Chalk 3.2.0+26.3, through Vanilla Chalk 1.1.0+26.4",
-      "relationship": "carried over from the author's Vanilla Chalk (All Rights Reserved, licenses/vanilla-chalk-LICENSE.txt), which reimplemented Chalk's behavior; no code or artwork from Chalk or the addon is included; their MIT notices are in licenses/"
+      "relationship": "carried over from the author's Vanilla Chalk (MIT since 2026-12-09), which reimplemented Chalk's behavior; no code or artwork from Chalk or the addon is included; their MIT notices are in licenses/"
     },
     {
       "feature": "Protection fields and shops",

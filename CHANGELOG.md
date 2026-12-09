@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **License.** The chalk code and art are now MIT like the rest of the mod (2026-12-09). The All Rights Reserved placeholder that came over from Vanilla Chalk is withdrawn, and this applies to the chalk code and art in 1.3.0+26.4 as well, whose jar still lists both in its metadata.
+
 ## 1.3.0+26.4 (2026-12-09)
 
 Vanilla Chalk and Vanilla Friendly Protection and Shop are now part of this mod, and both standalone mods are retired. Alongside them come new features of its own, on the server and on the client. Everything has its own switch; settings, graves, saved items and world data from 1.2.0+26.4 and 1.1.1+26.3 load unchanged, and the new settings start at their defaults. New features start on, except those that change the game's balance: the four harder-mobs features and per-player spawning start off. Time keeps passing is experimental in this release and starts off too.

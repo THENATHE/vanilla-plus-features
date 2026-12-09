@@ -1,8 +1,0 @@
-Copyright (c) 2026 THENATHE (Ethan). All rights reserved.
-
-No licence is granted to copy, modify, distribute or use this software or any part of it
-without the copyright holder's prior written permission. This is a placeholder until a licence is chosen.
-
-Vanilla Chalk is an independent reimplementation of the gameplay of Chalk (MIT, DaFuqs and
-mortuusars) and the Chalk Colorful Addon (MIT, DaFuqs). No code or artwork from those projects is
-included. Their licences are reproduced in licenses/ for reference; see README.md.

@@ -10,7 +10,7 @@
         "Chalk gameplay reimplemented from Chalk by mortuusars and DaFuqs (contributors MCLegoMan, Pint\u00e9r G\u00e1bor) and the Chalk Colorful Addon by DaFuqs; see licenses/ and docs/provenance.json",
         "Protection fields independently implemented from the public behavior documentation of the PreciousStones Bukkit plugin; no code or assets copied"
     ],
-    "license": ["MIT", "LicenseRef-All-Rights-Reserved"],
+    "license": "MIT",
     "icon": "assets/vanilla_plus_features/icon.png",
     "environment": "*",
     "entrypoints": {
