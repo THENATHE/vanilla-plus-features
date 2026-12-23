@@ -7,6 +7,24 @@ Nothing is renamed: every ID, namespace, saved-data key, permission node, comman
 was, so there is no conversion step and nothing for an older version to miss. The one change is where settings live;
 those are read once from the old files, which are left exactly as they were.
 
+## From 1.3.2+26.4 to 1.3.3+26.4
+
+Replace the JAR; the resource pack stays the same and nothing stored changes. Two settings are new and start on for an
+updating server too: `noAnvilLimit` ("Anvils are never too expensive") and `featherFallingSavesCrops` ("Feather Falling saves
+crops"). Switch them off on the settings screen, under "Repairs and enchanting", to keep vanilla's limit of 39 levels and
+vanilla's trampling. The settings file gets the new keys the next time the settings are saved; until then both are on as
+their defaults. Beside Temper 0.4.0 or newer both are left to Temper, and their saved values are kept.
+
+Swift Flight is left to such a Temper too, whose enchantment Swiftness replaces it. Temper turns `swift_flight:swift_flight`
+into Swiftness of the same level on what players carry, on the screen they have open and on animals. The enchantment stays
+registered, so items nobody has touched yet keep it, as do all of them while Swiftness is switched off in Temper; it does
+nothing there, and no new ones turn up. Without
+Temper, or beside an older one, Swift Flight is as it was.
+
+Clients with an older version of the mod can still join. Their anvil says "Too Expensive!" from 40 levels on, as without the
+mod, with the price in the item's description, and taking the item works. If an operator saves the settings screen on such a
+client, the settings it doesn't know stay as they are on the server; servers before 1.3.3 put them back to their defaults.
+
 ## From 1.3.1+26.4 to 1.3.2+26.4
 
 Replace the JAR; the resource pack stays the same and nothing stored changes. If Temper 0.3.0 or newer is installed

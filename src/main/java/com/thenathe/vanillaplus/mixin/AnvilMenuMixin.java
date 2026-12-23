@@ -1,8 +1,10 @@
 package com.thenathe.vanillaplus.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.thenathe.vanillaplus.features.AnvilLimit;
 import com.thenathe.vanillaplus.features.AnvilOperations;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +26,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Elytra attaching, penalty reset and the no-penalty repair rule; see {@link AnvilOperations}. */
+/**
+ * Elytra attaching, penalty reset and the no-penalty repair rule, see {@link AnvilOperations}, and results at any price, see
+ * {@link AnvilLimit}.
+ */
 @Mixin(AnvilMenu.class)
 public abstract class AnvilMenuMixin extends ItemCombinerMenu {
     @Shadow @Final private DataSlot cost;
@@ -76,5 +81,15 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
             return AnvilOperations.currentRepairCost(input);
         }
         return original.call(baseCost);
+    }
+
+    /**
+     * Vanilla's second question whether the player is in creative decides if a price from 40 levels on is refused; the
+     * first one, about enchantments that don't fit the item, stays as it is.
+     */
+    @ModifyExpressionValue(method = "createResult", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/player/Player;hasInfiniteMaterials()Z", ordinal = 1))
+    private boolean vanillaPlus$allowAnyPrice(boolean inCreative) {
+        return inCreative || AnvilLimit.isLifted(player, inputSlots.getItem(0));
     }
 }

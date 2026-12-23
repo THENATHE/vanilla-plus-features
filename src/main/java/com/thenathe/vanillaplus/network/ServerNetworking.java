@@ -25,6 +25,7 @@ public final class ServerNetworking {
         PayloadTypeRegistry.clientboundPlay().register(ReturnToInventoryPayload.TYPE, ReturnToInventoryPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SettingsPayloads.Snapshot.TYPE, SettingsPayloads.Snapshot.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenedItemPayload.TYPE, OpenedItemPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(AnvilPricesPayload.TYPE, AnvilPricesPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(WheelPayloads.ListRequest.TYPE, WheelPayloads.ListRequest.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(WheelPayloads.Open.TYPE, WheelPayloads.Open.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ReturnHintPayload.TYPE, ReturnHintPayload.CODEC);
@@ -99,7 +100,7 @@ public final class ServerNetworking {
             sendSettings(player);
             return;
         }
-        ServerConfig updated = ServerConfig.fromJson(json);
+        ServerConfig updated = ServerConfig.get().changedBy(json);
         if (updated == null) {
             player.sendSystemMessage(Component.translatableWithFallback("vanilla_plus_features.settings.unreadable",
                     "The server couldn't read those settings, so nothing changed."));

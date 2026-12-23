@@ -31,6 +31,9 @@ This is a **logical** review, done 2026-11-14 for Vanilla+ Features 1.0.0+26.3.
 | `PlayerEnderChestContainer.activeChest` | Accessor | No |
 | `GrindstoneMenu` constructor, `computeResult`, `quickMoveStack` | Inject | No (neither mod touches the grindstone, anvil or smithing table) |
 | `AnvilMenu.createResult` (HEAD + WrapOperation), `mayPickup` | Inject / WrapOperation | No |
+| `AnvilMenu.createResult` (the second `hasInfiniteMaterials`), `AnvilMenu.setData` (client), `AnvilScreen.extractLabels` (client), since 1.3.3 | ModifyExpressionValue / added override / WrapOperation | Unchecked |
+| `FarmlandBlock.fallOn` (the call to `turnToBaseBlock`), since 1.3.3 | WrapWithCondition | Unchecked |
+| `TagLoader.load`, since 1.3.3 (only does something beside Temper 0.4.0 or newer) | Inject RETURN | Unchecked |
 | `SmithingMenu` constructor, `createResult`, `onTake`, `canMoveIntoInputSlots` | Inject | No |
 | `ItemStack.isValidRepairItem` | Inject RETURN | No |
 | `Inventory.add(int, ItemStack)` | Inject HEAD (offhand box pickups) | No mixin; Blocktone calls it |
@@ -132,18 +135,22 @@ Fabric's message names the conflict ("is incompatible with any version of mod 'V
 replacing Vanilla+ Features; the right fix is to remove the standalone mod. Fabric's `breaks` field has no room for a
 custom message.
 
-## Temper (1.3.2)
+## Temper (1.3.2 and 1.3.3)
 
 Temper is by the same author. From 0.3.0 on it has its own rules for five things this mod also does, so beside it this mod
-does none of them, whatever is set here or there. Alone or beside an older Temper, all five work here as before.
+does none of them, whatever is set here or there. From 0.4.0 on three more are left to it in the same way. Alone or beside an
+older Temper, everything works here as before.
 
-| Setting here | Beside Temper 0.3.0 or newer |
+| Setting here | Beside Temper 0.3.0 or newer, or as noted |
 |---|---|
 | Amethyst lifts curses | Temper does it, at the grindstone and the smithing table, by its `curse_cleanser` |
 | Netherite scrap clears the cost | Temper does it, at the grindstone and the anvil, by its `scrap_clears_cost` and `scrap_anvil_cost` |
 | Free repairs keep the cost | Temper's `material_repair` decides. With it off, and when combining two items, the cost rises as in vanilla |
 | Diamonds repair netherite | Temper's `material_repair` decides. With it off, only netherite ingots repair netherite |
 | Grind enchantments | Off |
+| Anvils are never too expensive | From Temper 0.4.0 on, its `too_expensive` decides (off there means no limit), and prices stop at 32,767 levels. Beside 0.3.x it works here |
+| Feather Falling saves crops | From Temper 0.4.0 on, its `feather_falling_spares_farmland` decides. Beside 0.3.x it works here |
+| Swift Flight, and its books in End Cities | From Temper 0.4.0 on, Temper's Swiftness replaces it: not offered at the enchanting table, by villagers, in loot or in the creative inventory, and without effect. `swift_flight:swift_flight` stays registered. Temper turns it into Swiftness of the same level on what players carry, on the screen they have open and on animals. With its `enchantment.swiftness` or `swiftness_on_animal_armor` off, items keep it and it does nothing. Beside 0.3.x it works here |
 
 - The version is read through Fabric Loader once at start-up. There is no dependency entry and no upper limit.
 - The saved settings aren't changed, so they apply again once Temper is removed.
@@ -151,7 +158,25 @@ does none of them, whatever is set here or there. Alone or beside an older Tempe
 - This mod's grindstone hooks run first and hand what they don't use to the slots and results that were there before.
 - Anything above an armored chestplate in a grindstone is refused, since its elytra would be lost. Beside such a Temper there
   are two exceptions, which keep the elytra: an amethyst shard, and netherite scrap if the chestplate has a repair cost.
-- Run in server game tests (`-PotherMods=<Temper JAR>`): beside Temper 0.3.0 with its settings on and off, beside 0.2.0, and alone.
+- Run in server game tests (`-PotherMods=<Temper JAR>`): beside Temper 0.3.0 with its settings on and off, beside 0.2.0, and alone (1.3.2).
+  1.3.3's again beside 0.3.0 with its settings on and off, and beside 0.4.0 with its default settings, with its switches for
+  the shared things on, and with them off: each is done once, by Temper's settings, and by neither mod when it is off there. A
+  happy ghast in a harness with Swift Flight III ends up with Swiftness III and one flying bonus.
+- An existing book of Swift Flight isn't lost in an anvil beside 0.4.0. Temper keeps books out of anvils by default, and turns
+  this one into Swiftness within a second. With books allowed there and Swiftness on, whoever is quicker than that pays the
+  usual price and the harness gets Swiftness. With Swiftness off in Temper, the harness gets Swift Flight, which does nothing.
+- Temper 0.3.0 counts every enchantment as its top level, Swift Flight included.
+
+## Tax Free Levels (1.3.3)
+
+Tax Free Levels 1.5.5 also takes the anvil's limit away, so beside it "Anvils are never too expensive" makes no difference to
+what can be bought: with the setting off, there is still no limit. The two don't get in each other's way. The price is taken
+once, by Tax Free Levels' own rule: of a player with 101 levels a price of 101 takes them all, of one with 1000 it took 4.
+Renaming costs 1 level.
+Players without this mod still see the price in the item's description.
+
+- Run in server game tests with Cloth Config, which it needs: this mod and Tax Free Levels, and both with Temper 0.4.0.
+- Its own settings were left at their defaults. It wasn't tried with a client.
 
 ## Not verified
 

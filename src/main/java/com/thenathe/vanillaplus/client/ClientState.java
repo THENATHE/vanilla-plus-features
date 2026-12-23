@@ -2,9 +2,11 @@ package com.thenathe.vanillaplus.client;
 
 import com.thenathe.vanillaplus.client.mixin.CreativeModeTabsAccessor;
 import com.thenathe.vanillaplus.config.ServerConfig;
+import com.thenathe.vanillaplus.features.TemperTakeover;
 import com.thenathe.vanillaplus.network.WheelPayloads;
 import com.thenathe.vanillaplus.portable.ContainerPath;
 import com.thenathe.vanillaplus.portable.PortableKind;
+import java.util.Set;
 
 /** What the connected server told this client. Everything resets on disconnect. */
 public final class ClientState {
@@ -12,7 +14,8 @@ public final class ClientState {
     private static int flags;
     private static ServerConfig serverSettings;
     private static boolean mayEditServerSettings;
-    private static boolean temperInCharge;
+    private static Set<TemperTakeover.Feature> leftToTemper = Set.of();
+    private static boolean anvilLimitLifted;
     private static int nextRequestId;
     private static PendingOpen pendingOpen;
 
@@ -28,13 +31,15 @@ public final class ClientState {
         flags = newFlags;
     }
 
-    static void settings(boolean canEdit, ServerConfig settings, boolean leftToTemper) {
+    static void settings(boolean canEdit, ServerConfig settings, Set<TemperTakeover.Feature> leftByServer, boolean liftsAnvilLimit) {
         boolean chalkChanged = serverSettings != null && settings != null && serverSettings.chalk != settings.chalk;
+        boolean leftChanged = !leftToTemper.equals(leftByServer);
         mayEditServerSettings = canEdit;
         serverSettings = settings;
-        temperInCharge = leftToTemper;
-        if (chalkChanged) {
-            // The chalk entries in the creative menu follow the switch the next time the menu opens.
+        leftToTemper = leftByServer;
+        anvilLimitLifted = liftsAnvilLimit;
+        if (chalkChanged || leftChanged) {
+            // The chalk and Swift Flight entries in the creative menu follow the next time the menu opens.
             CreativeModeTabsAccessor.vanillaPlus$setCachedParameters(null);
         }
     }
@@ -44,7 +49,8 @@ public final class ClientState {
         flags = 0;
         serverSettings = null;
         mayEditServerSettings = false;
-        temperInCharge = false;
+        leftToTemper = Set.of();
+        anvilLimitLifted = false;
         pendingOpen = null;
     }
 
@@ -62,9 +68,14 @@ public final class ClientState {
         return mayEditServerSettings;
     }
 
-    /** Whether the connected server leaves to Temper what both mods do. */
-    public static boolean temperInCharge() {
-        return temperInCharge;
+    /** What the connected server leaves to Temper. */
+    public static Set<TemperTakeover.Feature> leftToTemper() {
+        return leftToTemper;
+    }
+
+    /** Whether the connected server's anvils have no price limit. */
+    static boolean anvilLimitLifted() {
+        return anvilLimitLifted;
     }
 
     static int startOpen(PortableKind kind, ContainerPath path) {

@@ -15,6 +15,7 @@ import com.thenathe.vanillaplus.protection.config.ModConfig;
 import com.thenathe.vanillaplus.trees.FellingTrigger;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
@@ -102,9 +103,10 @@ public final class VanillaPlusSettings {
             }
         } else {
             containerRows(containers, server, defaults);
-            repairRows(repairs, server, defaults, source == ServerSource.LOCAL_FILE ? TemperTakeover.inCharge() : ClientState.temperInCharge());
+            Set<TemperTakeover.Feature> leftToTemper = source == ServerSource.LOCAL_FILE ? TemperTakeover.leftToTemper() : ClientState.leftToTemper();
+            repairRows(repairs, server, defaults, leftToTemper);
             buildingRows(building, server, defaults);
-            creatureRows(creatures, server, defaults);
+            creatureRows(creatures, server, defaults, leftToTemper);
             petCareRows(creatures, server, defaults);
             graveRows(graves, server, defaults);
             chalkRows(chalk, server, defaults);
@@ -174,15 +176,26 @@ public final class VanillaPlusSettings {
                 .add(toggle("ender_chest_self_drop", defaults.enderChestSelfDrop, () -> server.enderChestSelfDrop, value -> server.enderChestSelfDrop = value));
     }
 
-    private static void repairRows(SettingsPage page, ServerConfig server, ServerConfig defaults, boolean temperInCharge) {
+    private static void repairRows(SettingsPage page, ServerConfig server, ServerConfig defaults, Set<TemperTakeover.Feature> leftToTemper) {
         page.caption("anvil");
-        if (temperInCharge) {
+        if (leftToTemper.contains(TemperTakeover.Feature.CLEAR_COST)) {
             page.note("repairs_temper").note("penalty_reset_temper");
         } else {
             page.add(toggle("no_repair_penalty", defaults.noRepairPenalty, () -> server.noRepairPenalty, value -> server.noRepairPenalty = value))
                     .add(toggle("diamond_netherite_repair", defaults.diamondNetheriteRepair, () -> server.diamondNetheriteRepair, value -> server.diamondNetheriteRepair = value))
                     .add(toggle("penalty_reset", defaults.penaltyReset, () -> server.penaltyReset, value -> server.penaltyReset = value))
                     .add(levels("penalty_reset_cost", defaults.penaltyResetCost, () -> server.penaltyResetCost, value -> server.penaltyResetCost = value));
+        }
+        if (leftToTemper.contains(TemperTakeover.Feature.NO_ANVIL_LIMIT)) {
+            page.note("no_anvil_limit_temper");
+        } else {
+            page.add(toggle("no_anvil_limit", defaults.noAnvilLimit, () -> server.noAnvilLimit, value -> server.noAnvilLimit = value));
+        }
+        page.caption("boots");
+        if (leftToTemper.contains(TemperTakeover.Feature.SAVE_CROPS)) {
+            page.note("feather_falling_saves_crops_temper");
+        } else {
+            page.add(toggle("feather_falling_saves_crops", defaults.featherFallingSavesCrops, () -> server.featherFallingSavesCrops, value -> server.featherFallingSavesCrops = value));
         }
         page.caption("armored_elytra")
                 .add(toggle("armored_elytra", defaults.armoredElytra, () -> server.armoredElytra, value -> server.armoredElytra = value))
@@ -191,7 +204,7 @@ public final class VanillaPlusSettings {
                 .add(toggle("armored_elytra_icons", defaults.armoredElytraIcons, () -> server.armoredElytraIcons, value -> server.armoredElytraIcons = value))
                 .add(toggle("import_armored_elytra", defaults.importArmoredElytra, () -> server.importArmoredElytra, value -> server.importArmoredElytra = value))
                 .caption("grindstone");
-        if (temperInCharge) {
+        if (leftToTemper.contains(TemperTakeover.Feature.LIFT_CURSES)) {
             page.note("curse_cleanser_temper").note("grind_enchantments_temper");
             return;
         }
@@ -242,14 +255,18 @@ public final class VanillaPlusSettings {
                         () -> server.instamineAxeSpeed, value -> server.instamineAxeSpeed = value));
     }
 
-    private static void creatureRows(SettingsPage page, ServerConfig server, ServerConfig defaults) {
+    private static void creatureRows(SettingsPage page, ServerConfig server, ServerConfig defaults, Set<TemperTakeover.Feature> leftToTemper) {
         page.caption("mobs_and_weather")
                 .add(toggle("no_enderman_grief", defaults.noEndermanGrief, () -> server.noEndermanGrief, value -> server.noEndermanGrief = value))
                 .add(toggle("all_weather_channeling", defaults.allWeatherChanneling, () -> server.allWeatherChanneling, value -> server.allWeatherChanneling = value))
-                .caption("happy_ghasts")
-                .add(toggle("swift_flight", defaults.swiftFlight, () -> server.swiftFlight, value -> server.swiftFlight = value))
-                .add(toggle("swift_flight_book_loot", defaults.swiftFlightBookLoot, () -> server.swiftFlightBookLoot, value -> server.swiftFlightBookLoot = value))
-                .caption("pets")
+                .caption("happy_ghasts");
+        if (leftToTemper.contains(TemperTakeover.Feature.SWIFT_FLIGHT)) {
+            page.note("swift_flight_temper");
+        } else {
+            page.add(toggle("swift_flight", defaults.swiftFlight, () -> server.swiftFlight, value -> server.swiftFlight = value))
+                    .add(toggle("swift_flight_book_loot", defaults.swiftFlightBookLoot, () -> server.swiftFlightBookLoot, value -> server.swiftFlightBookLoot = value));
+        }
+        page.caption("pets")
                 .add(toggle("transfer_pet_owner", defaults.transferPetOwner, () -> server.transferPetOwner, value -> server.transferPetOwner = value))
                 .add(toggle("call_parrot", defaults.callParrot, () -> server.callParrot, value -> server.callParrot = value))
                 .add(toggle("call_nautilus", defaults.callNautilus, () -> server.callNautilus, value -> server.callNautilus = value))

@@ -2,7 +2,9 @@ package com.thenathe.vanillaplus.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import com.thenathe.vanillaplus.protection.config.ModConfig;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -124,6 +126,10 @@ public final class ServerConfig {
     public boolean diamondNetheriteRepair = true;
     public boolean penaltyReset = true;
     public int penaltyResetCost = 1;
+    public boolean noAnvilLimit = true;
+
+    // Feather Falling saves crops
+    public boolean featherFallingSavesCrops = true;
 
     // Portable containers
     public boolean openShulkerBoxes = true;
@@ -413,6 +419,23 @@ public final class ServerConfig {
         try {
             ServerConfig read = GSON.fromJson(json, ServerConfig.class);
             return read == null ? null : read.validated();
+        } catch (JsonParseException invalid) {
+            return null;
+        }
+    }
+
+    /**
+     * A copy with the settings a client sent; null for unreadable text. A client with an older version of the mod leaves out
+     * those it doesn't know, and they stay as they are here.
+     */
+    public ServerConfig changedBy(String json) {
+        try {
+            if (!(JsonParser.parseString(json) instanceof JsonObject sent)) {
+                return null;
+            }
+            JsonObject merged = GSON.toJsonTree(this).getAsJsonObject();
+            sent.entrySet().forEach(setting -> merged.add(setting.getKey(), setting.getValue()));
+            return fromJson(merged.toString());
         } catch (JsonParseException invalid) {
             return null;
         }

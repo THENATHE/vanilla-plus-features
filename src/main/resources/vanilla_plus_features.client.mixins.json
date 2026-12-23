@@ -11,6 +11,8 @@
         "AdvancementWidgetAccessor",
         "AdvancementWidgetMixin",
         "AdvancementsScreenMixin",
+        "AnvilMenuPriceMixin",
+        "AnvilScreenMixin",
         "CreativeModeInventoryScreenMixin",
         "CreativeModeTabsAccessor",
         "HudAccessor",

@@ -4,7 +4,7 @@ A Fabric mod for Minecraft 26.4 that adds a set of quality-of-life features, all
 
 - Every feature starts enabled, except those that change the game's balance: the four harder-mobs features and per-player spawning start off. Time keeps passing, which is experimental in this release, starts off too.
 - Every feature has its own on/off switch, and most have settings of their own.
-- Version **1.3.0+26.4**, mod ID `vanilla_plus_features`, by THENATHE.
+- Version **1.3.3+26.4**, mod ID `vanilla_plus_features`, by THENATHE.
 
 Since 1.3.0 it also contains **chalk** (formerly the Vanilla Chalk mod) and **protection fields, shops and chest locks** (formerly Vanilla Friendly Protection and Shop). Both standalone mods are retired and marked incompatible, so remove their JARs (`vanilla-chalk-*.jar` and `vanilla-friendly-protection-and-shop-*.jar`) before installing this; their worlds, items and settings carry over. See [docs/UPGRADING.md](docs/UPGRADING.md).
 
@@ -49,7 +49,7 @@ Each feature can be switched off on its settings page. Everything is on by defau
 | Settings page | Switches |
 |---|---|
 | Containers | Open shulker boxes in hand, Open ender chests in hand, Open boxes inside boxes, Show the hint to vanilla players, Mark the open box for vanilla players, Opening sounds, Pickups fill offhand box, Ender chests drop themselves, Hopper modules |
-| Repairs and enchanting | Free repairs keep the cost, Diamonds repair netherite, Netherite scrap clears the cost, Armored elytra, Import from Armored Elytra, Amethyst lifts curses, Grind enchantments |
+| Repairs and enchanting | Free repairs keep the cost, Diamonds repair netherite, Netherite scrap clears the cost, Anvils are never too expensive, Feather Falling saves crops, Armored elytra, Import from Armored Elytra, Amethyst lifts curses, Grind enchantments |
 | Building and mining | Build beacon bases, Build conduit frames, Netherite instamine, More stonecutter recipes, Fast leaf decay, Tree felling |
 | Mobs and pets | Endermen leave blocks alone, Channeling in any weather, Swift Flight, Give pets away, Call parrots, nautiluses, horses, happy ghasts, dogs and cats (one switch each), Unbreakable leads, Ride through leaves, Pet collars, Every tamed pet leaves a collar, Healthier pets |
 | Graves | Graves |
@@ -121,8 +121,9 @@ Two craftable items that go in an ordinary hopper. Everything runs on the server
 
 ### Repairs and enchanting
 
-**Beside [Temper](https://github.com/THENATHE/temper) 0.3.0 or newer** only the armored elytra parts below apply. Netherite scrap,
-amethyst and repairs go by Temper's settings, and enchantments can't be moved to books in the grindstone. See
+**Beside [Temper](https://github.com/THENATHE/temper) 0.3.0 or newer** netherite scrap, amethyst and repairs go by Temper's
+settings, and enchantments can't be moved to books in the grindstone. From Temper 0.4.0 on, the anvil's price limit and
+Feather Falling on farmland are Temper's too, which leaves the armored elytra parts below. See
 [Compatibility](#compatibility-and-protocol).
 
 **Anvil and grindstone order.** Each block checks its inputs in this order and uses the first match:
@@ -162,6 +163,21 @@ amethyst and repairs go by Temper's settings, and enchantments can't be moved to
 - **Penalty reset.** An item and netherite scrap reset its repair cost to 0, keeping its enchantments.
   - In an anvil it costs levels (default 1).
   - In a grindstone it is free.
+
+- **Anvils are never too expensive.** Vanilla gives nothing once the price reaches 40 levels and says "Too Expensive!".
+  Here the price is whatever it comes to, and whoever has the levels pays it in full.
+  - The price is worked out as in vanilla, so it still grows with every earlier anvil use.
+  - Renaming alone still never costs more than 39 levels, and a whole stack still can't be enchanted at once.
+  - With the mod on your client the price shows in the usual place, green or red. A long price takes the place of the word
+    "Inventory".
+  - Without the mod, or with a version of it before 1.3.3, the screen says "Too Expensive!" from 40 levels on, but the
+    result is in its slot with "Enchantment Cost: N" in its description. Take it if you have the levels; exactly that
+    price is charged. The line is only on screen, not on the item.
+  - Above 32,767 levels a client without the mod shows nothing or a wrong number in the price's place. The description has
+    the right one.
+  - Switched off, vanilla's limit is back.
+- **Feather Falling saves crops.** Landing on farmland in boots with Feather Falling, at any level, doesn't trample it.
+  This goes for whoever wears them, mobs included. Farmland still dries out, and without such boots it tramples as before.
 
 **Grind Enchantments costs.**
 - **Gear onto a book** costs `ceil(sum of the moved enchantments' minimum power × 0.3 + 8)` levels.
@@ -222,6 +238,9 @@ Chopping a tree's log with an axe brings the whole tree down, log by log, throug
   - Its three levels add 40, 60 and 80 percent flying speed.
   - It is found as books in End City chests (8 percent), and on books and newly crafted harnesses in the enchanting table.
   - The ID is `swift_flight:swift_flight`.
+  - Beside Temper 0.4.0 or newer, Temper's Swiftness replaces it: it isn't offered, found or listed in the creative
+    inventory any more. Temper turns it into Swiftness of the same level on what you carry, on the screen you have open
+    and on your animals. With Swiftness switched off in Temper, items keep Swift Flight and it does nothing.
 - **Transfer Pet Owner.** Write a player's name on the first page of a book and quill, then crouch and look at your pet for a second.
 - **Riding through leaves.** A horse, donkey, mule, camel, pig, strider, happy ghast, nautilus or other tagged mount (`vanilla_plus_features:rides_through_leaves`) steered by a player **with the mod on their client** walks straight through leaves, and the camera no longer catches on them. Leaves under its feet still hold it up. Players without the mod can always join; their mounts bump into leaves as in vanilla, with no rubber-banding. The client says it has the feature with a small hello message when it joins (see [docs/PROTOCOL.md](docs/PROTOCOL.md)). Switchable on the server, on by default.
 - **Call your parrot, nautilus, horse, happy ghast, dog or cat.** Each kind can be switched on or off.
@@ -393,6 +412,7 @@ There is one settings screen. Open it from Mod Menu, or bind a key under Options
   - They are stored in `config/vanilla_plus_features-server.json`.
   - Operators (permission level 2 and up) and the singleplayer host can change them from the screen. The server checks the permission, clamps every value, saves the file and sends the new settings to everyone.
   - Other players see a note saying the server owns them.
+  - Operators can save settings from a client with an older version of the mod; settings it doesn't know stay as they are.
   - On the title screen the pages edit the file your next singleplayer world uses.
 - **Client settings** are on the "On this computer" page, stored in `config/vanilla_plus_features-client.json`: return to inventory, creative opening, tooltip hint, the Close button and greyed-out box, the roomier advancements and their parts list, the roomier stonecutter with its remembered recipe and refill, the compact bars (layered hearts, layered armour, toughness bar, layer counters, layer colour) riding keeps your bars, and your tree felling choice when the server has tree felling on.
 - **Protection settings that are lists** (field types, unbreakable blocks, disabled dimensions) are edited in the server settings file under `protectionSettings`; `/protect reload` reads the file again.
@@ -433,7 +453,8 @@ All Armored Elytra versions from 1.0.0 (Minecraft 1.21) to 1.16.0 (26.3) store t
 ## Compatibility and protocol
 
 - [COMPATIBILITY.md](COMPATIBILITY.md) has the review against BuildPrint (with Toning and Blocktone) and Sorted.
-- **Temper.** [Temper](https://github.com/THENATHE/temper) has its own rules for five things from 0.3.0 on, so beside such a version these do nothing here, also when they are off in Temper: "Amethyst lifts curses" (Temper's `curse_cleanser`), "Netherite scrap clears the cost" (`scrap_clears_cost`, `scrap_anvil_cost`), "Free repairs keep the cost" and "Diamonds repair netherite" (`material_repair`; with it off, repairs are vanilla's), and "Grind enchantments", which is simply off. The log and the settings screen say so, and the saved settings stay as they are. Beside an older Temper, or without it, nothing changes.
+- **Temper.** [Temper](https://github.com/THENATHE/temper) has its own rules for five things from 0.3.0 on, so beside such a version these do nothing here, also when they are off in Temper: "Amethyst lifts curses" (Temper's `curse_cleanser`), "Netherite scrap clears the cost" (`scrap_clears_cost`, `scrap_anvil_cost`), "Free repairs keep the cost" and "Diamonds repair netherite" (`material_repair`; with it off, repairs are vanilla's), and "Grind enchantments", which is simply off. From 0.4.0 on three more are left to it: "Anvils are never too expensive", "Feather Falling saves crops" and Swift Flight, where Temper's `too_expensive`, `feather_falling_spares_farmland` and `enchantment.swiftness` decide. What is off there, neither mod does, and prices stop at 32,767 levels there. The log and the settings screen say so, and the saved settings stay as they are. Beside an older Temper, or without it, nothing changes.
+- **Tax Free Levels** takes the anvil's price limit away as well, so beside it there is no limit even with "Anvils are never too expensive" switched off. What is paid goes by its rules.
 - [docs/PROTOCOL.md](docs/PROTOCOL.md) is the open protocol Hotkey Wheel uses.
 
 ## Credits and licenses
@@ -494,7 +515,7 @@ Build with a full JDK 25:
 ```
 
 - **Outputs** go to `build/libs/`: the mod JAR, a sources JAR and the standalone resource pack ZIP.
-- **Tests.** `./gradlew build` runs the unit tests for path checking, write-back, fingerprints, the request limiter, filter matching, module slots, the tree shape check, leaf decay timing and the stonecutter recipes' gain check, harder mobs' gear tiers and scaling, saved fallen pets, healthier pets' health settings, the advancement parts list and layout, the bar layers, the stonecutter layout, riding through leaves, Time keeps passing's growth against tick-by-tick simulation, chalk's mark geometry and Chalk-world conversion, and the protection and shop checks (claim geometry, debug settings, SQLite storage, trades and donations). They need no game launch.
+- **Tests.** `./gradlew build` runs the unit tests for path checking, write-back, fingerprints, the request limiter, filter matching, module slots, the tree shape check, leaf decay timing and the stonecutter recipes' gain check, anvil prices, what is left to Temper, harder mobs' gear tiers and scaling, saved fallen pets, healthier pets' health settings, the advancement parts list and layout, the bar layers, the stonecutter layout, riding through leaves, Time keeps passing's growth against tick-by-tick simulation, chalk's mark geometry and Chalk-world conversion, and the protection and shop checks (claim geometry, debug settings, SQLite storage, trades and donations). They need no game launch.
 - **Stonecutter recipes** are generated on every build by the `generateStonecutterRecipes` task (`src/recipegen`) into `build/generated/stonecutter`, from 26.4's recipes and `src/recipegen/rules.json`; its report is `build/reports/stonecutter-recipes.txt`.
 - **Icons.** `python3 -I tools/armored_icons.py <26.3 client JAR>` draws the wing layer and writes the item definitions and models from vanilla's own chestplate definitions.
 - **HUD icons.** `python3 -I tools/hud_icons.py` draws the layer heart and toughness sprites.

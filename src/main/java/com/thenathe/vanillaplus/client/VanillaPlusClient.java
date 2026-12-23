@@ -6,10 +6,12 @@ import com.thenathe.vanillaplus.client.bars.RidingBars;
 import com.thenathe.vanillaplus.client.portable.OpenItemMarks;
 import com.thenathe.vanillaplus.client.villagerinventory.VillagerInventoryClient;
 import com.thenathe.vanillaplus.config.ServerConfig;
+import com.thenathe.vanillaplus.features.AnvilLimit;
 import com.thenathe.vanillaplus.features.TemperTakeover;
 import com.thenathe.vanillaplus.hoppers.HopperModules;
 import com.thenathe.vanillaplus.leaves.LeavesPayloads;
 import com.thenathe.vanillaplus.leaves.RideThroughLeaves;
+import com.thenathe.vanillaplus.network.AnvilPricesPayload;
 import com.thenathe.vanillaplus.network.ReturnHintPayload;
 import com.thenathe.vanillaplus.network.ReturnToInventoryPayload;
 import com.thenathe.vanillaplus.network.SettingsPayloads;
@@ -17,6 +19,7 @@ import com.thenathe.vanillaplus.network.WheelPayloads;
 import com.thenathe.vanillaplus.portable.ContainerPath;
 import com.thenathe.vanillaplus.portable.PortableKind;
 import com.thenathe.vanillaplus.trees.FellingPayloads;
+import java.util.Set;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -42,6 +45,7 @@ public final class VanillaPlusClient implements ClientModInitializer {
     public void onInitializeClient() {
         registerReceivers();
         ChalkCreativeTab.register();
+        SwiftFlightBooks.register();
         VillagerInventoryClient.initialize();
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientState.reset());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> TreeFellingChoice.reset());
@@ -82,11 +86,15 @@ public final class VanillaPlusClient implements ClientModInitializer {
     }
 
     private static void registerReceivers() {
+        AnvilLimit.setLiftedByServer(ClientState::anvilLimitLifted);
+        ClientPlayNetworking.registerGlobalReceiver(AnvilPricesPayload.TYPE, (payload, context) -> { });
         ClientPlayNetworking.registerGlobalReceiver(WheelPayloads.Hello.TYPE, (payload, context) ->
                 ClientState.hello(payload.protocolVersion(), payload.flags()));
         ClientPlayNetworking.registerGlobalReceiver(SettingsPayloads.Snapshot.TYPE, (payload, context) -> {
             ServerConfig settings = ServerConfig.fromJson(payload.json());
-            ClientState.settings(payload.canEdit(), settings, settings != null && TemperTakeover.isMarked(payload.json()));
+            Set<TemperTakeover.Feature> leftToTemper = settings == null ? Set.of() : TemperTakeover.leftToTemper(payload.json());
+            boolean liftsAnvilLimit = settings != null && AnvilLimit.isLiftedBy(settings, payload.json(), leftToTemper);
+            ClientState.settings(payload.canEdit(), settings, leftToTemper, liftsAnvilLimit);
         });
         ClientPlayNetworking.registerGlobalReceiver(ReturnToInventoryPayload.TYPE, (payload, context) -> {
             Minecraft client = context.client();
