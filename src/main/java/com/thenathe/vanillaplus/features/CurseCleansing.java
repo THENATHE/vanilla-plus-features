@@ -1,6 +1,5 @@
 package com.thenathe.vanillaplus.features;
 
-import com.thenathe.vanillaplus.config.ServerConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Prediction;
@@ -21,7 +20,7 @@ public final class CurseCleansing {
 	}
 
 	public static boolean enabled() {
-		return ServerConfig.get().curseCleanser;
+		return TemperTakeover.Feature.LIFT_CURSES.isActive();
 	}
 
 	public static boolean isAmethystShard(final ItemStack stack) {

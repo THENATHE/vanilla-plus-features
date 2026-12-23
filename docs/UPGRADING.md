@@ -7,6 +7,12 @@ Nothing is renamed: every ID, namespace, saved-data key, permission node, comman
 was, so there is no conversion step and nothing for an older version to miss. The one change is where settings live;
 those are read once from the old files, which are left exactly as they were.
 
+## From 1.3.1+26.4 to 1.3.2+26.4
+
+Replace the JAR; the resource pack stays the same and nothing stored changes. If Temper 0.3.0 or newer is installed
+too, Temper's settings decide from now on about lifting curses, clearing the repair cost with netherite scrap and repairs,
+and Grind Enchantments is off. The settings for these here do nothing while it is installed; their saved values are kept.
+
 ## From 1.3.0+26.4 to 1.3.1+26.4
 
 Replace the JAR; the resource pack stays the same. Everything 1.3.0 stored loads unchanged: the settings file, pets

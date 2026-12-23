@@ -10,6 +10,7 @@ import com.thenathe.vanillaplus.features.ArmoredElytraImport;
 import com.thenathe.vanillaplus.features.EnderChestDrops;
 import com.thenathe.vanillaplus.features.NetheriteInstamine;
 import com.thenathe.vanillaplus.features.StructurePlacement;
+import com.thenathe.vanillaplus.features.TemperTakeover;
 import com.thenathe.vanillaplus.graves.GraveCommands;
 import com.thenathe.vanillaplus.graves.Graves;
 import com.thenathe.vanillaplus.leaves.RideThroughLeaves;
@@ -56,6 +57,7 @@ public final class VanillaPlusFeatures implements ModInitializer {
         EnderChestDrops.initialize();
         PetFeatures.initialize();
         ArmoredElytraImport.initialize();
+        TemperTakeover.initialize();
         SettingsCondition.register();
         TreeFelling.initialize();
         VillagerInventories.initialize();

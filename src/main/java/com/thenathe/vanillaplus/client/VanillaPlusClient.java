@@ -6,6 +6,7 @@ import com.thenathe.vanillaplus.client.bars.RidingBars;
 import com.thenathe.vanillaplus.client.portable.OpenItemMarks;
 import com.thenathe.vanillaplus.client.villagerinventory.VillagerInventoryClient;
 import com.thenathe.vanillaplus.config.ServerConfig;
+import com.thenathe.vanillaplus.features.TemperTakeover;
 import com.thenathe.vanillaplus.hoppers.HopperModules;
 import com.thenathe.vanillaplus.leaves.LeavesPayloads;
 import com.thenathe.vanillaplus.leaves.RideThroughLeaves;
@@ -83,8 +84,10 @@ public final class VanillaPlusClient implements ClientModInitializer {
     private static void registerReceivers() {
         ClientPlayNetworking.registerGlobalReceiver(WheelPayloads.Hello.TYPE, (payload, context) ->
                 ClientState.hello(payload.protocolVersion(), payload.flags()));
-        ClientPlayNetworking.registerGlobalReceiver(SettingsPayloads.Snapshot.TYPE, (payload, context) ->
-                ClientState.settings(payload.canEdit(), ServerConfig.fromJson(payload.json())));
+        ClientPlayNetworking.registerGlobalReceiver(SettingsPayloads.Snapshot.TYPE, (payload, context) -> {
+            ServerConfig settings = ServerConfig.fromJson(payload.json());
+            ClientState.settings(payload.canEdit(), settings, settings != null && TemperTakeover.isMarked(payload.json()));
+        });
         ClientPlayNetworking.registerGlobalReceiver(ReturnToInventoryPayload.TYPE, (payload, context) -> {
             Minecraft client = context.client();
             if (ClientConfig.get().returnToInventory && client.player != null && client.gui.screen() == null) {

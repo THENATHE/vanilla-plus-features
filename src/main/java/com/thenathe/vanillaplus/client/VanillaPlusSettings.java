@@ -9,6 +9,7 @@ import com.thenathe.vanillaplus.client.settings.SettingsPage;
 import com.thenathe.vanillaplus.client.settings.SettingsStyle;
 import com.thenathe.vanillaplus.client.settings.TextListSetting;
 import com.thenathe.vanillaplus.config.ServerConfig;
+import com.thenathe.vanillaplus.features.TemperTakeover;
 import com.thenathe.vanillaplus.network.SettingsPayloads;
 import com.thenathe.vanillaplus.protection.config.ModConfig;
 import com.thenathe.vanillaplus.trees.FellingTrigger;
@@ -101,7 +102,7 @@ public final class VanillaPlusSettings {
             }
         } else {
             containerRows(containers, server, defaults);
-            repairRows(repairs, server, defaults);
+            repairRows(repairs, server, defaults, source == ServerSource.LOCAL_FILE ? TemperTakeover.inCharge() : ClientState.temperInCharge());
             buildingRows(building, server, defaults);
             creatureRows(creatures, server, defaults);
             petCareRows(creatures, server, defaults);
@@ -173,20 +174,28 @@ public final class VanillaPlusSettings {
                 .add(toggle("ender_chest_self_drop", defaults.enderChestSelfDrop, () -> server.enderChestSelfDrop, value -> server.enderChestSelfDrop = value));
     }
 
-    private static void repairRows(SettingsPage page, ServerConfig server, ServerConfig defaults) {
-        page.caption("anvil")
-                .add(toggle("no_repair_penalty", defaults.noRepairPenalty, () -> server.noRepairPenalty, value -> server.noRepairPenalty = value))
-                .add(toggle("diamond_netherite_repair", defaults.diamondNetheriteRepair, () -> server.diamondNetheriteRepair, value -> server.diamondNetheriteRepair = value))
-                .add(toggle("penalty_reset", defaults.penaltyReset, () -> server.penaltyReset, value -> server.penaltyReset = value))
-                .add(levels("penalty_reset_cost", defaults.penaltyResetCost, () -> server.penaltyResetCost, value -> server.penaltyResetCost = value))
-                .caption("armored_elytra")
+    private static void repairRows(SettingsPage page, ServerConfig server, ServerConfig defaults, boolean temperInCharge) {
+        page.caption("anvil");
+        if (temperInCharge) {
+            page.note("repairs_temper").note("penalty_reset_temper");
+        } else {
+            page.add(toggle("no_repair_penalty", defaults.noRepairPenalty, () -> server.noRepairPenalty, value -> server.noRepairPenalty = value))
+                    .add(toggle("diamond_netherite_repair", defaults.diamondNetheriteRepair, () -> server.diamondNetheriteRepair, value -> server.diamondNetheriteRepair = value))
+                    .add(toggle("penalty_reset", defaults.penaltyReset, () -> server.penaltyReset, value -> server.penaltyReset = value))
+                    .add(levels("penalty_reset_cost", defaults.penaltyResetCost, () -> server.penaltyResetCost, value -> server.penaltyResetCost = value));
+        }
+        page.caption("armored_elytra")
                 .add(toggle("armored_elytra", defaults.armoredElytra, () -> server.armoredElytra, value -> server.armoredElytra = value))
                 .add(levels("armored_elytra_cost", defaults.armoredElytraCost, () -> server.armoredElytraCost, value -> server.armoredElytraCost = value))
                 .add(toggle("armored_elytra_wings", defaults.armoredElytraWings, () -> server.armoredElytraWings, value -> server.armoredElytraWings = value))
                 .add(toggle("armored_elytra_icons", defaults.armoredElytraIcons, () -> server.armoredElytraIcons, value -> server.armoredElytraIcons = value))
                 .add(toggle("import_armored_elytra", defaults.importArmoredElytra, () -> server.importArmoredElytra, value -> server.importArmoredElytra = value))
-                .caption("grindstone")
-                .add(toggle("curse_cleanser", defaults.curseCleanser, () -> server.curseCleanser, value -> server.curseCleanser = value))
+                .caption("grindstone");
+        if (temperInCharge) {
+            page.note("curse_cleanser_temper").note("grind_enchantments_temper");
+            return;
+        }
+        page.add(toggle("curse_cleanser", defaults.curseCleanser, () -> server.curseCleanser, value -> server.curseCleanser = value))
                 .add(toggle("grind_enchantments", defaults.grindEnchantments, () -> server.grindEnchantments, value -> server.grindEnchantments = value))
                 .add(toggle("grind_extraction", defaults.grindExtraction, () -> server.grindExtraction, value -> server.grindExtraction = value))
                 .add(toggle("grind_transfer", defaults.grindTransfer, () -> server.grindTransfer, value -> server.grindTransfer = value))

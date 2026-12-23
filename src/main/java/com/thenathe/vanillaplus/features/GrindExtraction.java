@@ -27,7 +27,7 @@ public final class GrindExtraction {
     private GrindExtraction() {}
 
     public static Match match(Player player, ItemStack top, ItemStack bottom) {
-        if (!ServerConfig.get().grindEnchantments) return null;
+        if (!TemperTakeover.Feature.GRIND_ENCHANTMENTS.isActive()) return null;
         boolean transfer = top.is(Items.ENCHANTED_BOOK) && (bottom.is(Items.BOOK) || bottom.is(Items.ENCHANTED_BOOK));
         if (transfer && !ServerConfig.get().grindTransfer) return null;
         int sourceSlot = 0;

@@ -121,6 +121,10 @@ Two craftable items that go in an ordinary hopper. Everything runs on the server
 
 ### Repairs and enchanting
 
+**Beside [Temper](https://github.com/THENATHE/temper) 0.3.0 or newer** only the armored elytra parts below apply. Netherite scrap,
+amethyst and repairs go by Temper's settings, and enchantments can't be moved to books in the grindstone. See
+[Compatibility](#compatibility-and-protocol).
+
 **Anvil and grindstone order.** Each block checks its inputs in this order and uses the first match:
 
 | Grindstone inputs | Result |
@@ -429,6 +433,7 @@ All Armored Elytra versions from 1.0.0 (Minecraft 1.21) to 1.16.0 (26.3) store t
 ## Compatibility and protocol
 
 - [COMPATIBILITY.md](COMPATIBILITY.md) has the review against BuildPrint (with Toning and Blocktone) and Sorted.
+- **Temper.** [Temper](https://github.com/THENATHE/temper) has its own rules for five things from 0.3.0 on, so beside such a version these do nothing here, also when they are off in Temper: "Amethyst lifts curses" (Temper's `curse_cleanser`), "Netherite scrap clears the cost" (`scrap_clears_cost`, `scrap_anvil_cost`), "Free repairs keep the cost" and "Diamonds repair netherite" (`material_repair`; with it off, repairs are vanilla's), and "Grind enchantments", which is simply off. The log and the settings screen say so, and the saved settings stay as they are. Beside an older Temper, or without it, nothing changes.
 - [docs/PROTOCOL.md](docs/PROTOCOL.md) is the open protocol Hotkey Wheel uses.
 
 ## Credits and licenses

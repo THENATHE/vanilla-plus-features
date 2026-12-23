@@ -11,7 +11,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 /**
  * The anvil's extra operations, checked in this order: chestplate and elytra attach; an item and netherite scrap
  * clear the repair cost. After those, vanilla runs, with diamonds accepted for netherite repairs and no repair
- * cost added for a repair that adds no enchantments.
+ * cost added for a repair that adds no enchantments. All but the elytra is left to Temper where that is in charge.
  */
 public final class AnvilOperations {
     /** A matched operation: the result, its level cost, and how many of the right-hand item it uses. */
@@ -26,7 +26,7 @@ public final class AnvilOperations {
             ItemStack armored = ArmoredElytra.attach(input, addition, registries);
             return armored.isEmpty() ? null : new Operation(armored, ServerConfig.get().armoredElytraCost);
         }
-        if (ServerConfig.get().penaltyReset && addition.is(Items.NETHERITE_SCRAP) && GrindstoneOperations.isWorked(input)) {
+        if (TemperTakeover.Feature.CLEAR_COST.isActive() && addition.is(Items.NETHERITE_SCRAP) && GrindstoneOperations.isWorked(input)) {
             return new Operation(GrindstoneOperations.penaltyFree(input), ServerConfig.get().penaltyResetCost);
         }
         return null;
@@ -43,7 +43,7 @@ public final class AnvilOperations {
      */
     public static boolean skipsRepairPenalty(ItemStack input, ItemStack addition, ItemEnchantments.Mutable combined,
                                              int materialUsed) {
-        if (!ServerConfig.get().noRepairPenalty || addition.isEmpty()) {
+        if (!TemperTakeover.Feature.KEEP_REPAIR_COST.isActive() || addition.isEmpty()) {
             return false;
         }
         if (materialUsed > 0) {
@@ -60,7 +60,7 @@ public final class AnvilOperations {
 
     /** Anything that repairs with netherite ingots repairs with diamonds too, the same amount per item. */
     public static boolean acceptsDiamondRepair(ItemStack item, ItemStack repairItem) {
-        if (!ServerConfig.get().diamondNetheriteRepair || !repairItem.is(Items.DIAMOND)) {
+        if (!TemperTakeover.Feature.DIAMOND_REPAIR.isActive() || !repairItem.is(Items.DIAMOND)) {
             return false;
         }
         var repairable = item.get(DataComponents.REPAIRABLE);

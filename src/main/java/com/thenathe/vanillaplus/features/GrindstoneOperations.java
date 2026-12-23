@@ -17,7 +17,8 @@ import net.minecraft.world.item.Items;
  *   <li>an enchanted item and a book: the enchantments move onto the book;</li>
  *   <li>an enchanted book and a book: one enchantment moves across;</li>
  * </ol>
- * and anything else is left to vanilla. None of these give experience.
+ * and anything else is left to vanilla. None of these give experience. Only the first is still done here where Temper is
+ * in charge (see {@link TemperTakeover}).
  */
 public final class GrindstoneOperations {
     public enum Kind { DETACH_ELYTRA, RESET_PENALTY, CLEANSE, EXTRACT }
@@ -59,10 +60,16 @@ public final class GrindstoneOperations {
 
     /**
      * Merging two items keeps only the first one's data, so a second armored chestplate would lose its elytra.
-     * Vanilla's merge is refused when the lower slot holds one.
+     * Vanilla's merge is refused when the lower slot holds one. Beside a Temper that is in charge, only what Temper
+     * works on it with is let through above it: a shard, or scrap if it has a repair cost. Both keep the rest of the item.
      */
     public static boolean blocksVanillaMerge(ItemStack top, ItemStack bottom) {
-        return !top.isEmpty() && ArmoredElytra.isArmored(bottom);
+        return !top.isEmpty() && ArmoredElytra.isArmored(bottom)
+                && !(TemperTakeover.inCharge() && isTemperJob(top, bottom));
+    }
+
+    private static boolean isTemperJob(ItemStack top, ItemStack armored) {
+        return CurseCleansing.isAmethystShard(top) || top.is(Items.NETHERITE_SCRAP) && isWorked(armored);
     }
 
     private static Operation detach(Player player, ItemStack top, ItemStack bottom) {
@@ -86,7 +93,7 @@ public final class GrindstoneOperations {
     }
 
     private static Operation resetPenalty(ItemStack top, ItemStack bottom) {
-        if (!ServerConfig.get().penaltyReset) {
+        if (!TemperTakeover.Feature.CLEAR_COST.isActive()) {
             return null;
         }
         int itemSlot;
@@ -142,9 +149,8 @@ public final class GrindstoneOperations {
 
     /** Which extra items the two grindstone input slots accept. */
     public static boolean acceptsExtra(ItemStack stack) {
-        ServerConfig config = ServerConfig.get();
-        return config.grindEnchantments && stack.is(Items.BOOK)
-                || config.penaltyReset && stack.is(Items.NETHERITE_SCRAP)
-                || config.curseCleanser && stack.is(Items.AMETHYST_SHARD);
+        return TemperTakeover.Feature.GRIND_ENCHANTMENTS.isActive() && stack.is(Items.BOOK)
+                || TemperTakeover.Feature.CLEAR_COST.isActive() && stack.is(Items.NETHERITE_SCRAP)
+                || CurseCleansing.enabled() && stack.is(Items.AMETHYST_SHARD);
     }
 }

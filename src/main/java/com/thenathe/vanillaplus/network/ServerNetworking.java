@@ -2,6 +2,7 @@ package com.thenathe.vanillaplus.network;
 
 import com.thenathe.vanillaplus.config.FeatureSwitches;
 import com.thenathe.vanillaplus.config.ServerConfig;
+import com.thenathe.vanillaplus.features.TemperTakeover;
 import com.thenathe.vanillaplus.portable.PortableOpening;
 import java.util.List;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -70,7 +71,8 @@ public final class ServerNetworking {
 
     public static void sendSettings(ServerPlayer player) {
         if (ServerPlayNetworking.canSend(player, SettingsPayloads.Snapshot.TYPE)) {
-            ServerPlayNetworking.send(player, new SettingsPayloads.Snapshot(mayEditSettings(player), ServerConfig.get().toJson()));
+            ServerPlayNetworking.send(player, new SettingsPayloads.Snapshot(mayEditSettings(player),
+                    TemperTakeover.markSettings(ServerConfig.get().toJson())));
         }
     }
 

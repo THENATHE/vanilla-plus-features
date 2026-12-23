@@ -132,6 +132,27 @@ Fabric's message names the conflict ("is incompatible with any version of mod 'V
 replacing Vanilla+ Features; the right fix is to remove the standalone mod. Fabric's `breaks` field has no room for a
 custom message.
 
+## Temper (1.3.2)
+
+Temper is by the same author. From 0.3.0 on it has its own rules for five things this mod also does, so beside it this mod
+does none of them, whatever is set here or there. Alone or beside an older Temper, all five work here as before.
+
+| Setting here | Beside Temper 0.3.0 or newer |
+|---|---|
+| Amethyst lifts curses | Temper does it, at the grindstone and the smithing table, by its `curse_cleanser` |
+| Netherite scrap clears the cost | Temper does it, at the grindstone and the anvil, by its `scrap_clears_cost` and `scrap_anvil_cost` |
+| Free repairs keep the cost | Temper's `material_repair` decides. With it off, and when combining two items, the cost rises as in vanilla |
+| Diamonds repair netherite | Temper's `material_repair` decides. With it off, only netherite ingots repair netherite |
+| Grind enchantments | Off |
+
+- The version is read through Fabric Loader once at start-up. There is no dependency entry and no upper limit.
+- The saved settings aren't changed, so they apply again once Temper is removed.
+- The settings screen goes by what the server says, not by whether the client has Temper.
+- This mod's grindstone hooks run first and hand what they don't use to the slots and results that were there before.
+- Anything above an armored chestplate in a grindstone is refused, since its elytra would be lost. Beside such a Temper there
+  are two exceptions, which keep the elytra: an amethyst shard, and netherite scrap if the chestplate has a repair cost.
+- Run in server game tests (`-PotherMods=<Temper JAR>`): beside Temper 0.3.0 with its settings on and off, beside 0.2.0, and alone.
+
 ## Not verified
 
 These remain open:

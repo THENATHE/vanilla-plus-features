@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.2+26.4 (2026-12-22)
+
+What Temper also does is left to Temper when both are installed.
+
+- **Beside Temper 0.3.0 or newer** five things do nothing here any more, and Temper's settings decide, also when they are off there:
+  - "Amethyst lifts curses": Temper does it at the grindstone and the smithing table (`curse_cleanser`).
+  - "Netherite scrap clears the cost": Temper does it at the grindstone and the anvil (`scrap_clears_cost`, `scrap_anvil_cost`).
+  - "Free repairs keep the cost" and "Diamonds repair netherite": Temper's `material_repair` decides. With it off, repairs are vanilla's.
+  - "Grind enchantments" is off.
+- The log says so once for each at start-up, and the settings screen shows notes in place of the switches, going by the server's Temper and not the client's. The saved settings aren't changed.
+- **Alone, or beside an older Temper,** everything works exactly as before.
+- **Armored chestplates.** Beside such a Temper, an armored chestplate can also lie below a shard, or below scrap if it has a repair cost. Anything else above it is still refused, since the elytra would be lost.
+- **Upgrading from 1.3.1+26.4:** replace the JAR. The resource pack is unchanged, byte for byte, so `resource-pack-sha1` stays `2bdae5a1d8d12e63ef8fc7a1ee5428e80d3fc572`. Settings and worlds load unchanged.
+- **Tested on 26.4:** 195 unit tests (24 new: which Temper versions take over, what is left to them, and what the settings screen is told). 29 server game tests (9 new), run alone, beside Temper 0.3.0 with its settings on and off, and beside Temper 0.2.0: each thing happens once, by the rules of the mod in charge, and an armored chestplate goes through all of them without losing its elytra. With a client, on a dedicated server: every anvil, grindstone and smithing check without Temper and without the mod on the client (the resource pack wasn't served in that run); the same stations and the settings screen beside Temper 0.3.0 with both mods on the client.
+- **Not tested:** several players at once, and the rest of the in-game QA, which this version doesn't touch.
+
 ## 1.3.1+26.4 (2026-12-09)
 
 Every tamed pet now leaves a collar when it dies, whether or not anyone put one on it.

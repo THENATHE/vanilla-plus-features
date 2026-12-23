@@ -12,6 +12,7 @@ public final class ClientState {
     private static int flags;
     private static ServerConfig serverSettings;
     private static boolean mayEditServerSettings;
+    private static boolean temperInCharge;
     private static int nextRequestId;
     private static PendingOpen pendingOpen;
 
@@ -27,10 +28,11 @@ public final class ClientState {
         flags = newFlags;
     }
 
-    static void settings(boolean canEdit, ServerConfig settings) {
+    static void settings(boolean canEdit, ServerConfig settings, boolean leftToTemper) {
         boolean chalkChanged = serverSettings != null && settings != null && serverSettings.chalk != settings.chalk;
         mayEditServerSettings = canEdit;
         serverSettings = settings;
+        temperInCharge = leftToTemper;
         if (chalkChanged) {
             // The chalk entries in the creative menu follow the switch the next time the menu opens.
             CreativeModeTabsAccessor.vanillaPlus$setCachedParameters(null);
@@ -42,6 +44,7 @@ public final class ClientState {
         flags = 0;
         serverSettings = null;
         mayEditServerSettings = false;
+        temperInCharge = false;
         pendingOpen = null;
     }
 
@@ -57,6 +60,11 @@ public final class ClientState {
 
     public static boolean mayEditServerSettings() {
         return mayEditServerSettings;
+    }
+
+    /** Whether the connected server leaves to Temper what both mods do. */
+    public static boolean temperInCharge() {
+        return temperInCharge;
     }
 
     static int startOpen(PortableKind kind, ContainerPath path) {
