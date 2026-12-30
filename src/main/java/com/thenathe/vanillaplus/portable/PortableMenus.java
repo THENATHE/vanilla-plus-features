@@ -14,6 +14,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.ShulkerBoxMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.gamerules.GameRules;
 
 /**
@@ -65,16 +67,26 @@ public final class PortableMenus {
      * their items instead. With keepInventory the inventory is kept, and vanilla's handling is right.
      */
     static void dropCarriedOnDeath(AbstractContainerMenu menu, Player player) {
-        ItemStack carried = menu.getCarried();
-        if (carried.isEmpty() || player.isAlive() || !(player instanceof ServerPlayer serverPlayer)
-                || serverPlayer.level().getGameRules().get(GameRules.KEEP_INVENTORY)) {
+        if (player instanceof ServerPlayer serverPlayer && losesItems(serverPlayer)) {
+            dropAtDeath(serverPlayer, menu.getCarried());
+            menu.setCarried(ItemStack.EMPTY);
+        }
+    }
+
+    /** The player is dead and their inventory doesn't come back with them. */
+    static boolean losesItems(ServerPlayer player) {
+        return !player.isAlive() && !player.level().getGameRules().get(GameRules.KEEP_INVENTORY);
+    }
+
+    /** Curse of Vanishing destroys an item here as it does in the inventory. */
+    static void dropAtDeath(ServerPlayer player, ItemStack stack) {
+        if (EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
             return;
         }
-        ItemEntity dropped = serverPlayer.createItemStackToDrop(carried, true, false);
+        ItemEntity dropped = stack.isEmpty() ? null : player.createItemStackToDrop(stack, true, false);
         if (dropped != null) {
-            serverPlayer.level().addFreshEntity(dropped);
+            player.level().addFreshEntity(dropped);
         }
-        menu.setCarried(ItemStack.EMPTY);
     }
 
     /** Shulker box contents backed by the item: every change is written into the real item straight away. */

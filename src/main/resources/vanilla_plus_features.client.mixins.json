@@ -17,9 +17,11 @@
         "CreativeModeTabsAccessor",
         "HudAccessor",
         "HudBarsMixin",
+        "MouseHandlerMixin",
         "SlotWidgetMixin",
         "StonecutterMenuMixin",
         "StonecutterScreenMixin",
+        "turtleshell.ShulkerBoxRendererMixin",
         "villagerinventory.MenuScreensMixin"
     ],
     "injectors": {

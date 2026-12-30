@@ -3,10 +3,14 @@ package com.thenathe.vanillaplus.portable;
 import com.thenathe.vanillaplus.config.ServerConfig;
 import net.minecraft.world.item.ItemStack;
 
-/** What an open request targets; the ordinal values are the protocol's kind bytes. */
+/**
+ * What opens from an item. The first two are the wheel protocol's kinds and their ordinals its kind bytes; crafting
+ * stations aren't part of that protocol.
+ */
 public enum PortableKind {
     SHULKER_BOX,
-    ENDER_CHEST;
+    ENDER_CHEST,
+    CRAFTING_STATION;
 
     public static PortableKind byId(int id) {
         return id == 0 ? SHULKER_BOX : id == 1 ? ENDER_CHEST : null;
@@ -16,7 +20,10 @@ public enum PortableKind {
         if (PortableItems.isShulkerBox(stack) && stack.getCount() == 1) {
             return SHULKER_BOX;
         }
-        return PortableItems.isEnderChest(stack) ? ENDER_CHEST : null;
+        if (PortableItems.isEnderChest(stack)) {
+            return ENDER_CHEST;
+        }
+        return CraftingStation.of(stack) != null ? CRAFTING_STATION : null;
     }
 
     public int id() {
@@ -24,6 +31,11 @@ public enum PortableKind {
     }
 
     public boolean enabled() {
-        return this == SHULKER_BOX ? ServerConfig.get().openShulkerBoxes : ServerConfig.get().openEnderChests;
+        ServerConfig config = ServerConfig.get();
+        return switch (this) {
+            case SHULKER_BOX -> config.openShulkerBoxes;
+            case ENDER_CHEST -> config.openEnderChests;
+            case CRAFTING_STATION -> config.openStations;
+        };
     }
 }

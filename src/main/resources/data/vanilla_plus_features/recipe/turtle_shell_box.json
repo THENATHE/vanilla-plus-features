@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanilla_plus_features:settings",
+      "settings": [
+        "turtleShellBox"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      "minecraft:chest",
+      "minecraft:barrel"
+    ],
+    "minecraft:turtle_scute",
+    "minecraft:turtle_scute"
+  ],
+  "result": {
+    "id": "minecraft:green_shulker_box",
+    "components": {
+      "minecraft:custom_data": {
+        "vanilla_plus_features:turtle_shell_box": {}
+      },
+      "minecraft:item_name": {
+        "translate": "item.vanilla_plus_features.turtle_shell_box",
+        "fallback": "Turtle Shell Box"
+      },
+      "minecraft:custom_model_data": {
+        "strings": [
+          "vanilla_plus_features:turtle_shell_box"
+        ]
+      }
+    }
+  }
+}

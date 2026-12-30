@@ -7,6 +7,33 @@ Nothing is renamed: every ID, namespace, saved-data key, permission node, comman
 was, so there is no conversion step and nothing for an older version to miss. The one change is where settings live;
 those are read once from the old files, which are left exactly as they were.
 
+## From 1.3.3+26.4 to 1.4.0+26.4
+
+Replace the JAR. Everything 1.3.3 stored loads unchanged, and nothing it stored is renamed or converted. The resource pack
+changed (it now draws the Turtle Shell Box), so a server that offers it serves 1.4.0's
+`vanilla-plus-features-resources-1.4.0+26.4.zip` and updates `resource-pack-sha1`.
+
+New settings, added to the settings file at their defaults the next time the settings are saved:
+
+- `turtleShellBox` ("Turtle Shell Box") starts **on** for an updating server too, so the recipe is there from the first start.
+  Switch it off to take the recipe away; boxes already made stay what they are.
+- `openingCounts` ("Count as a real opening") starts **on** too. From the first start, a box or ender chest opened from the
+  inventory counts in the statistics, and sculk sensors and wardens notice it. Switch it off to keep 1.3.3's way.
+- `openStations` ("Open crafting blocks in hand") starts off.
+- `ruleBook` and the other `ruleBook...` keys start off, and the rule book does nothing until a book is stored.
+- On the client, `keepPointer` ("Keep the mouse pointer in place") starts on.
+
+New things that are stored, all under this mod's own names:
+
+- saved data `vanilla_plus_features:rule_book` (the book, who accepted it and the welcome items), written only once the rule
+  book is used;
+- a Turtle Shell Box is the game's green shulker box with ordinary data on the item: custom data
+  `vanilla_plus_features:turtle_shell_box`, an item name and a custom model data string. A placed one keeps them in its
+  block entity. Without the mod it stays a green shulker box with everything in it.
+
+Clients with an older version of the mod can still join; they don't know the new settings and leave them as they are on the
+server.
+
 ## From 1.3.2+26.4 to 1.3.3+26.4
 
 Replace the JAR; the resource pack stays the same and nothing stored changes. Two settings are new and start on for an
@@ -92,7 +119,7 @@ Vanilla Chalk" pack released before 1.3.0 is no longer needed.
 
 | What was stored | Where | In 1.3.0 |
 | --- | --- | --- |
-| Server settings | `config/vanilla_plus_features-server.json` | Same file and keys. New keys are added at their defaults: `chalk...`, `protection`, `shops`, `protectionSettings`, and the new features' keys (`hopperModule...`, `stonecutter...`, `slabReassembly`, `fastLeafDecay` and `leafDecay...`, `treeFelling...`, `villagerInventor...`, `bulkTrad...`, `mobCounts` and the `...Count` keys, `perPlayerSpawning`, `spawnCeiling`, `afk...`, `clearableOutposts` and `outpost...`, `harderMobs...`, `mob...` and `elite...`, `petCollars`, `healthierPets` and `pet...`, `openingSounds`, `openNowLore`, `rideThroughLeaves`, `catchUp...`) |
+| Server settings | `config/vanilla_plus_features-server.json` | Same file and keys. New keys are added at their defaults: `chalk...`, `protection`, `shops`, `protectionSettings`, and the new features' keys (`hopperModule...`, `stonecutter...`, `slabReassembly`, `fastLeafDecay` and `leafDecay...`, `treeFelling...`, `villagerInventor...`, `bulkTrad...`, `mobCounts` and the `...Count` keys, `perPlayerSpawning`, `spawnCeiling`, `afk...`, `clearableOutposts` and `outpost...`, `harderMobs...`, `mob...` and `elite...`, `petCollars`, `healthierPets` and `pet...`, `openingSounds`, `openNowLore`, `openingCounts`, `openStations`, `rideThroughLeaves`, `catchUp...`) |
 | Client settings | `config/vanilla_plus_features-client.json` | Same file and keys; the new client-only features' keys are added at their defaults (on) |
 | Graves | Saved data `vanilla_plus_features:graves` | Unchanged |
 | Armored chestplates, pet horns, Swift Flight | Item components, custom data `vpp_pet_call`, saved data `vpp_mod_suite:called_pets`, enchantment `swift_flight:swift_flight` | Unchanged |

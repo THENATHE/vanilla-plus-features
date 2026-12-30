@@ -86,7 +86,7 @@ Vanilla+ Features lets a client mod such as Hotkey Wheel list the shulker boxes 
 
 - **message** is a short line the client may show, for example in the action bar.
 - The server sends exactly one `open_result` per `open` it receives, rate-limited ones included.
-- On status 0 the server also opens the screen through vanilla's normal open-screen packet:
+- On status 0 the server also opens the screen through vanilla's normal open-screen packet. A screen the player had open is replaced without a close packet for it, so the mouse pointer stays where it is:
   - a shulker box opens vanilla's shulker box menu;
   - an ender chest opens vanilla's 3-row chest menu, titled `container.enderchest`.
 
@@ -128,10 +128,13 @@ These apply to every way of opening, not only this protocol:
 
 These are not part of the wheel protocol. Wheel clients can ignore them.
 
+Crafting stations, which open from the inventory when the server has `openStations` on, are not part of the wheel protocol either: `hello` has no flag for them, `list` leaves them out, and `open` answers status 4 for any `kind` but 0 and 1.
+
 | ID | Direction | Fields | Purpose |
 |---|---|---|---|
 | `vanilla_plus_features:return_to_inventory` | S2C | none | The player closed a box opened from the inventory screen; reopen the inventory. The server also uses "can send this" to detect the mod on the client. |
 | `vanilla_plus_features:return_hint` | C2S | none | Sent just before an `open` made from the creative inventory, so the box returns there on close. |
+| `vanilla_plus_features:open_station` | C2S | VarInt `inventoryIndex` (0 to 35, or 40) | Open the crafting table, stonecutter, smithing table, loom, cartography table or grindstone in that inventory slot. Sent for a right-click in the creative inventory, after `return_hint` when the inventory should come back on close. It counts towards the 5 `open` requests per second; a refusal comes back as an action bar line. The client knows whether stations open from `openStations` in `server_settings`. |
 | `vanilla_plus_features:server_settings` | S2C | boolean `canEdit`; UTF-8 string (max 65536) JSON | The server settings and whether this player may edit them. Since 1.3.2 the JSON also has `temperInCharge` (true) while the server leaves to Temper what both mods do (`curseCleanser`, `penaltyReset`, `noRepairPenalty`, `diamondNetheriteRepair`, `grindEnchantments`); it isn't a setting. Since 1.3.3 `leftToTemper` comes with it, a list of what is left: `LIFT_CURSES`, `CLEAR_COST`, `KEEP_REPAIR_COST`, `DIAMOND_REPAIR` and `GRIND_ENCHANTMENTS` from Temper 0.3.0 on, and also `NO_ANVIL_LIMIT`, `SAVE_CROPS` and `SWIFT_FLIGHT` (`noAnvilLimit`, `featherFallingSavesCrops`, `swiftFlight` and `swiftFlightBookLoot`) from 0.4.0 on. |
 | `vanilla_plus_features:update_server_settings` | C2S | UTF-8 string (max 65536) JSON | An operator's edited settings. The server checks the permission (operator level 2, or the singleplayer host) and clamps every value. Since 1.3.3 a setting that isn't in the JSON stays as it is on the server; before, it went back to its default. |
 | `vanilla_plus_features:anvil_prices` | S2C | none | Since 1.3.3. Never sent. The server uses "can send this" to tell that the client's anvil screen shows prices from 40 levels on, and puts the price in the result's description for clients that can't receive it. |

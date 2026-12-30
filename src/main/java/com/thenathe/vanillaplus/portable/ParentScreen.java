@@ -5,7 +5,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
 import org.jspecify.annotations.Nullable;
 
-/** The screen to go back to when the player closes an opened box: the chest or box it was opened from. */
+/** The screen to go back to when the player closes an opened box or station: the chest, box or station it was opened from. */
 public sealed interface ParentScreen {
     /** Reopens the screen if it is still allowed; does nothing otherwise. */
     void reopen(ServerPlayer player);

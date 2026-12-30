@@ -53,7 +53,7 @@ public final class KitSettingsScreen extends Screen {
     private final List<AbstractWidget> listWidgets = new ArrayList<>();
     private final List<KitButton> navButtons = new ArrayList<>();
 
-    private enum RowKind { CAPTION, HEADER, NOTE, SETTING, LIST, TILES }
+    private enum RowKind { CAPTION, HEADER, NOTE, SETTING, LIST, TILES, TEXT, ACTION }
 
     /** A laid-out line of the list. {@code source} is the caption, note or setting it shows. */
     private record ListRow(RowKind kind, Object source, int y, int h, boolean grouped, List<Placed> widgets) {
@@ -164,6 +164,11 @@ public final class KitSettingsScreen extends Screen {
 
     // Building the list
 
+    /** Lays the rows out again, for notes whose text changed. */
+    public void refresh() {
+        rebuildList();
+    }
+
     private void rebuildList() {
         for (AbstractWidget widget : listWidgets) {
             removeWidget(widget);
@@ -219,21 +224,32 @@ public final class KitSettingsScreen extends Screen {
             } else if (row instanceof PageRow.Note note) {
                 y = addNote(note, y);
                 grouped = false;
-            } else if (row instanceof Setting setting) {
-                y = addSetting(setting, y, grouped);
-            } else if (row instanceof TextListSetting list) {
-                y = addList(list, y, grouped);
+            } else {
+                y = addRow(row, y, grouped);
             }
         }
         return y;
+    }
+
+    /** Adds a row that search can find too. */
+    private int addRow(PageRow row, int y, boolean grouped) {
+        return switch (row) {
+            case Setting setting -> addSetting(setting, y, grouped);
+            case TextListSetting list -> addList(list, y, grouped);
+            case TextSetting text -> addText(text, y, grouped);
+            case ActionRow action -> addAction(action, y, grouped);
+            case PageRow.Caption caption -> y;
+            case PageRow.Note note -> y;
+            case Preset preset -> y;
+        };
     }
 
     private int buildSearchResults(int y) {
         String needle = query.toLowerCase(Locale.ROOT);
         for (SettingsPage page : pages) {
             List<PageRow> matches = page.rows().stream()
-                    .filter(row -> (row instanceof Setting || row instanceof TextListSetting)
-                            && ((Described) row).label().getString().toLowerCase(Locale.ROOT).contains(needle))
+                    .filter(row -> row instanceof Described described && !(row instanceof Preset)
+                            && described.label().getString().toLowerCase(Locale.ROOT).contains(needle))
                     .toList();
             if (matches.isEmpty()) {
                 continue;
@@ -242,7 +258,7 @@ public final class KitSettingsScreen extends Screen {
             rows.add(new ListRow(RowKind.HEADER, page.name(), y, headerH, false, List.of()));
             y += headerH;
             for (PageRow row : matches) {
-                y = row instanceof Setting setting ? addSetting(setting, y, true) : addList((TextListSetting) row, y, true);
+                y = addRow(row, y, true);
             }
         }
         return y;
@@ -282,7 +298,7 @@ public final class KitSettingsScreen extends Screen {
     }
 
     private int addNote(PageRow.Note note, int y) {
-        int lines = font.split(note.text(), layout.listW()).size();
+        int lines = font.split(note.text().get(), layout.listW()).size();
         int h = lines * 10 + 8;
         rows.add(new ListRow(RowKind.NOTE, note, y, h, false, List.of()));
         return y + h;
@@ -365,6 +381,29 @@ public final class KitSettingsScreen extends Screen {
         return y + h;
     }
 
+    /** Label and reset on the first line, a field as wide as the list under them. */
+    private int addText(TextSetting text, int y, boolean grouped) {
+        FramedTextField field = new FramedTextField(look, 0, 0, layout.listW(), 20, text.placeholder(), false);
+        field.setMaxLength(text.maxLength());
+        field.setValue(text.value());
+        field.moveCursorToStart(false);
+        field.setResponder(text::set);
+        List<Placed> placed = List.of(
+                new Placed(new ResetButton(look, text, this::rebuildList), layout.resetDx(), 2),
+                new Placed(field, 0, SettingsLayout.ROW_H));
+        register(placed);
+        int h = SettingsLayout.ROW_H + 20 + 6;
+        rows.add(new ListRow(RowKind.TEXT, text, y, h, grouped, placed));
+        return y + h;
+    }
+
+    private int addAction(ActionRow action, int y, boolean grouped) {
+        List<Placed> placed = List.of(new Placed(new KitButton(look, 0, 0, layout.listW(), 20, action.label(), action.action()), 0, 2));
+        register(placed);
+        rows.add(new ListRow(RowKind.ACTION, action, y, SettingsLayout.ROW_H, grouped, placed));
+        return y + SettingsLayout.ROW_H;
+    }
+
     private void addToList(TextListSetting list, FramedTextField field) {
         if (list.add(field.getValue())) {
             refocusList = list;
@@ -404,7 +443,7 @@ public final class KitSettingsScreen extends Screen {
                 int x = layout.listX() + placed.dx();
                 int y = top + placed.dy();
                 if (widget instanceof FramedTextField field) {
-                    field.setFrame(x, y, layout.listW() - ADD_W - 4, 20);
+                    field.moveFrame(x, y);
                 } else {
                     widget.setX(x);
                     widget.setY(y);
@@ -614,15 +653,15 @@ public final class KitSettingsScreen extends Screen {
             case CAPTION -> drawCaption(graphics, (CaptionState) row.source(), row, top + row.h() - 12);
             case HEADER -> drawPageHeader(graphics, (Component) row.source(), top + row.h() - 13);
             case NOTE -> drawNote(graphics, (PageRow.Note) row.source(), top);
-            case SETTING, LIST -> drawSettingLabel(graphics, (Described) row.source(), row, top);
-            case TILES -> {
+            case SETTING, LIST, TEXT -> drawSettingLabel(graphics, (Described) row.source(), row, top);
+            case TILES, ACTION -> {
             }
         }
     }
 
     private void drawSettingLabel(GuiGraphicsExtractor graphics, Described setting, ListRow row, int top) {
         int labelColour = look.label(true);
-        int roomDx = row.kind() == RowKind.LIST ? layout.resetDx() : layout.controlDx();
+        int roomDx = row.kind() == RowKind.LIST || row.kind() == RowKind.TEXT ? layout.resetDx() : layout.controlDx();
         String label = Ink.trim(font, setting.label().getString(), roomDx - 8);
         graphics.text(font, label, layout.listX(), top + 8, labelColour, look.panelShadow());
         if (setting.changed()) {
@@ -690,7 +729,7 @@ public final class KitSettingsScreen extends Screen {
 
     private void drawNote(GuiGraphicsExtractor graphics, PageRow.Note note, int top) {
         int y = top + 4;
-        for (FormattedCharSequence line : font.split(note.text(), layout.listW())) {
+        for (FormattedCharSequence line : font.split(note.text().get(), layout.listW())) {
             graphics.text(font, line, layout.listX(), y, look.label(true), look.panelShadow());
             y += 10;
         }

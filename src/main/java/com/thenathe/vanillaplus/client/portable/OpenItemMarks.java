@@ -13,13 +13,14 @@ import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
 
 /**
- * The screen of a box or ender chest opened from an item: a Close button below it, and the item itself greyed out
+ * The screen of a box, ender chest or crafting station opened from an item: a Close button below it, and the item itself greyed out
  * in its slot. Both are only looks; the server decides everything, and closing works exactly as Escape does.
  *
  * <p>The server names the screen and the slots right after opening it ({@link OpenedItemPayload}); the marks are
@@ -44,8 +45,14 @@ public final class OpenItemMarks {
                 received(context.client(), payload.containerId(), payload.slots()));
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> addCloseButton(screen));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (containerId != NONE && markedScreen(client.gui.screen()) == null) {
+            if (containerId == NONE) {
+                return;
+            }
+            AbstractContainerScreen<?> screen = markedScreen(client.gui.screen());
+            if (screen == null) {
                 forget();
+            } else {
+                followScreen(screen);
             }
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> forget());
@@ -60,6 +67,11 @@ public final class OpenItemMarks {
     private static void forget() {
         containerId = NONE;
         slots = Set.of();
+    }
+
+    /** Whether an opened item's screen is showing, or was until this tick. */
+    static boolean isShown() {
+        return containerId != NONE;
     }
 
     private static AbstractContainerScreen<?> markedScreen(Screen screen) {
@@ -83,7 +95,7 @@ public final class OpenItemMarks {
         return OVERLAY_COLOUR;
     }
 
-    /** Adds the Close button once per layout of the screen, below it, or beside it if the window is too short. */
+    /** Adds the Close button once per layout of the screen. */
     private static void addCloseButton(Screen screen) {
         AbstractContainerScreen<?> containerScreen = markedScreen(screen);
         if (containerScreen == null || !ClientConfig.get().closeButton) {
@@ -93,6 +105,27 @@ public final class OpenItemMarks {
         if (widgets.stream().anyMatch(CloseButton.class::isInstance)) {
             return;
         }
+        ScreenPosition position = buttonPosition(containerScreen);
+        if (position != null) {
+            widgets.add(new CloseButton(position.x(), position.y(), containerScreen));
+        }
+    }
+
+    /** The recipe book moves a crafting screen aside; the Close button goes with it. */
+    private static void followScreen(AbstractContainerScreen<?> screen) {
+        for (AbstractWidget widget : Screens.getWidgets(screen)) {
+            if (widget instanceof CloseButton) {
+                ScreenPosition position = buttonPosition(screen);
+                if (position != null) {
+                    widget.setPosition(position.x(), position.y());
+                }
+                return;
+            }
+        }
+    }
+
+    /** Below the screen, or beside it if the window is too short; null if there is no room. */
+    private static ScreenPosition buttonPosition(AbstractContainerScreen<?> containerScreen) {
         AbstractContainerScreenAccessor layout = (AbstractContainerScreenAccessor) containerScreen;
         int left = layout.vanillaPlus$leftPos();
         int top = layout.vanillaPlus$topPos();
@@ -111,9 +144,9 @@ public final class OpenItemMarks {
             y = bottom - BUTTON_HEIGHT;
         } else {
             // No room anywhere outside the screen; Escape still closes it.
-            return;
+            return null;
         }
-        widgets.add(new CloseButton(x, y, containerScreen));
+        return new ScreenPosition(x, y);
     }
 
     private static final class CloseButton extends Button.Plain {

@@ -135,7 +135,7 @@ Fabric's message names the conflict ("is incompatible with any version of mod 'V
 replacing Vanilla+ Features; the right fix is to remove the standalone mod. Fabric's `breaks` field has no room for a
 custom message.
 
-## Temper (1.3.2 and 1.3.3)
+## Temper (1.3.2 to 1.4.0)
 
 Temper is by the same author. From 0.3.0 on it has its own rules for five things this mod also does, so beside it this mod
 does none of them, whatever is set here or there. From 0.4.0 on three more are left to it in the same way. Alone or beside an
@@ -143,7 +143,7 @@ older Temper, everything works here as before.
 
 | Setting here | Beside Temper 0.3.0 or newer, or as noted |
 |---|---|
-| Amethyst lifts curses | Temper does it, at the grindstone and the smithing table, by its `curse_cleanser` |
+| Amethyst lifts curses | Temper does it, by its `curse_cleanser`: at the grindstone, and before Temper 0.5.0 also at the smithing table. From 0.5.0 on nothing lifts curses at a smithing table |
 | Netherite scrap clears the cost | Temper does it, at the grindstone and the anvil, by its `scrap_clears_cost` and `scrap_anvil_cost` |
 | Free repairs keep the cost | Temper's `material_repair` decides. With it off, and when combining two items, the cost rises as in vanilla |
 | Diamonds repair netherite | Temper's `material_repair` decides. With it off, only netherite ingots repair netherite |
@@ -166,6 +166,43 @@ older Temper, everything works here as before.
   this one into Swiftness within a second. With books allowed there and Swiftness on, whoever is quicker than that pays the
   usual price and the harness gets Swiftness. With Swiftness off in Temper, the harness gets Swift Flight, which does nothing.
 - Temper 0.3.0 counts every enchantment as its top level, Swift Flight included.
+
+**Crafting stations opened from the inventory (1.4.0, `openStations`).** A grindstone, smithing table or stonecutter opened
+from its item is the game's own menu, so Temper's changes to those menus are in it, and so are this mod's stand-down rules.
+
+- Checked by doing each job at a placed station and at one opened from its item and comparing everything: the result shown and
+  taken, what is left, levels, experience, sounds, and what a close gives back. Each with a click, a shift-click, a number key
+  and the drop key, and once with a full inventory. The jobs: lifting curses and clearing the cost in either order, taking
+  enchantments off (resting ones too), joining worn items, an item with Refusal, an armored chestplate, pinnacle upgrades with
+  and without the levels, gilded and netherite upgrades, salvaging, and the game's own cutting.
+- With all of these laid out and the result showing, closing, disconnecting and dying give back exactly what went in.
+- Temper's swap key works on an item lying in an opened station.
+- Temper lets a player use an amethyst shard on a placed grindstone to free armour with Curse of Binding while wearing it. A
+  grindstone item has no block to use it on, so with the grindstone in one hand and the shard in the other, a right-click in
+  the air does it. One shard frees one piece, from the head down, by Temper's `curse_cleanser`. Sneak to open the grindstone
+  instead. This needs Temper 0.4.0 or newer and `openStations`, and nothing on the client.
+- An item with Curse of Vanishing that lies in a station, or is on the cursor, vanishes when the player dies, like the rest of
+  what they carry.
+- Run in server game tests alone, beside Temper 0.3.0, 0.4.0, 0.4.1, 0.5.1 and 0.5.3 with its default settings, and beside
+  0.5.1 and 0.5.3 with its switches for the shared things on and off. What only Temper's own items can show was run beside
+  0.5.1 and 0.5.3.
+
+## Joinery (1.4.0)
+
+Joinery is by the same author. Its building frame (Joinery 0.9.0) is a shulker box of its own kind that builds with the
+blocks inside it. This mod knows a shulker box by its block, so a frame is one here as well.
+
+- A frame opens from the inventory like a box, under its own name, and counts as a box in the statistics. What is put in
+  stays in it, and the frame goes on building afterwards.
+- A Turtle Shell Box and scaffolding make a frame, as any shulker box does, with the same contents. The frame is an
+  ordinary one: nothing marks it as a Turtle Shell Box any more. A frame can't be dyed, washed or crafted into a box again,
+  so this is no way to an ordinary shulker box without shulker shells; the frame itself, which stores 27 stacks when it
+  is put down, costs none this way.
+- If a changed client builds with a frame while its screen is open, the screen closes with the next click and nothing is
+  written back, so no block is had twice.
+- "Pickups fill offhand box" fills a frame carried in the offhand.
+- Run in server game tests beside Joinery 0.9.0 (`-PotherMods=<Joinery JAR>`), also with Temper 0.5.3. Not tried with a
+  client since the title was put right; Joinery's own test client opened a frame beside 1.3.3.
 
 ## Tax Free Levels (1.3.3)
 

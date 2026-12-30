@@ -55,6 +55,10 @@ public final class ClientState {
     }
 
     public static boolean canOpen(PortableKind kind) {
+        if (kind == PortableKind.CRAFTING_STATION) {
+            // Not in the hello, whose flags belong to the wheel protocol.
+            return serverSettings != null && serverSettings.openStations;
+        }
         int flag = kind == PortableKind.SHULKER_BOX ? WheelPayloads.FLAG_OPEN_SHULKER : WheelPayloads.FLAG_OPEN_ENDER_CHEST;
         return protocolSupported && (flags & flag) != 0;
     }

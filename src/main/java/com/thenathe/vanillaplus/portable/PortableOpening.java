@@ -1,6 +1,7 @@
 package com.thenathe.vanillaplus.portable;
 
 import com.thenathe.vanillaplus.config.ServerConfig;
+import com.thenathe.vanillaplus.features.TurtleShellBox;
 import com.thenathe.vanillaplus.mixin.PlayerEnderChestContainerAccessor;
 import com.thenathe.vanillaplus.network.OpenedItemPayload;
 import com.thenathe.vanillaplus.network.ReturnToInventoryPayload;
@@ -11,10 +12,14 @@ import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundContainerClosePacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.MenuProvider;
@@ -38,10 +43,10 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Opens shulker boxes and ender chests from items, and keeps track of what each player has open.
+ * Opens shulker boxes, ender chests and crafting stations from items, and keeps track of what each player has open.
  *
  * <p>Every way in ends in {@link #open}: right-clicking in the air, right-clicking the item in a slot, the
- * {@code /shulker} command and the wheel protocol's {@code open} request.
+ * {@code /shulker} command, the wheel protocol's {@code open} request and a station clicked in the creative inventory.
  */
 public final class PortableOpening {
     public static final int OPENED = 0;
@@ -84,7 +89,7 @@ public final class PortableOpening {
 
     // Triggers
 
-    /** Right-click in the air with a box or ender chest in hand. Returns true when it opened. */
+    /** Right-click in the air with a box, ender chest or station in hand. Returns true when that did something. */
     public static boolean openFromHand(ServerPlayer player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         PortableKind kind = PortableKind.of(held);
@@ -97,6 +102,9 @@ public final class PortableOpening {
         if (!OPEN_LIMIT.tryAcquire(player.getUUID())) {
             return false;
         }
+        if (HeldGrindstone.freesWearer(player, hand)) {
+            return true;
+        }
         Result result = open(player, kind, new PortableRoot.InventorySlot(index), List.of(), false, false);
         if (!result.opened()) {
             player.sendOverlayMessage(result.message());
@@ -108,7 +116,7 @@ public final class PortableOpening {
     public static Result openHeld(ServerPlayer player) {
         for (InteractionHand hand : InteractionHand.values()) {
             PortableKind kind = PortableKind.of(player.getItemInHand(hand));
-            if (kind != null) {
+            if (kind != null && kind != PortableKind.CRAFTING_STATION) {
                 if (!kind.enabled()) {
                     return disabled();
                 }
@@ -124,7 +132,7 @@ public final class PortableOpening {
 
     /**
      * Called before any container click is handled. A right-click with an empty cursor on a shulker box, or on an
-     * ender chest item of the player's own, is turned into an open request and the click itself is dropped.
+     * ender chest or crafting station item of the player's own, is turned into an open request and the click itself is dropped.
      * The box opens once the click packet is fully handled, so the old screen is put back in sync first.
      */
     public static boolean interceptClick(AbstractContainerMenu menu, int slotIndex, int button, ContainerInput input,
@@ -162,8 +170,8 @@ public final class PortableOpening {
         if (slot.container == player.getEnderChestInventory()) {
             return ClickTarget.direct(new PortableRoot.EnderSlot(index));
         }
-        if (slot.container instanceof PortableMenus.ItemContainer opened && kind == PortableKind.ENDER_CHEST) {
-            // An ender chest carried in an opened box of the player's own: reached through the box, so the box
+        if (slot.container instanceof PortableMenus.ItemContainer opened && kind != PortableKind.SHULKER_BOX) {
+            // An ender chest or station carried in an opened box of the player's own: reached through the box, so the box
             // stays where it is. One in a box that sits in a chest isn't the player's own.
             PortableSession box = opened.session();
             if (box == null || !ServerConfig.get().nestedOpening || box.root() instanceof PortableRoot.ContainerSlot
@@ -174,8 +182,8 @@ public final class PortableOpening {
             steps.add(new ContainerPath.Step(ContainerPath.SHULKER_BOX, index));
             return new ClickTarget(box.root(), steps, box.needsCarriedEnderChest());
         }
-        // Other storage, such as a chest: shulker boxes open, but an ender chest item lying in a chest is not
-        // the player's own, so it keeps its normal right-click.
+        // Other storage, such as a chest: shulker boxes open, but an ender chest or station item lying in a chest is
+        // not the player's own, so it keeps its normal right-click.
         return kind == PortableKind.SHULKER_BOX && isStorageMenu(menu)
                 ? ClickTarget.direct(new PortableRoot.ContainerSlot(slot.container, index)) : null;
     }
@@ -202,6 +210,29 @@ public final class PortableOpening {
     /** A modded client says its next open request comes from its inventory screen. */
     public static void markReturnHint(ServerPlayer player) {
         RETURN_HINT.put(player.getUUID(), true);
+    }
+
+    /**
+     * A modded client right-clicked a station in its creative inventory, where clicks never reach the server. Boxes
+     * and ender chests take the wheel protocol's way instead.
+     */
+    public static void openStationRequest(ServerPlayer player, int inventoryIndex) {
+        boolean returnToInventory = RETURN_HINT.remove(player.getUUID()) != null;
+        ContainerPath path = ContainerPath.of(new ContainerPath.Step(ContainerPath.PLAYER_INVENTORY, inventoryIndex));
+        Result result;
+        if (!OPEN_LIMIT.tryAcquire(player.getUUID())) {
+            result = tooFast();
+        } else if (!path.isWellFormed()) {
+            return;
+        } else if (!PortableKind.CRAFTING_STATION.enabled()) {
+            result = disabled();
+        } else {
+            result = open(player, PortableKind.CRAFTING_STATION, new PortableRoot.InventorySlot(inventoryIndex), List.of(), false,
+                    returnToInventory);
+        }
+        if (!result.opened()) {
+            player.sendOverlayMessage(result.message());
+        }
     }
 
     // The wheel protocol
@@ -324,11 +355,11 @@ public final class PortableOpening {
      */
     static Result open(ServerPlayer player, PortableKind kind, PortableRoot root, List<ContainerPath.Step> nestedSteps,
                        boolean needsCarriedEnderChest, boolean returnToInventory) {
-        return open(player, kind, root, nestedSteps, needsCarriedEnderChest, returnToInventory, captureParent(player));
+        return open(player, kind, root, nestedSteps, needsCarriedEnderChest, returnToInventory, captureParent(player), false);
     }
 
     private static Result open(ServerPlayer player, PortableKind kind, PortableRoot root, List<ContainerPath.Step> nestedSteps,
-                               boolean needsCarriedEnderChest, boolean returnToInventory, ParentScreen parent) {
+                               boolean needsCarriedEnderChest, boolean returnToInventory, ParentScreen parent, boolean goingBack) {
         if (player.isSpectator() || !player.isAlive()) {
             return notAllowed();
         }
@@ -344,31 +375,84 @@ public final class PortableOpening {
             return new Result(NOT_ALLOWED, Component.translatable("container.isLocked", target.getHoverName()));
         }
 
+        // The old screen ends on the server as usual, but its client isn't told to close it: that would grab the mouse
+        // and put the pointer in the middle of the window before the new screen shows.
+        boolean replacing = player.containerMenu != player.inventoryMenu;
+        int replacedId = player.containerMenu.containerId;
+        if (replacing) {
+            player.doCloseContainer();
+        }
+        PortableSession session = null;
+        try {
+            session = openScreen(player, kind, root, nestedSteps, needsCarriedEnderChest, returnToInventory, parent);
+        } finally {
+            if (session == null && replacing && player.containerMenu == player.inventoryMenu) {
+                // Nothing took the old screen's place, so its client must be told after all.
+                player.connection.send(new ClientboundContainerClosePacket(replacedId));
+            }
+        }
+        if (session == null) {
+            return stale();
+        }
+        ACTIVE.put(player.getUUID(), session);
+        PortableSounds.opened(session);
+        if (!goingBack && ServerConfig.get().openingCounts) {
+            player.awardStat(openedStatistic(session));
+        }
+        OpenedItemPayload.send(player, player.containerMenu);
+        return new Result(OPENED, message("opened", "Opened."));
+    }
+
+    /**
+     * Opens the screen itself, with no other one in the way. The item is looked up again first: closing the old screen
+     * can give items back to the inventory. Returns null if it can't be opened after all.
+     */
+    private static PortableSession openScreen(ServerPlayer player, PortableKind kind, PortableRoot root,
+                                              List<ContainerPath.Step> nestedSteps, boolean needsCarriedEnderChest,
+                                              boolean returnToInventory, ParentScreen parent) {
+        List<ItemStack> chain = PortableItems.RESOLVER.resolve(root.stack(player), nestedSteps);
+        if (chain == null || PortableKind.of(chain.getLast()) != kind) {
+            return null;
+        }
         PortableSession session = new PortableSession(player, kind, root, nestedSteps, needsCarriedEnderChest, parent,
                 returnToInventory, chain);
         MenuProvider provider;
         if (kind == PortableKind.SHULKER_BOX) {
-            if (target.has(DataComponents.CONTAINER_LOOT) && !generateLoot(player, session)) {
-                return stale();
+            if (session.target().has(DataComponents.CONTAINER_LOOT) && !generateLoot(player, session)) {
+                return null;
             }
             PortableMenus.ItemContainer container = new PortableMenus.ItemContainer(PortableItems.shulkerContents(session.target()));
             container.attach(session);
-            Component title = session.target().has(DataComponents.CUSTOM_NAME)
-                    ? session.target().getHoverName() : Component.translatable("container.shulkerBox");
             provider = new SimpleMenuProvider((id, inventory, ignored) ->
-                    new PortableMenus.ShulkerMenu(id, inventory, container, session), title);
+                    new PortableMenus.ShulkerMenu(id, inventory, container, session), boxTitle(session.target()));
+        } else if (kind == PortableKind.CRAFTING_STATION) {
+            CraftingStation station = CraftingStation.of(session.target());
+            provider = new SimpleMenuProvider((id, inventory, ignored) -> station.createMenu(id, inventory, session), station.title());
         } else {
             provider = new SimpleMenuProvider((id, inventory, ignored) ->
                     new PortableMenus.EnderChestMenu(id, inventory, session), Component.translatable("container.enderchest"));
         }
         player.openMenu(provider);
-        if (!(player.containerMenu instanceof PortableMenus.PortableMenu opened) || opened.session() != session) {
-            return stale();
-        }
-        ACTIVE.put(player.getUUID(), session);
-        PortableSounds.opened(session);
-        OpenedItemPayload.send(player, player.containerMenu);
-        return new Result(OPENED, message("opened", "Opened."));
+        return player.containerMenu instanceof PortableMenus.PortableMenu opened && opened.session() == session ? session : null;
+    }
+
+    /**
+     * What the box says above its slots when it is placed: its own name if it was renamed or is no box of the game's,
+     * such as a Turtle Shell Box or another mod's box, and "Shulker Box" for the game's boxes in every colour.
+     */
+    static Component boxTitle(ItemStack box) {
+        boolean ownName = box.has(DataComponents.CUSTOM_NAME) || TurtleShellBox.isTurtleShellBox(box)
+                || !Identifier.DEFAULT_NAMESPACE.equals(BuiltInRegistries.ITEM.getKey(box.getItem()).getNamespace());
+        return ownName ? box.getHoverName() : Component.translatable("container.shulkerBox");
+    }
+
+    /** The statistic the placed block counts. */
+    private static Identifier openedStatistic(PortableSession session) {
+        return switch (session.kind()) {
+            case SHULKER_BOX -> Stats.OPEN_SHULKER_BOX;
+            case ENDER_CHEST -> Stats.OPEN_ENDERCHEST;
+            case CRAFTING_STATION -> CraftingStation.of(session.target()).statistic();
+        };
     }
 
     private static boolean unlocked(ServerPlayer player, ItemStack box) {
@@ -426,7 +510,7 @@ public final class PortableOpening {
             return;
         }
         open(player, closed.kind(), closed.root(), closed.nestedSteps(), closed.needsCarriedEnderChest(),
-                closed.returnToInventory(), closed.parent());
+                closed.returnToInventory(), closed.parent(), true);
     }
 
     /** Opens the player's ender chest from any carried ender chest item. */
@@ -434,12 +518,12 @@ public final class PortableOpening {
         Inventory inventory = player.getInventory();
         for (int index = 0; index < Inventory.INVENTORY_SIZE; index++) {
             if (PortableItems.isEnderChest(inventory.getItem(index))) {
-                open(player, PortableKind.ENDER_CHEST, new PortableRoot.InventorySlot(index), List.of(), false, false, null);
+                open(player, PortableKind.ENDER_CHEST, new PortableRoot.InventorySlot(index), List.of(), false, false, null, true);
                 return;
             }
         }
         if (PortableItems.isEnderChest(inventory.getItem(Inventory.SLOT_OFFHAND))) {
-            open(player, PortableKind.ENDER_CHEST, new PortableRoot.InventorySlot(Inventory.SLOT_OFFHAND), List.of(), false, false, null);
+            open(player, PortableKind.ENDER_CHEST, new PortableRoot.InventorySlot(Inventory.SLOT_OFFHAND), List.of(), false, false, null, true);
         }
     }
 
@@ -485,6 +569,14 @@ public final class PortableOpening {
         if (player.containerMenu instanceof PortableMenus.PortableMenu) {
             player.closeContainer();
         }
+    }
+
+    /**
+     * Closes every opened item while the server can still give back what a station's grid or a cursor holds: players
+     * are saved before they are disconnected when the server stops.
+     */
+    public static void closeAll(MinecraftServer server) {
+        server.getPlayerList().getPlayers().forEach(PortableOpening::closeNow);
     }
 
     /** Closes open boxes of a kind that was just switched off. */

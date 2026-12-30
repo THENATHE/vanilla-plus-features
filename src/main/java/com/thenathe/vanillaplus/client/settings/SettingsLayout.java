@@ -40,7 +40,7 @@ public record SettingsLayout(
         // Vanilla side tabs need 28 px each; when they don't fit, both looks use plain buttons.
         int navRoom = panelH - 24;
         boolean sideTabs = !house && tabs * 28 <= navRoom;
-        int navStep = sideTabs ? 28 : Math.clamp(navRoom / Math.max(1, tabs), 12, 22);
+        int navStep = sideTabs ? 28 : Math.clamp(navRoom / Math.max(1, tabs), 11, 22);
         int navH = sideTabs ? 27 : Math.min(20, navStep - 1);
 
         int listX = panelX + (house ? 10 : 12);

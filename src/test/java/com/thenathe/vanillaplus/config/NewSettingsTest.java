@@ -35,6 +35,12 @@ class NewSettingsTest {
     }
 
     @Test
+    void turtleShellBoxesStartOnAndStayOffOnceSwitchedOff() {
+        assertTrue(ServerConfig.fromJson("{\"version\": 1}").turtleShellBox);
+        assertFalse(ServerConfig.fromJson("{\"version\": 1, \"turtleShellBox\": false}").turtleShellBox);
+    }
+
+    @Test
     void countsStayBetweenOffAndThreeTimesVanilla() {
         ServerConfig loaded = ServerConfig.fromJson("{\"monsterCount\": 9999, \"creatureCount\": -4, \"waterAmbientCount\": 0}");
         assertEquals(210, loaded.monsterCount);

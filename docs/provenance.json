@@ -517,6 +517,43 @@
       "license": "MIT",
       "version_adopted": "public description read 2026-12-08",
       "relationship": "idea only"
+    },
+    {
+      "feature": "Turtle Shell Box",
+      "original_title": "Turtle Totes",
+      "modrinth": "https://modrinth.com/datapack/turtle-totes",
+      "source": null,
+      "creators": [
+        "not-blue"
+      ],
+      "license": "CC-BY-NC-SA-4.0",
+      "version_adopted": "concept only, 2026-12-29; the pack was not downloaded or opened",
+      "relationship": "idea only; own recipe, name, code and texture (tools/turtle_shell_box.py)"
+    },
+    {
+      "feature": "Rule book",
+      "original_title": "Rulebook",
+      "modrinth": "https://modrinth.com/mod/rulebook",
+      "source": "https://github.com/Libreh/Rulebook",
+      "creators": [
+        "Libreh"
+      ],
+      "license": "LGPL-3.0-only",
+      "version_adopted": "concept only, 2026-12-29; the mod was not downloaded or opened",
+      "relationship": "idea only; own code"
+    },
+    {
+      "feature": "The pointer stays put, Openings count, Crafting stations from the inventory",
+      "original_title": "Click Opener Continued",
+      "modrinth": "https://modrinth.com/mod/click-opener-continued",
+      "source": null,
+      "creators": [
+        "Jong",
+        "Hoid2"
+      ],
+      "license": "MIT",
+      "version_adopted": "1.0.6+26.3, studied 2026-12-29",
+      "relationship": "idea only; written from a prose study, no code"
     }
   ]
 }

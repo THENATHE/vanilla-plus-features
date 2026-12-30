@@ -4,7 +4,7 @@ A Fabric mod for Minecraft 26.4 that adds a set of quality-of-life features, all
 
 - Every feature starts enabled, except those that change the game's balance: the four harder-mobs features and per-player spawning start off. Time keeps passing, which is experimental in this release, starts off too.
 - Every feature has its own on/off switch, and most have settings of their own.
-- Version **1.3.3+26.4**, mod ID `vanilla_plus_features`, by THENATHE.
+- Version **1.4.0+26.4**, mod ID `vanilla_plus_features`, by THENATHE.
 
 Since 1.3.0 it also contains **chalk** (formerly the Vanilla Chalk mod) and **protection fields, shops and chest locks** (formerly Vanilla Friendly Protection and Shop). Both standalone mods are retired and marked incompatible, so remove their JARs (`vanilla-chalk-*.jar` and `vanilla-friendly-protection-and-shop-*.jar`) before installing this; their worlds, items and settings carry over. See [docs/UPGRADING.md](docs/UPGRADING.md).
 
@@ -21,13 +21,14 @@ Much of it began as native features of the Vanilla++ suite (`vpp_mod_suite`) and
 - **Download** the mod JAR, and the resource pack ZIP for players without the mod, from this repository's Releases page.
 - **Requirements:** Minecraft 26.4, Fabric Loader 0.20.1 or newer, Java 25 or newer, and Fabric API 0.169.2+26.4 or newer. For Minecraft 26.3, use 1.1.1+26.3.
 - **Optional:** [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings button to the mods list. Mod Menu had no release for 26.4 when this version was made (2026-12-08), so that button is untested on 26.4; the key binding below always works.
-- **Resource pack:** the armored-elytra wings and item icons, the gravestone, chalk and its marks, the pet collar and the hopper modules need the resource pack.
+- **Resource pack:** the armored-elytra wings and item icons, the gravestone, chalk and its marks, the pet collar, the hopper modules and the Turtle Shell Box need the resource pack.
   - The mod enables its bundled copy automatically on clients that have the mod.
   - Players without the mod can install the release's `vanilla-plus-features-resources-*.zip` as a normal resource pack. It adds files under the `vanilla_plus_features` and `vanilla_chalk` namespaces and a few outside them, so it can be merged with other packs:
     - blank wing trims (`minecraft:textures/trims/entity/wings/`, which vanilla doesn't have; they keep trimmed chestplates' wings from showing the missing texture);
     - the mossy stone brick wall's blockstate (`minecraft:blockstates/mossy_stone_brick_wall.json`), which draws the gravestone. Every other state of that wall draws exactly as in vanilla. A pack that also replaces that file decides which one wins by its order in the pack list.
     - the name tag's item definition (`minecraft:items/name_tag.json`), which draws a pet collar for name tags marked as one and the plain name tag for every other. The same order rule applies.
     - the globe and bordure indented banner patterns' item definitions (`minecraft:items/globe_banner_pattern.json` and `bordure_indented_banner_pattern.json`), which draw the hopper modules and every other banner pattern as vanilla does. The same order rule applies.
+    - the green shulker box's item definition (`minecraft:items/green_shulker_box.json`), which draws a turtle's shell for boxes marked as a Turtle Shell Box and the plain green box for every other. The same order rule applies.
   - A server can offer the pack to every player: put the ZIP somewhere players can download it, then set `resource-pack=<its URL>` and `resource-pack-sha1=<its SHA-1>` in `server.properties`. The release notes list the SHA-1; the ZIP is built the same way every time, so the SHA-1 only changes when the pack does.
 
 **Client extras** (only when the mod is also on the client; never required):
@@ -48,7 +49,7 @@ Each feature can be switched off on its settings page. Everything is on by defau
 
 | Settings page | Switches |
 |---|---|
-| Containers | Open shulker boxes in hand, Open ender chests in hand, Open boxes inside boxes, Show the hint to vanilla players, Mark the open box for vanilla players, Opening sounds, Pickups fill offhand box, Ender chests drop themselves, Hopper modules |
+| Containers | Open shulker boxes in hand, Open ender chests in hand, Open boxes inside boxes, Show the hint to vanilla players, Mark the open box for vanilla players, Opening sounds, Pickups fill offhand box, Ender chests drop themselves, Hopper modules, Count as a real opening, Open crafting blocks in hand (**off**), Turtle Shell Box |
 | Repairs and enchanting | Free repairs keep the cost, Diamonds repair netherite, Netherite scrap clears the cost, Anvils are never too expensive, Feather Falling saves crops, Armored elytra, Import from Armored Elytra, Amethyst lifts curses, Grind enchantments |
 | Building and mining | Build beacon bases, Build conduit frames, Netherite instamine, More stonecutter recipes, Fast leaf decay, Tree felling |
 | Mobs and pets | Endermen leave blocks alone, Channeling in any weather, Swift Flight, Give pets away, Call parrots, nautiluses, horses, happy ghasts, dogs and cats (one switch each), Unbreakable leads, Ride through leaves, Pet collars, Every tamed pet leaves a collar, Healthier pets |
@@ -59,6 +60,7 @@ Each feature can be switched off on its settings page. Everything is on by defau
 | Chalk | Chalk |
 | Protection and shops | Protection fields, Shops and chest locks |
 | Time keeps passing | Time keeps passing (**off**, experimental; see [its section](#time-keeps-passing)) |
+| Rule book | Rule book (**off**), A new book asks everyone again, Operators too (**off**), Copies to keep, Give items on accepting (**off**) |
 | On this computer | The client extras above, each on; they only exist with the mod on your client |
 
 ## Features
@@ -92,6 +94,19 @@ Shulker boxes stay out of bundles, as in vanilla. Your ender chest's contents ar
 
 **"Open now".** For players without the mod, the box or ender chest they have open says "Open now" in its slot, while it is open in its own screen. Like the hint line it is only added to the copy sent to their screen and is never saved. Players with the mod see the greyed-out item instead. Switchable.
 
+**The pointer stays put.** Opening a box or ender chest from a chest, or from another box, keeps the mouse pointer where it was instead of moving it to the middle of the screen. With the mod on your client it also stays put on the way back ("Keep the mouse pointer in place", on the "On this computer" page).
+
+**Openings count.** Opening a box or ender chest from an item adds to the game's own statistics and can be heard by sculk sensors, as a placed one would. Piglins don't mind. Going back to a box you came from doesn't count again. Switchable ("Count as a real opening").
+
+**Crafting stations from the inventory ("Open crafting blocks in hand", off by default).** Right-click a crafting table, stonecutter, smithing table, loom, cartography table or grindstone in your inventory to use it without placing it.
+- It works in your inventory, in your ender chest, inside a box of your own you have opened, and by right-clicking in the air while holding one. In a chest or other storage the right-click keeps its normal meaning.
+- A stack opens without being used up or split.
+- Anything left inside comes back to you when the screen closes, when you disconnect and when you die, or drops at your feet if there is no room.
+- Anvils and enchanting tables are left out: an item can't wear down, and an enchanting table needs its bookshelves.
+- Opening one from the creative inventory needs the mod on your client.
+- Beside [Temper](https://github.com/THENATHE/temper), a grindstone, smithing table or stonecutter opened from its item does everything the placed one does: lifting curses, clearing costs, salvaging, pinnacle and gilded upgrades, at the same prices.
+- To free armor held on by Curse of Binding beside Temper 0.4.0 or newer, hold a grindstone in one hand and an amethyst shard in the other and right-click in the air. Each shard frees one piece, from the head down. Sneak to open the grindstone instead.
+
 **Ender chests drop themselves** when mined without Silk Touch, instead of eight obsidian. Switchable.
 
 **Duplication protections** apply to every way of opening, including nested ones:
@@ -102,6 +117,16 @@ Shulker boxes stay out of bundles, as in vanilla. Your ender chest's contents ar
 - **Never a box in a box.**
 - **Locked and loot boxes.** Locked boxes need their key in either hand. A box with unopened chest loot fills itself the first time it is opened.
 - **Limits.** Open requests are limited to five per second per player, and paths to four levels deep.
+
+### Turtle Shell Box
+
+A shulker box you can make before reaching the End: a chest or a barrel and two turtle scutes, anywhere in the crafting grid. Trapped and copper chests don't count.
+- **It is a shulker box.** 27 slots, keeps its contents when broken, opens from your inventory, and works with hoppers, dispensers and everything else that takes shulker boxes. Underneath it is a green shulker box with a mark, so players without the mod can craft and use it too.
+- **Dyeing and washing** don't work on it, so it can't be turned into an ordinary shulker box. An ordinary green box never becomes one either.
+- **Looks.** With the resource pack the item is a turtle's shell. With the mod on your client, placed boxes are too. Without them it is a green shulker box called "Turtle Shell Box".
+- **Switching it off** removes the recipe. Boxes already made keep working, with everything in them.
+- It isn't in the creative menu; craft it, as with pet collars and hopper modules.
+- Beside [Joinery](https://github.com/THENATHE/joinery), a Turtle Shell Box and scaffolding make a building frame like any shulker box does. The frame is an ordinary one and can't be turned back into a box.
 
 ### Hopper modules
 
@@ -404,6 +429,17 @@ Farms, furnaces and animals in places players have lived in catch up on the time
 - **Almanac.** With Almanac installed, plants catch up at Almanac's seasonal growth rates when its API offers them, and are left to Almanac entirely if it says it catches them up itself. Neither mod needs the other.
 - **Settings.** On their own page, "Time keeps passing". The main switch starts off (see above), and each kind has its own switch, all on. A world that used it loads unchanged with it off; the only data it keeps is a clock value on chunks and animals, which the game ignores without the mod.
 
+### Rule book
+
+Off by default. Write your server's rules in a book, hold it and press **Use the held book as the rule book** on the Rule book settings page, or run `/vpf rules set`. You keep your book.
+- **Players who join** are shown the book, with a last page that asks "I accept" or "I decline". Until they answer they stay in place, can't do anything, can't be hurt by anything but the void and `/kill`, and aren't taken by a portal they stand in. Declining disconnects them, and closing the book brings it back after a few seconds. Chat stays open, so they can ask for help.
+- **Answers are remembered.** A new book asks everyone again (switchable), and **Ask everyone again** does so without a new book. Operators aren't asked unless "Operators too" is on. In singleplayer and on LAN the host is never asked.
+- **Welcome items.** Switch on **Give items on accepting** and put items in the storage behind **Open the welcome items** (27 slots). Each player gets a copy of every stack once, the first time they accept; what doesn't fit drops at their feet.
+- **Reading again.** `/rules` shows the book at any time, and `/rules copy` gives a copy to keep (switchable).
+- **Commands.** Players: `/rules`, `/rules accept`, `/rules decline`, `/rules copy`. Operators: `/vpf rules` with `on`, `off`, `set`, `preview`, `ask`, `remove`, `items [on|off]`, `reset <player>` and `settings`.
+- Nobody needs the mod on their side. The book opens in the game's lectern screen, so it has a "Take Book" button; that gives a copy once a player has accepted.
+- **Known gaps:** a player who waits on a minecart, a boat or an unsaddled animal is carried along with it, the server's idle kick applies to someone who neither turns a page nor chats for that long, and another mod's `/rules` command would clash with this one (the log and `/vpf rules` say so when it happens).
+
 ## Settings
 
 There is one settings screen. Open it from Mod Menu, or bind a key under Options, Controls, Key Binds, "Vanilla+ Features"; the key is unbound by default.
@@ -495,12 +531,16 @@ Authors and licenses were checked against Modrinth on 2026-10-12, and for Graves
 | Bulk trading | [Fast Trading](https://modrinth.com/mod/fast-trading), bendy1234, and before it SpeedTrading, ModsByLeo | MIT | public description, 2026-12 | Idea by bendy1234 and ModsByLeo. Idea only; no code |
 | Mob counts and per-player spawning | [Fabric per player spawns](https://modrinth.com/mod/fabric-per-player-spawns), vlad2305m (from LambdaCraft's version, a port of Paper's per-player mob spawning patch); the count settings from vlad2305m's Proper Mobcap Modifier | GPL-3.0-only; MIT | public descriptions, 2026-12 | Idea by vlad2305m. Idea only; no code |
 | Clearable outposts | [Depillage](https://modrinth.com/mod/depillage), pajic | MIT | public description, 2026-12 | Idea by pajic. Idea only; no code, and no import of that mod's progress |
+| Turtle Shell Box | [Turtle Totes](https://modrinth.com/datapack/turtle-totes), not-blue | CC-BY-NC-SA-4.0 | public description read 2026-12-29 | Idea only; own recipe, name, code and texture. The pack was not downloaded or opened |
+| Rule book | [Rulebook](https://modrinth.com/mod/rulebook), Libreh, after LilydevMC's Rules | LGPL-3.0-only | public description read 2026-12-29 | Idea only; no code. Writing the book in game and the welcome items are this mod's own |
+| The pointer stays put, Openings count, Crafting stations from the inventory | [Click Opener Continued](https://modrinth.com/mod/click-opener-continued), Jong, forked from Hoid2's Click Opener | MIT | 1.0.6+26.3, studied 2026-12-29 | Idea only; written from a prose study, no code |
 
 **Other credits.**
 - **Armored elytra** was written from a description of the behavior wanted. No code or assets from any other armored-elytra mod are used. Its resource pack lists vanilla's own textures by name. Apart from the pack icon, its only images are fully transparent wing trims and the wings behind the item icons, drawn pixel by pixel for this mod (`tools/armored_icons.py`) rather than taken from the elytra texture.
 - **Importing from Armored Elytra.** The storage format of Armored Elytra (Dorkix, MIT) was read from its released 1.11.0, 1.12.0 and 1.16.0 JARs and its public repository, to convert its items. None of its code or assets are used.
 - **Tree felling** is this mod's own design. The behavior of FallingTree (Rakambda, LGPL-3.0-only), Tree Harvester (Serilum, All Rights Reserved), HT's TreeChop (hammertater, MIT), Timber (o-Peepo, All Rights Reserved) and Tree Capitator (SJAR, MIT) was surveyed from their public pages; no code from any of them.
 - **Harder mobs, pet collars and healthier pets** are this mod's own design, from the author's own ideas. The pet collar icon was drawn for this mod (`tools/pet_collar.py`).
+- **The Turtle Shell Box's textures** were drawn for this mod (`tools/turtle_shell_box.py`).
 - **Hopper module icons** were drawn for this mod (`tools/hopper_modules.py`). The pack's `minecraft:items/globe_banner_pattern.json` and `bordure_indented_banner_pattern.json` pick them by custom model data and draw every other banner pattern as vanilla does.
 - **Gravestone.** The model and its two textures were drawn for this mod (`tools/gravestone.py`); the blockstate is vanilla's own mossy stone brick wall blockstate with the grave states added.
 - **Opening sounds, "Open now", the Close button and the greyed-out box** were the author's own ideas.

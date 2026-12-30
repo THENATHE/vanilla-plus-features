@@ -95,10 +95,11 @@ public final class VanillaPlusSettings {
         SettingsPage chalk = new SettingsPage(Component.translatable("vanilla_plus_features.page.chalk"));
         SettingsPage protection = new SettingsPage(Component.translatable("vanilla_plus_features.page.protection"));
         SettingsPage catchUp = new SettingsPage(Component.translatable("vanilla_plus_features.page.catch_up"));
+        SettingsPage ruleBook = new SettingsPage(Component.translatable("vanilla_plus_features.page.rule_book"));
 
         if (server == null) {
             String reason = source == ServerSource.CONNECTED_WITHOUT_MOD ? "server_without_mod" : "server_read_only";
-            for (SettingsPage page : List.of(containers, repairs, building, creatures, graves, villagers, spawning, harderMobs, chalk, protection, catchUp)) {
+            for (SettingsPage page : List.of(containers, repairs, building, creatures, graves, villagers, spawning, harderMobs, chalk, protection, catchUp, ruleBook)) {
                 page.caption("server").note(reason);
             }
         } else {
@@ -118,6 +119,7 @@ public final class VanillaPlusSettings {
             spawningRows(spawning, server, defaults);
             harderMobRows(harderMobs, server, defaults);
             catchUpRows(catchUp, server, defaults);
+            RuleBookPage.addRows(ruleBook, server, defaults);
         }
 
         SettingsPage thisClient = new SettingsPage(Component.translatable("vanilla_plus_features.page.client"))
@@ -127,6 +129,7 @@ public final class VanillaPlusSettings {
                 .add(toggle("tooltip_hint", true, () -> client.tooltipHint, value -> client.tooltipHint = value))
                 .add(toggle("close_button", true, () -> client.closeButton, value -> client.closeButton = value))
                 .add(toggle("open_item_overlay", true, () -> client.openItemOverlay, value -> client.openItemOverlay = value))
+                .add(toggle("keep_pointer", true, () -> client.keepPointer, value -> client.keepPointer = value))
                 .caption("screens_here")
                 .add(toggle("roomy_advancements", true, () -> client.roomyAdvancements, value -> client.roomyAdvancements = value))
                 .add(toggle("advancement_parts", true, () -> client.advancementParts, value -> client.advancementParts = value))
@@ -159,21 +162,24 @@ public final class VanillaPlusSettings {
                 .caption("vanilla_players")
                 .note("vanilla_players");
 
-        return List.of(containers, repairs, building, creatures, graves, villagers, spawning, harderMobs, chalk, protection, catchUp, thisClient,
-                help);
+        return List.of(containers, repairs, building, creatures, graves, villagers, spawning, harderMobs, chalk, protection, catchUp, ruleBook,
+                thisClient, help);
     }
 
     private static void containerRows(SettingsPage page, ServerConfig server, ServerConfig defaults) {
         page.caption("open_from_inventory")
                 .add(toggle("open_shulker_boxes", defaults.openShulkerBoxes, () -> server.openShulkerBoxes, value -> server.openShulkerBoxes = value))
                 .add(toggle("open_ender_chests", defaults.openEnderChests, () -> server.openEnderChests, value -> server.openEnderChests = value))
+                .add(toggle("open_stations", defaults.openStations, () -> server.openStations, value -> server.openStations = value))
                 .add(toggle("nested_opening", defaults.nestedOpening, () -> server.nestedOpening, value -> server.nestedOpening = value))
                 .add(toggle("open_hint_lore", defaults.openHintLore, () -> server.openHintLore, value -> server.openHintLore = value))
                 .add(toggle("open_now_lore", defaults.openNowLore, () -> server.openNowLore, value -> server.openNowLore = value))
                 .add(toggle("opening_sounds", defaults.openingSounds, () -> server.openingSounds, value -> server.openingSounds = value))
+                .add(toggle("opening_counts", defaults.openingCounts, () -> server.openingCounts, value -> server.openingCounts = value))
                 .caption("storage")
                 .add(toggle("drops_into_shulker", defaults.dropsIntoShulker, () -> server.dropsIntoShulker, value -> server.dropsIntoShulker = value))
-                .add(toggle("ender_chest_self_drop", defaults.enderChestSelfDrop, () -> server.enderChestSelfDrop, value -> server.enderChestSelfDrop = value));
+                .add(toggle("ender_chest_self_drop", defaults.enderChestSelfDrop, () -> server.enderChestSelfDrop, value -> server.enderChestSelfDrop = value))
+                .add(toggle("turtle_shell_box", defaults.turtleShellBox, () -> server.turtleShellBox, value -> server.turtleShellBox = value));
     }
 
     private static void repairRows(SettingsPage page, ServerConfig server, ServerConfig defaults, Set<TemperTakeover.Feature> leftToTemper) {
@@ -577,7 +583,7 @@ public final class VanillaPlusSettings {
     }
 
     /** A time in seconds as hours, minutes and seconds, leaving out the parts that are zero. */
-    private static Component formatSeconds(int seconds) {
+    static Component formatSeconds(int seconds) {
         int hours = seconds / 3600;
         int minutes = seconds % 3600 / 60;
         int rest = seconds % 60;
@@ -594,11 +600,11 @@ public final class VanillaPlusSettings {
         return Component.literal(text.toString());
     }
 
-    private interface BooleanGetter {
+    interface BooleanGetter {
         boolean get();
     }
 
-    private static Setting toggle(String key, boolean defaultValue, BooleanGetter getter, Consumer<Boolean> setter) {
+    static Setting toggle(String key, boolean defaultValue, BooleanGetter getter, Consumer<Boolean> setter) {
         return Setting.toggle(key, defaultValue, () -> getter.get() ? 1 : 0, value -> setter.accept(value != 0));
     }
 

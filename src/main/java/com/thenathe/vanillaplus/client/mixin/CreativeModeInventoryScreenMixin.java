@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * The creative inventory changes items on the client and never sends clicks, so a right-click on a shulker box
- * or ender chest there becomes an open request to the server instead.
+ * The creative inventory changes items on the client and never sends clicks, so a right-click on a shulker box,
+ * ender chest or crafting station there becomes an open request to the server instead.
  */
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeModeInventoryScreenMixin {

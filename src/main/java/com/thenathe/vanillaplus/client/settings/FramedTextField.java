@@ -48,6 +48,11 @@ public final class FramedTextField extends EditBox {
         setHeight(10);
     }
 
+    /** Moves the frame without changing its size. */
+    public void moveFrame(int x, int y) {
+        setFrame(x, y, frameW, frameH);
+    }
+
     public int frameY() {
         return frameY;
     }

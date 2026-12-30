@@ -54,6 +54,12 @@ public final class ServerConfig {
     public static final int MIN_OUTPOST_RADIUS = 16;
     public static final int MAX_OUTPOST_RADIUS = 96;
 
+    /** The rule book comes back this many seconds after it is closed; the time limit goes up to an hour, 0 is none. */
+    public static final int MAX_RULE_BOOK_REOPEN_SECONDS = 60;
+    public static final int MAX_RULE_BOOK_TIMEOUT_MINUTES = 60;
+    public static final int MAX_RULE_BOOK_LABEL_LENGTH = 40;
+    public static final int MAX_RULE_BOOK_TEXT_LENGTH = 200;
+
     public int version = 1;
 
     // Drops into Shulker
@@ -139,6 +145,11 @@ public final class ServerConfig {
     public boolean enderChestSelfDrop = true;
     public boolean openingSounds = true;
     public boolean openNowLore = true;
+    public boolean openingCounts = true;
+    public boolean openStations = false;
+
+    // Turtle Shell Box. Switches the recipe by a load condition; changing it reloads the data packs.
+    public boolean turtleShellBox = true;
 
     // Armored elytra
     public boolean armoredElytra = true;
@@ -339,6 +350,25 @@ public final class ServerConfig {
     public boolean catchUpBabies = true;
     public boolean catchUpSheepGrazing = true;
 
+    // Rule book. The book itself, who accepted it and the welcome items are world data, see RuleBookData. It starts
+    // off, and does nothing until an operator has stored a book.
+    public boolean ruleBook = false;
+    public int ruleBookReopenSeconds = 3;
+    public int ruleBookTimeoutMinutes = 0;
+    public boolean ruleBookHoldStill = true;
+    public boolean ruleBookBlockActions = true;
+    public boolean ruleBookBlockCommands = true;
+    public boolean ruleBookProtect = true;
+    public boolean ruleBookNewBookAsksAgain = true;
+    public boolean ruleBookOperatorsToo = false;
+    public boolean ruleBookCopies = true;
+    public boolean ruleBookWelcomeItems = false;
+    public String ruleBookQuestion = "Do you accept these rules?";
+    public String ruleBookAcceptLabel = "I accept";
+    public String ruleBookDeclineLabel = "I decline";
+    public String ruleBookDeclineMessage = "You need to accept the rules to play here.";
+    public String ruleBookTimeoutMessage = "You didn't answer the rule book in time. Join again to read it.";
+
     public static ServerConfig get() {
         if (current == null) {
             current = load();
@@ -498,6 +528,7 @@ public final class ServerConfig {
         outpostRadius = Math.clamp(outpostRadius, MIN_OUTPOST_RADIUS, MAX_OUTPOST_RADIUS);
         validateHarderMobs(defaults);
         validatePetCare(defaults);
+        validateRuleBook(defaults);
         version = defaults.version;
         return this;
     }
@@ -537,6 +568,24 @@ public final class ServerConfig {
         }
         petHealAmount = clamp(petHealAmount, 0, 20, defaults.petHealAmount);
         petHealSeconds = Math.clamp(petHealSeconds, 1, 600);
+    }
+
+    private void validateRuleBook(ServerConfig defaults) {
+        ruleBookReopenSeconds = Math.clamp(ruleBookReopenSeconds, 1, MAX_RULE_BOOK_REOPEN_SECONDS);
+        ruleBookTimeoutMinutes = Math.clamp(ruleBookTimeoutMinutes, 0, MAX_RULE_BOOK_TIMEOUT_MINUTES);
+        ruleBookQuestion = text(ruleBookQuestion, MAX_RULE_BOOK_TEXT_LENGTH, defaults.ruleBookQuestion);
+        ruleBookAcceptLabel = text(ruleBookAcceptLabel, MAX_RULE_BOOK_LABEL_LENGTH, defaults.ruleBookAcceptLabel);
+        ruleBookDeclineLabel = text(ruleBookDeclineLabel, MAX_RULE_BOOK_LABEL_LENGTH, defaults.ruleBookDeclineLabel);
+        ruleBookDeclineMessage = text(ruleBookDeclineMessage, MAX_RULE_BOOK_TEXT_LENGTH, defaults.ruleBookDeclineMessage);
+        ruleBookTimeoutMessage = text(ruleBookTimeoutMessage, MAX_RULE_BOOK_TEXT_LENGTH, defaults.ruleBookTimeoutMessage);
+    }
+
+    /** Text shown to players: never blank, or there would be nothing to click or read. */
+    private static String text(String value, int maxLength, String fallback) {
+        if (value == null || value.isBlank()) {
+            return fallback;
+        }
+        return value.length() > maxLength ? value.substring(0, maxLength) : value;
     }
 
     private static double clamp(double value, double min, double max, double fallback) {

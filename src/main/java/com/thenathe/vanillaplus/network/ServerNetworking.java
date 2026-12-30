@@ -29,6 +29,7 @@ public final class ServerNetworking {
         PayloadTypeRegistry.serverboundPlay().register(WheelPayloads.ListRequest.TYPE, WheelPayloads.ListRequest.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(WheelPayloads.Open.TYPE, WheelPayloads.Open.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ReturnHintPayload.TYPE, ReturnHintPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(OpenStationPayload.TYPE, OpenStationPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SettingsPayloads.Update.TYPE, SettingsPayloads.Update.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(WheelPayloads.ListRequest.TYPE, (payload, context) ->
@@ -39,6 +40,8 @@ public final class ServerNetworking {
         });
         ServerPlayNetworking.registerGlobalReceiver(ReturnHintPayload.TYPE, (payload, context) ->
                 PortableOpening.markReturnHint(context.player()));
+        ServerPlayNetworking.registerGlobalReceiver(OpenStationPayload.TYPE, (payload, context) ->
+                PortableOpening.openStationRequest(context.player(), payload.inventoryIndex()));
         ServerPlayNetworking.registerGlobalReceiver(SettingsPayloads.Update.TYPE, (payload, context) ->
                 updateSettings(context.player(), payload.json()));
 

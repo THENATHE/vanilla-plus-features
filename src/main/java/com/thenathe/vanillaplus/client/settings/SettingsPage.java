@@ -2,6 +2,7 @@ package com.thenathe.vanillaplus.client.settings;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
 
 /** One tab of the settings screen, declared top to bottom. */
@@ -25,7 +26,12 @@ public final class SettingsPage {
     }
 
     public SettingsPage note(String key) {
-        rows.add(new PageRow.Note(Component.translatable("vanilla_plus_features.note." + key)));
+        return note(() -> Component.translatable("vanilla_plus_features.note." + key));
+    }
+
+    /** A note whose text can change while the screen is open; see {@link KitSettingsScreen#refresh}. */
+    public SettingsPage note(Supplier<Component> text) {
+        rows.add(new PageRow.Note(text));
         return this;
     }
 

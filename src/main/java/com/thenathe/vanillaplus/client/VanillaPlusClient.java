@@ -3,6 +3,7 @@ package com.thenathe.vanillaplus.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.thenathe.vanillaplus.client.bars.CompactBars;
 import com.thenathe.vanillaplus.client.bars.RidingBars;
+import com.thenathe.vanillaplus.client.portable.KeptPointer;
 import com.thenathe.vanillaplus.client.portable.OpenItemMarks;
 import com.thenathe.vanillaplus.client.villagerinventory.VillagerInventoryClient;
 import com.thenathe.vanillaplus.config.ServerConfig;
@@ -12,6 +13,7 @@ import com.thenathe.vanillaplus.hoppers.HopperModules;
 import com.thenathe.vanillaplus.leaves.LeavesPayloads;
 import com.thenathe.vanillaplus.leaves.RideThroughLeaves;
 import com.thenathe.vanillaplus.network.AnvilPricesPayload;
+import com.thenathe.vanillaplus.network.OpenStationPayload;
 import com.thenathe.vanillaplus.network.ReturnHintPayload;
 import com.thenathe.vanillaplus.network.ReturnToInventoryPayload;
 import com.thenathe.vanillaplus.network.SettingsPayloads;
@@ -76,8 +78,8 @@ public final class VanillaPlusClient implements ClientModInitializer {
             }
         });
 
-        // The mod's looks (armored elytra, gravestones, chalk, pet collars, hopper modules): on by default, and listed
-        // with the other resource packs so it can be moved or switched off. It's also released as a separate pack for
+        // The mod's looks (armored elytra, gravestones, chalk, pet collars, hopper modules, Turtle Shell Boxes): on by default, and
+        // listed with the other resource packs so it can be moved or switched off. It's also released as a separate pack for
         // players without the mod. The ID stays "armored_elytra", so players' pack order and choice carry over.
         FabricLoader.getInstance().getModContainer("vanilla_plus_features").ifPresent(container ->
                 ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("vanilla_plus_features", "armored_elytra"),
@@ -99,7 +101,7 @@ public final class VanillaPlusClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ReturnToInventoryPayload.TYPE, (payload, context) -> {
             Minecraft client = context.client();
             if (ClientConfig.get().returnToInventory && client.player != null && client.gui.screen() == null) {
-                client.gui.setScreen(new InventoryScreen(client.player));
+                KeptPointer.whileReturning(() -> client.gui.setScreen(new InventoryScreen(client.player)));
             }
         });
         ClientPlayNetworking.registerGlobalReceiver(WheelPayloads.ListReply.TYPE, (payload, context) -> {
@@ -124,6 +126,7 @@ public final class VanillaPlusClient implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(FellingPayloads.Choice.TYPE, (payload, context) ->
                 TreeFellingChoice.received(payload.trigger()));
+        RuleBookPage.registerReceiver();
     }
 
     /**
@@ -141,11 +144,18 @@ public final class VanillaPlusClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> RideThroughLeaves.setClientEnabled(false));
     }
 
-    /** Opens a box or ender chest clicked in the creative inventory, where clicks never reach the server. */
+    /** Opens a box, ender chest or station clicked in the creative inventory, where clicks never reach the server. */
     public static boolean openFromCreativeSlot(PortableKind kind, int inventoryIndex) {
         if (!ClientConfig.get().creativeOpening || !ClientState.canOpen(kind)
                 || !ClientPlayNetworking.canSend(WheelPayloads.ListRequest.TYPE)) {
             return false;
+        }
+        if (kind == PortableKind.CRAFTING_STATION) {
+            if (ClientConfig.get().returnToInventory) {
+                ClientPlayNetworking.send(ReturnHintPayload.INSTANCE);
+            }
+            ClientPlayNetworking.send(new OpenStationPayload(inventoryIndex));
+            return true;
         }
         ContainerPath path = ContainerPath.of(new ContainerPath.Step(ContainerPath.PLAYER_INVENTORY, inventoryIndex));
         int requestId = ClientState.startOpen(kind, path);

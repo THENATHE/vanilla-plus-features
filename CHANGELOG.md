@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.0+26.4 (2026-12-29)
+
+The Turtle Shell Box, a rule book for servers, and crafting stations from the inventory.
+
+- **Turtle Shell Box** (new server setting, on by default, `turtleShellBox`). A chest or barrel and two turtle scutes make a shulker box with a turtle's shell for a look. It does everything a shulker box does, but can't be dyed or washed. Players without the mod can craft and use it too. The idea comes from not-blue's Turtle Totes.
+- **Rule book** (new server settings, off by default). Players read your book and accept it before they play; declining disconnects them. Set it from a book you hold, on the new Rule book settings page or with `/vpf rules set`. Optional welcome items are given to each player once, when they accept. `/rules` for players, `/vpf rules` for operators. Players who wait are kept out of portals, and the book comes back after any other change of dimension. The idea comes from Rulebook.
+- **Crafting stations from the inventory** (new server setting, off by default, `openStations`). Crafting tables, stonecutters, smithing tables, looms, cartography tables and grindstones open from the inventory like boxes do. What is left inside comes back to you.
+- **Stations beside Temper.** A grindstone, smithing table or stonecutter opened from the inventory works with Temper as the placed block does. Armor held on by Curse of Binding comes off with a grindstone in one hand and an amethyst shard in the other (Temper 0.4.0 or newer).
+- **Fixed: items with Curse of Vanishing** lying in an opened station, or on the cursor of an opened box, now vanish on death like the rest of the inventory.
+- **Openings count** (new server setting, on by default, `openingCounts`). Opening a box or ender chest from the inventory counts in the statistics and sets off sculk sensors. Piglins do not mind.
+- **The mouse pointer stays put** when a box opens from a chest or another box. With the mod on the client it also stays put on the way back (new client setting, `keepPointer`).
+- **Fixed: a box opened from the inventory, and a placed Turtle Shell Box, show their own name as the screen's title.** Before, an unrenamed box always said "Shulker Box". Another mod's shulker box, such as Joinery's building frame, opens under its own name too.
+- **The resource pack changed:** servers that offer it update `resource-pack-sha1`.
+- The settings screen has a twelfth feature page. In a small window the page names fit tightly.
+
 ## 1.3.3+26.4 (2026-12-23)
 
 The anvil is never too expensive, Feather Falling saves crops, and Temper 0.4.0 takes over Swift Flight.

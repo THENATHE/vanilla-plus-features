@@ -30,6 +30,7 @@ public final class ClientConfig {
     public boolean tooltipHint = true;
     public boolean closeButton = true;
     public boolean openItemOverlay = true;
+    public boolean keepPointer = true;
 
     // Screens
     public boolean roomyAdvancements = true;

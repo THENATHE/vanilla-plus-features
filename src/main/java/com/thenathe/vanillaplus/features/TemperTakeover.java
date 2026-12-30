@@ -62,6 +62,9 @@ public final class TemperTakeover {
 
     private static final Set<Feature> LEFT_TO_TEMPER = FabricLoader.getInstance().getModContainer(TEMPER)
             .map(temper -> leftTo(temper.getMetadata().getVersion())).orElseGet(() -> EnumSet.noneOf(Feature.class));
+    private static final boolean GRINDSTONES_FREE_WEARERS = FabricLoader.getInstance().getModContainer(TEMPER)
+            .map(temper -> temper.getMetadata().getVersion())
+            .filter(version -> version instanceof SemanticVersion && isAtLeast(version, TAKING_MORE)).isPresent();
 
     private TemperTakeover() {
     }
@@ -69,6 +72,11 @@ public final class TemperTakeover {
     /** Whether Temper is in charge of the grindstone and the anvil's repairs, which it is from the first version on. */
     public static boolean inCharge() {
         return !LEFT_TO_TEMPER.isEmpty();
+    }
+
+    /** Whether an amethyst shard used on a placed grindstone frees whoever wears armour with Curse of Binding. */
+    public static boolean grindstonesFreeWearers() {
+        return GRINDSTONES_FREE_WEARERS;
     }
 
     /** What is left to the Temper installed here; empty without one. */

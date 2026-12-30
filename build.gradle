@@ -30,8 +30,9 @@ processResources {
     filesMatching('fabric.mod.json') { expand(version: project.version) }
     // The armored chestplate icons are mod assets as well, so a client with the mod has them even with the
     // bundled pack switched off: the server may set them as the item model, and a missing one draws as magenta.
+    // The Turtle Shell Box texture too, which the mod draws placed boxes with.
     from('src/main/resources/resourcepacks/vanilla_plus_features/assets/vanilla_plus_features') {
-        include 'items/**', 'models/item/**', 'textures/item/**'
+        include 'items/**', 'models/item/**', 'textures/item/**', 'textures/entity/shulker/**'
         into 'assets/vanilla_plus_features'
     }
     // Chalk's models, textures and names too, as Vanilla Chalk shipped them in its jar.

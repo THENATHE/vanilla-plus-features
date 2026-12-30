@@ -11,7 +11,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 
 /**
- * One opened shulker box or ender chest item and everything needed to keep it honest: where it sits, the
+ * One opened shulker box, ender chest or crafting station item and everything needed to keep it honest: where it sits, the
  * stacks it was found in, and what to reopen when the player closes it.
  *
  * <p>The opened item is never moved. Each change is written back into the real item at once, and before every
@@ -121,6 +121,11 @@ public final class PortableSession {
         ItemStack current = root.stack(player);
         if (current != rootStack || current.isEmpty()) {
             return false;
+        }
+        if (kind == PortableKind.CRAFTING_STATION && nestedSteps.isEmpty()) {
+            // Nothing is ever written into a station item, and its count may change while it's open: picking one up
+            // from the ground or a recipe book click that takes one for the grid.
+            return ItemStack.isSameItemSameComponents(target(), current);
         }
         List<ItemStack> chain = PortableItems.RESOLVER.resolve(current, nestedSteps);
         return PortableItems.RESOLVER.unchanged(expectedChain, chain);

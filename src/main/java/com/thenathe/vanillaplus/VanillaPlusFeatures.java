@@ -11,6 +11,7 @@ import com.thenathe.vanillaplus.features.EnderChestDrops;
 import com.thenathe.vanillaplus.features.NetheriteInstamine;
 import com.thenathe.vanillaplus.features.StructurePlacement;
 import com.thenathe.vanillaplus.features.TemperTakeover;
+import com.thenathe.vanillaplus.features.TurtleShellBox;
 import com.thenathe.vanillaplus.graves.GraveCommands;
 import com.thenathe.vanillaplus.graves.Graves;
 import com.thenathe.vanillaplus.leaves.RideThroughLeaves;
@@ -23,6 +24,7 @@ import com.thenathe.vanillaplus.petcare.PetCollars;
 import com.thenathe.vanillaplus.pets.PetFeatures;
 import com.thenathe.vanillaplus.portable.PortableOpening;
 import com.thenathe.vanillaplus.protection.ProtectionAndShops;
+import com.thenathe.vanillaplus.rulebook.RuleBook;
 import com.thenathe.vanillaplus.trees.FastLeafDecay;
 import com.thenathe.vanillaplus.trees.FellingCommand;
 import com.thenathe.vanillaplus.trees.TreeFelling;
@@ -55,6 +57,7 @@ public final class VanillaPlusFeatures implements ModInitializer {
         FeatureSwitches.initialize();
         ServerNetworking.initialize();
         EnderChestDrops.initialize();
+        TurtleShellBox.initialize();
         PetFeatures.initialize();
         ArmoredElytraImport.initialize();
         TemperTakeover.initialize();
@@ -68,6 +71,7 @@ public final class VanillaPlusFeatures implements ModInitializer {
         HealthierPets.initialize();
         RideThroughLeaves.initialize();
         CatchUp.initialize();
+        RuleBook.initialize();
         ServerLifecycleEvents.SERVER_STARTING.register(ArmoredElytra::serverStarting);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             ArmoredElytra.serverStopped(server);
@@ -107,6 +111,8 @@ public final class VanillaPlusFeatures implements ModInitializer {
             TreeFelling.tick(server);
             PortableOpening.endOfTick(server);
         });
+
+        ServerLifecycleEvents.SERVER_STOPPING.register(PortableOpening::closeAll);
 
         // An opened box also closes through its menu's validity check; these close it at once.
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
