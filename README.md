@@ -4,7 +4,7 @@ A Fabric mod for Minecraft 26.4 that adds a set of quality-of-life features, all
 
 - Every feature starts enabled, except those that change the game's balance: the four harder-mobs features and per-player spawning start off. Time keeps passing, which is experimental in this release, starts off too.
 - Every feature has its own on/off switch, and most have settings of their own.
-- Version **1.4.0+26.4**, mod ID `vanilla_plus_features`, by THENATHE.
+- Version **1.4.1+26.4**, mod ID `vanilla_plus_features`, by THENATHE.
 
 Since 1.3.0 it also contains **chalk** (formerly the Vanilla Chalk mod) and **protection fields, shops and chest locks** (formerly Vanilla Friendly Protection and Shop). Both standalone mods are retired and marked incompatible, so remove their JARs (`vanilla-chalk-*.jar` and `vanilla-friendly-protection-and-shop-*.jar`) before installing this; their worlds, items and settings carry over. See [docs/UPGRADING.md](docs/UPGRADING.md).
 
@@ -436,9 +436,9 @@ Off by default. Write your server's rules in a book, hold it and press **Use the
 - **Answers are remembered.** A new book asks everyone again (switchable), and **Ask everyone again** does so without a new book. Operators aren't asked unless "Operators too" is on. In singleplayer and on LAN the host is never asked.
 - **Welcome items.** Switch on **Give items on accepting** and put items in the storage behind **Open the welcome items** (27 slots). Each player gets a copy of every stack once, the first time they accept; what doesn't fit drops at their feet.
 - **Reading again.** `/rules` shows the book at any time, and `/rules copy` gives a copy to keep (switchable).
-- **Commands.** Players: `/rules`, `/rules accept`, `/rules decline`, `/rules copy`. Operators: `/vpf rules` with `on`, `off`, `set`, `preview`, `ask`, `remove`, `items [on|off]`, `reset <player>` and `settings`.
+- **Commands.** Players: `/rules`, `/rules accept`, `/rules decline`, `/rules copy`. The same four work as `/vpf-rules`, a name no other mod uses; the book's own answers run that one, so another mod's `/rules` can't lock anybody out. Operators: `/vpf rules` with `on`, `off`, `set`, `preview`, `ask`, `remove`, `items [on|off]`, `reset <player>` and `settings`.
 - Nobody needs the mod on their side. The book opens in the game's lectern screen, so it has a "Take Book" button; that gives a copy once a player has accepted.
-- **Known gaps:** a player who waits on a minecart, a boat or an unsaddled animal is carried along with it, the server's idle kick applies to someone who neither turns a page nor chats for that long, and another mod's `/rules` command would clash with this one (the log and `/vpf rules` say so when it happens).
+- **Known gaps:** a player who waits on a minecart, a boat or an unsaddled animal is carried along with it, the server's idle kick applies to someone who neither turns a page nor chats for that long. Beside another mod with a `/rules` command, typing `/rules` may reach that mod; `/vpf-rules` always reaches this one, and the log and `/vpf rules` say when it matters.
 
 ## Settings
 
@@ -496,7 +496,9 @@ All Armored Elytra versions from 1.0.0 (Minecraft 1.21) to 1.16.0 (26.3) store t
 ## Credits and licenses
 
 This mod's code and art are MIT licensed (see `LICENSE`), the chalk part included: Vanilla Chalk carried an All Rights Reserved placeholder, which the author withdrew on 2026-12-09. Several features re-create projects by other authors, and the credit for those ideas stays with them.
-- **Idea only.** For features marked "idea only", no code or assets were copied or adapted: they were written from the public descriptions of the behavior.
+- **Idea only.** For features marked "idea only", no code or assets were copied or adapted. Most were written from the public descriptions of the behavior. Four had more read: Graves' public source was studied for its behavior and default options, Chalk's source and assets for how it behaves, Click Opener Continued through a written study of the mod, and Grind Enchantments for its default numbers.
+- **Default numbers.** Where the point of a feature is to behave like the original, its default numbers are the original's: the six costs of Grind Enchantments, the two speeds of Netherite Instamine, Graves' options, and Depillage's kill count and distances. All of them are settings you can change.
+- **Bundled library.** Protection fields and shops store their data with [SQLite JDBC](https://github.com/xerial/sqlite-jdbc) 3.53.1.0 (Apache-2.0, with parts under a BSD-style license), unmodified; its license texts are inside the bundled jar.
 - **Data.** Swift Flight's enchantment definition, tag entry and harness recipes are adapted from Jodek's MIT-licensed data, with the notice in `licenses/swift-flight-LICENSE.txt`.
 
 Authors and licenses were checked against Modrinth on 2026-10-12, and for Graves and Strong Leads on 2026-11-15. The machine-readable record is in [docs/provenance.json](docs/provenance.json).
@@ -510,7 +512,7 @@ Authors and licenses were checked against Modrinth on 2026-10-12, and for Graves
 | Netherite Instamine | [Netherite Instamine](https://modrinth.com/datapack/netherite-instamine), TheLokin ([source](https://github.com/TheLokin/mc-packs)) | MIT | behavior as audited 2026-10-12 | Native modifier instead of the datapack's commands |
 | No Enderman Grief | [No Enderman Grief](https://modrinth.com/datapack/no-enderman-grief), Jodek | MIT | behavior as audited 2026-10-12 | Native mixin instead of commands |
 | Swift Flight | [Swift Flight](https://modrinth.com/datapack/swift-flight), Jodek ([source](https://codeberg.org/jodeks-datapacks/Swift-Flight)) | MIT | 1.2.0 | Enchantment data and harness recipes adapted (MIT notice kept); speed switch, loot and the rest native |
-| Transfer Pet Owner | [Transfer Pet Owner](https://modrinth.com/datapack/transfer-pet-owner), Jodek | MIT | behavior as audited 2026-10-12 | Native |
+| Transfer Pet Owner | [Transfer Pet](https://modrinth.com/datapack/transfer-pet-owner) (formerly Transfer Pet Owner), Jodek | MIT | behavior as audited 2026-10-12 | Native |
 | Call Your Parrot / Nautilus / Horse / Happy Ghast / Dog / Cat | [Parrot](https://modrinth.com/datapack/call-your-parrot), [Nautilus](https://modrinth.com/datapack/call-your-nautilus), [Horse](https://modrinth.com/datapack/call-your-horse), [Happy Ghast](https://modrinth.com/datapack/call-your-happy-ghast), [Dog](https://modrinth.com/datapack/call-your-dog), [Cat](https://modrinth.com/datapack/call-your-cat), Jodek | MIT | behavior as audited 2026-10-12 | Native |
 | Trident All Weather Channeling | [Trident All Weather Channeling](https://modrinth.com/datapack/trident-all-weather-channeling), Jodek | MIT | behavior as audited 2026-10-12 | Native |
 | Graves | [Graves](https://modrinth.com/datapack/ly-graves), lullaby6 (Modrinth `lullaby`; [source](https://github.com/lullaby6/data-packs/tree/main/26.3/Graves)) | AGPL-3.0-or-later | datapack 3.0.1 for 26.3 (Modrinth, 2026-10-06), source studied at commit `ccea5be144` (2026-10-13) on 2026-11-15 | Idea only: behavior and default options; no code, functions, text or assets copied |
@@ -527,12 +529,12 @@ Authors and licenses were checked against Modrinth on 2026-10-12, and for Graves
 | Amethyst Curse Cleanser | Amethyst Curse Cleanser, THENATHE ([source](https://github.com/THENATHE/amethyst-curse-cleanser)) | MIT | 1.0.1+26.3 | The author's own code, carried over with an on/off switch |
 | Chalk | Vanilla Chalk, THENATHE, which reimplemented [Chalk](https://modrinth.com/mod/chalk) by mortuusars and DaFuqs (contributors MCLegoMan and Pintér Gábor; [source](https://github.com/DaFuqs/Chalk)) and the Chalk Colorful Addon by DaFuqs | Vanilla Chalk: MIT; Chalk and the addon: MIT | Vanilla Chalk 1.1.0+26.4; Chalk 3.2.0+26.3 | The author's own code, carried over with an on/off switch. Chalk's behavior was read from its source and assets; no code or artwork from Chalk or the addon is included. Their MIT notices are in `licenses/` |
 | Protection fields and shops | Vanilla Friendly Protection and Shop, THENATHE, after the behavior documentation of the PreciousStones Bukkit plugin | MIT | 0.5.3+26.3 | The author's own code, ported to 26.4 and carried over with two switches. PreciousStones publishes no license, so none of its code, text, artwork or configuration was copied. Architecture was also compared with the MIT-licensed Get Off My Lawn ReServed (Draylar, Patbox and contributors) |
-| Villager inventories | [VillagerViewer](https://modrinth.com/mod/villagerviewer), Quackster (Modrinth `PtolemaicQueen`) | GPL-3.0-or-later | public description, 2026-12 | Idea by Quackster. Idea only; no code, assets or layout |
+| Villager inventories | [Villager Inventory Viewer](https://modrinth.com/mod/villagerviewer) (formerly VillagerViewer), Quackster (Modrinth `PtolemaicQueen`) ([source](https://github.com/Quackster/VillagerViewer)) | AGPL-3.0-or-later on Modrinth; GPL v3 in its repository | public description, 2026-12 | Idea by Quackster. Idea only; no code, assets or layout |
 | Bulk trading | [Fast Trading](https://modrinth.com/mod/fast-trading), bendy1234, and before it SpeedTrading, ModsByLeo | MIT | public description, 2026-12 | Idea by bendy1234 and ModsByLeo. Idea only; no code |
 | Mob counts and per-player spawning | [Fabric per player spawns](https://modrinth.com/mod/fabric-per-player-spawns), vlad2305m (from LambdaCraft's version, a port of Paper's per-player mob spawning patch); the count settings from vlad2305m's Proper Mobcap Modifier | GPL-3.0-only; MIT | public descriptions, 2026-12 | Idea by vlad2305m. Idea only; no code |
 | Clearable outposts | [Depillage](https://modrinth.com/mod/depillage), pajic | MIT | public description, 2026-12 | Idea by pajic. Idea only; no code, and no import of that mod's progress |
 | Turtle Shell Box | [Turtle Totes](https://modrinth.com/datapack/turtle-totes), not-blue | CC-BY-NC-SA-4.0 | public description read 2026-12-29 | Idea only; own recipe, name, code and texture. The pack was not downloaded or opened |
-| Rule book | [Rulebook](https://modrinth.com/mod/rulebook), Libreh, after LilydevMC's Rules | LGPL-3.0-only | public description read 2026-12-29 | Idea only; no code. Writing the book in game and the welcome items are this mod's own |
+| Rule book | [Rulebook](https://modrinth.com/mod/rulebook), Libreh, after LilydevMC's [Rules](https://modrinth.com/mod/rules) | LGPL-3.0-only | public description read 2026-12-29 | Idea only; no code. Writing the book in game and the welcome items are this mod's own |
 | The pointer stays put, Openings count, Crafting stations from the inventory | [Click Opener Continued](https://modrinth.com/mod/click-opener-continued), Jong, forked from Hoid2's Click Opener | MIT | 1.0.6+26.3, studied 2026-12-29 | Idea only; written from a prose study, no code |
 
 **Other credits.**

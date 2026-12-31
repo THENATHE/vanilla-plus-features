@@ -55,7 +55,7 @@ public final class RuleBook {
     private static final int COPY_COOLDOWN_TICKS = 30 * TICKS_PER_SECOND;
     /** What a waiting player may still type. */
     private static final Set<String> ANSWER_COMMANDS =
-            Set.of("rules", RuleBookPages.ACCEPT_COMMAND, RuleBookPages.DECLINE_COMMAND);
+            Set.of("rules", "rules accept", "rules decline", RuleBookCommands.OWN_NAME, RuleBookPages.ACCEPT_COMMAND, RuleBookPages.DECLINE_COMMAND);
 
     /** One player who still has to answer. */
     private static final class Waiting {
@@ -86,8 +86,8 @@ public final class RuleBook {
         CommandRegistrationCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, AFTER_OTHER_MODS);
         CommandRegistrationCallback.EVENT.register(AFTER_OTHER_MODS, (dispatcher, registryAccess, environment) -> {
             if (RuleBookCommands.lookForSharedRules(dispatcher)) {
-                LOGGER.warn("Another mod has a /rules command too. The rule book's answers use /rules accept and /rules decline, "
-                        + "so check that players can still accept before switching the rule book on.");
+                LOGGER.warn("Another mod has a /rules command too. The rule book's own answers still work; "
+                        + "players who type /rules may get the other mod's, and can use /{} for this one.", RuleBookCommands.OWN_NAME);
             }
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -250,7 +250,7 @@ public final class RuleBook {
         if (!ServerConfig.get().ruleBookBlockCommands || !WAITING.containsKey(player.getUUID()) || ANSWER_COMMANDS.contains(command.trim())) {
             return true;
         }
-        player.sendSystemMessage(message("answer_first", "Please answer the rule book first: /rules opens it.").withStyle(ChatFormatting.RED));
+        player.sendSystemMessage(message("answer_first", "Please answer the rule book first: /vpf-rules opens it.").withStyle(ChatFormatting.RED));
         return false;
     }
 
@@ -438,7 +438,7 @@ public final class RuleBook {
                 : message("status", "The rule book is \"%s\" by %s. Pages: %s. Players who accepted: %s. Stacks of welcome items: %s.",
                         book.title().raw(), book.author(), book.pages().size(), data.acceptedCount(), data.welcomeItemCount());
         if (RuleBookCommands.rulesAreShared()) {
-            status.append(message("shared_command", " Another mod has a /rules command too: check that accepting still works."));
+            status.append(message("shared_command", " Another mod has a /rules command too. The book's answers still work; /vpf-rules is this mod's for certain."));
         }
         return status;
     }

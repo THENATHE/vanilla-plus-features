@@ -573,9 +573,13 @@ public final class PortableOpening {
 
     /**
      * Closes every opened item while the server can still give back what a station's grid or a cursor holds: players
-     * are saved before they are disconnected when the server stops.
+     * are saved before they are disconnected when the server stops. A server that failed while starting stops without
+     * ever having had a player list.
      */
     public static void closeAll(MinecraftServer server) {
+        if (server.getPlayerList() == null) {
+            return;
+        }
         server.getPlayerList().getPlayers().forEach(PortableOpening::closeNow);
     }
 

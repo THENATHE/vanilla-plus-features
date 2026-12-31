@@ -1,10 +1,10 @@
 {
   "mod": "vanilla_plus_features",
-  "version": "1.3.0+26.4",
-  "generated": "2026-12-08",
-  "author_records_checked_on": "2026-10-12",
+  "version": "1.4.1+26.4",
+  "generated": "2026-12-30",
+  "author_records_checked_on": "2026-10-12; source links, titles and licences rechecked 2026-12-30",
   "author_records_source": "https://api.modrinth.com/v2/project/{slug} and /team/{team}/members",
-  "note": "Original projects' licenses describe those projects; they do not relicense this mod's independently written code (MIT). Idea-only features copy no code or assets.",
+  "note": "Original projects' licenses describe those projects; they do not relicense this mod's independently written code (MIT). Idea-only features copy no code or assets. Where a default number equals the original project's, the relationship says so.",
   "features": [
     {
       "feature": "Drops into Shulker",
@@ -52,7 +52,7 @@
       ],
       "license": "GPL-3.0-or-later",
       "version_adopted": "behavior as audited 2026-10-12",
-      "relationship": "idea only; no code copied; cost formulas reimplemented with numeric settings"
+      "relationship": "idea only; no code copied; cost formulas reimplemented with numeric settings; the six default cost numbers equal the original's defaults"
     },
     {
       "feature": "Netherite Instamine",
@@ -64,7 +64,7 @@
       ],
       "license": "MIT",
       "version_adopted": "behavior as audited 2026-10-12",
-      "relationship": "native attribute modifier replacing the datapack's commands"
+      "relationship": "native attribute modifier replacing the datapack's commands; the two default speeds equal the datapack's"
     },
     {
       "feature": "No Enderman Grief",
@@ -92,7 +92,7 @@
     },
     {
       "feature": "Transfer Pet Owner",
-      "original_title": "Transfer Pet Owner",
+      "original_title": "Transfer Pet (formerly Transfer Pet Owner)",
       "modrinth": "https://modrinth.com/datapack/transfer-pet-owner",
       "source": "https://codeberg.org/jodeks-datapacks/Transfer-Pet-Owner",
       "creators": [
@@ -274,7 +274,7 @@
       "feature": "Time keeps passing",
       "original_title": "Unloaded Activity",
       "modrinth": "https://modrinth.com/mod/unloaded-activity",
-      "source": null,
+      "source": "https://github.com/KeMoonoDev/Unloaded-Activity",
       "creators": [
         "Moono (GitHub KeMoonoDev, formerly InZan17)"
       ],
@@ -298,7 +298,7 @@
       "feature": "Chalk",
       "original_title": "Chalk; Chalk Colorful Addon",
       "modrinth": "https://modrinth.com/mod/chalk",
-      "source": "https://github.com/DaFuqs/Chalk",
+      "source": "https://github.com/DaFuqs/Chalk; https://github.com/DaFuqs/Chalk-Multicolored-Addon",
       "creators": [
         "mortuusars",
         "DaFuqs"
@@ -323,7 +323,7 @@
       "feature": "Hopper modules",
       "original_title": "Hopper Gadgetry",
       "modrinth": "https://modrinth.com/mod/hopper-gadgetry",
-      "source": null,
+      "source": "https://github.com/Fuzss/hoppergadgetry",
       "creators": [
         "Fuzs"
       ],
@@ -335,7 +335,7 @@
       "feature": "More stonecutter recipes",
       "original_title": "OmniCut",
       "modrinth": "https://modrinth.com/datapack/omnicut-better-wood-stone-cutter",
-      "source": null,
+      "source": "https://github.com/MeeniMc/OmniCut",
       "creators": [
         "MeeniMC"
       ],
@@ -347,7 +347,7 @@
       "feature": "Fast leaf decay",
       "original_title": "Leaves Be Gone",
       "modrinth": "https://modrinth.com/mod/leaves-be-gone",
-      "source": null,
+      "source": "https://github.com/Fuzss/leavesbegone",
       "creators": [
         "Fuzs"
       ],
@@ -369,13 +369,13 @@
     },
     {
       "feature": "Villager inventories",
-      "original_title": "VillagerViewer",
+      "original_title": "Villager Inventory Viewer (formerly VillagerViewer)",
       "modrinth": "https://modrinth.com/mod/villagerviewer",
-      "source": null,
+      "source": "https://github.com/Quackster/VillagerViewer",
       "creators": [
         "Quackster (Modrinth: PtolemaicQueen)"
       ],
-      "license": "GPL-3.0-or-later",
+      "license": "AGPL-3.0-or-later in Modrinth's licence field; GPL v3 in the page text and the repository",
       "version_adopted": "public description as summarized in the 2026-12 rebuild specs",
       "relationship": "idea only; no code, assets or layout; the server screen is vanilla's one-row chest and the client screen is this mod's own layout"
     },
@@ -383,7 +383,7 @@
       "feature": "Bulk trading",
       "original_title": "Fast Trading; SpeedTrading",
       "modrinth": "https://modrinth.com/mod/fast-trading",
-      "source": null,
+      "source": "https://github.com/bendy1234/FastTrading; https://github.com/Leo40Git/SpeedTrading",
       "creators": [
         "bendy1234",
         "ModsByLeo"
@@ -396,7 +396,7 @@
       "feature": "Mob counts per category",
       "original_title": "Fabric per player spawns; Proper Mobcap Modifier",
       "modrinth": "https://modrinth.com/mod/fabric-per-player-spawns",
-      "source": null,
+      "source": "https://github.com/vlad2305m/fabric-per-player-spawns; https://github.com/vlad2305m/Proper-Mobcap-Modifier-Fabric",
       "creators": [
         "vlad2305m (from LambdaCraft's version, a port of Paper's per-player mob spawning patch)"
       ],
@@ -408,13 +408,13 @@
       "feature": "Clearable outposts",
       "original_title": "Depillage",
       "modrinth": "https://modrinth.com/mod/depillage",
-      "source": null,
+      "source": "https://github.com/pajicadvance/depillage",
       "creators": [
         "pajic (GitHub: pajicadvance)"
       ],
       "license": "MIT",
       "version_adopted": "public description as summarized in the 2026-12 rebuild specs",
-      "relationship": "idea only; no code; no import of that mod's progress"
+      "relationship": "idea only; no code; no import of that mod's progress; the default kill count and distances equal the original's"
     },
     {
       "feature": "Harder mobs",
@@ -456,7 +456,7 @@
       "feature": "Roomier advancements",
       "original_title": "Better Advancements",
       "modrinth": "https://modrinth.com/mod/better-advancements",
-      "source": null,
+      "source": "https://github.com/way2muchnoise/BetterAdvancements",
       "creators": [
         "way2muchnoise"
       ],
@@ -468,7 +468,7 @@
       "feature": "Compact bars",
       "original_title": "Overflowing Bars",
       "modrinth": "https://modrinth.com/mod/overflowing-bars",
-      "source": null,
+      "source": "https://github.com/Fuzss/overflowingbars",
       "creators": [
         "Fuzs",
         "LocusWay",
@@ -484,7 +484,7 @@
       "feature": "Riding keeps your bars",
       "original_title": "Leave My Bars Alone",
       "modrinth": "https://modrinth.com/mod/leave-my-bars-alone",
-      "source": null,
+      "source": "https://github.com/Fuzss/leavemybarsalone",
       "creators": [
         "Fuzs",
         "DouweKoopmans"
@@ -497,7 +497,7 @@
       "feature": "Roomier stonecutter",
       "original_title": "Stonecutting Upgrade",
       "modrinth": "https://modrinth.com/mod/stonecutting-upgrade",
-      "source": null,
+      "source": "https://github.com/Fuzss/stonecutting-upgrade",
       "creators": [
         "Fuzs",
         "weirdbrackets"
@@ -510,7 +510,7 @@
       "feature": "Riding through leaves",
       "original_title": "Leaf Me Alone",
       "modrinth": "https://modrinth.com/mod/leaf-me-alone",
-      "source": null,
+      "source": "https://github.com/NordAct/Leaf-Me-Alone",
       "creators": [
         "Nord_Act"
       ],
@@ -522,7 +522,7 @@
       "feature": "Turtle Shell Box",
       "original_title": "Turtle Totes",
       "modrinth": "https://modrinth.com/datapack/turtle-totes",
-      "source": null,
+      "source": "https://github.com/not-blue/turtle-totes",
       "creators": [
         "not-blue"
       ],
@@ -532,11 +532,12 @@
     },
     {
       "feature": "Rule book",
-      "original_title": "Rulebook",
+      "original_title": "Rulebook; Rules",
       "modrinth": "https://modrinth.com/mod/rulebook",
-      "source": "https://github.com/Libreh/Rulebook",
+      "source": "https://github.com/Libreh/Rulebook; https://github.com/Lilydev-by-jade/Rules",
       "creators": [
-        "Libreh"
+        "Libreh",
+        "LilydevMC"
       ],
       "license": "LGPL-3.0-only",
       "version_adopted": "concept only, 2026-12-29; the mod was not downloaded or opened",
@@ -546,7 +547,7 @@
       "feature": "The pointer stays put, Openings count, Crafting stations from the inventory",
       "original_title": "Click Opener Continued",
       "modrinth": "https://modrinth.com/mod/click-opener-continued",
-      "source": null,
+      "source": "https://github.com/JongWasTaken/ClickOpenerContinued",
       "creators": [
         "Jong",
         "Hoid2"
@@ -554,6 +555,19 @@
       "license": "MIT",
       "version_adopted": "1.0.6+26.3, studied 2026-12-29",
       "relationship": "idea only; written from a prose study, no code"
+    },
+    {
+      "feature": "Protection and shop storage",
+      "original_title": "SQLite JDBC (org.xerial:sqlite-jdbc)",
+      "modrinth": null,
+      "source": "https://github.com/xerial/sqlite-jdbc",
+      "creators": [
+        "Taro L. Saito and contributors",
+        "David Crawshaw"
+      ],
+      "license": "Apache-2.0; parts BSD-style (David Crawshaw, 2006)",
+      "version_adopted": "3.53.1.0",
+      "relationship": "bundled library, unmodified, with both licence texts inside its jar"
     }
   ]
 }

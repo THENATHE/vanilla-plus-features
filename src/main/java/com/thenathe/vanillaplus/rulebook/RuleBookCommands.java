@@ -27,10 +27,13 @@ import net.minecraft.server.players.NameAndId;
 
 /**
  * {@code /rules}, for every player while the feature is on: read the rules, answer them and take a copy.
+ * {@code /vpf-rules} does the same under a name no other mod uses, and is what the book's answers run.
  * {@code /vpf rules ...}, for operators (level 2) at any time, so everything the settings screen does also works
  * without the mod: store the book, open the welcome items, and see and change each setting.
  */
 final class RuleBookCommands {
+    /** The players' command under a name that is this mod's alone. */
+    static final String OWN_NAME = "vpf-rules";
     private static final String SETTING_PREFIX = "ruleBook";
     /** accept, decline and copy. */
     private static final int OWN_SUBCOMMANDS = 3;
@@ -55,12 +58,14 @@ final class RuleBookCommands {
         rulesWereTaken = dispatcher.getRoot().getChild("rules") != null;
         // Sent as open to everyone: for a command that seems to need permission, the client asks "are you sure?" when
         // it is clicked in the book.
-        dispatcher.register(Commands.literal("rules")
-                .requires(PermissionPredicates.custom(context -> ServerConfig.get().ruleBook, true))
-                .executes(READ)
-                .then(Commands.literal("accept").executes(ACCEPT))
-                .then(Commands.literal("decline").executes(DECLINE))
-                .then(request("copy", source -> RuleBook.giveCopy(source.getPlayerOrException()))));
+        for (String name : List.of("rules", OWN_NAME)) {
+            dispatcher.register(Commands.literal(name)
+                    .requires(PermissionPredicates.custom(context -> ServerConfig.get().ruleBook, true))
+                    .executes(READ)
+                    .then(Commands.literal("accept").executes(ACCEPT))
+                    .then(Commands.literal("decline").executes(DECLINE))
+                    .then(request("copy", source -> RuleBook.giveCopy(source.getPlayerOrException()))));
+        }
 
         dispatcher.register(Commands.literal("vpf").then(Commands.literal("rules")
                 .requires(FeatureSwitches.commandRequirement(() -> true, PermissionLevel.GAMEMASTERS))
@@ -92,7 +97,8 @@ final class RuleBookCommands {
 
     /**
      * Whether another mod added a /rules of its own to these commands after this one. Commands of one name are
-     * merged, so the answers on the book's last page may then run the other mod's commands and never reach this mod.
+     * merged, so a typed /rules may then run the other mod's commands and never reach this mod. The answers on the
+     * book's last page don't depend on it.
      */
     static boolean sharesRules(CommandDispatcher<CommandSourceStack> dispatcher) {
         CommandNode<CommandSourceStack> rules = dispatcher.getRoot().getChild("rules");

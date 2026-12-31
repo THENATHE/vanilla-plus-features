@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1+26.4 (2026-12-30)
+
+- **Rule book: the answers can't be taken over.** The book's "I accept" and "I decline" now run `/vpf-rules accept` and `/vpf-rules decline`, a name no other mod uses. Beside another mod with a `/rules` command, players could be locked out before. `/rules` works as it did; `/vpf-rules` does the same four things.
+- **A server that fails to start no longer adds a second error.** When the server stopped before it had finished starting, for example because its port was taken, the mod threw an error of its own on the way out.
+
 ## 1.4.0+26.4 (2026-12-29)
 
 The Turtle Shell Box, a rule book for servers, and crafting stations from the inventory.

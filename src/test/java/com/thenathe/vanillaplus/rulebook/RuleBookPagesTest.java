@@ -65,7 +65,7 @@ class RuleBookPagesTest {
                 commands.add(part.getString() + " " + command);
             }
         }
-        assertEquals(List.of("Yes! /rules accept", "I decline /rules decline"), commands);
+        assertEquals(List.of("Yes! /vpf-rules accept", "I decline /vpf-rules decline"), commands);
     }
 
     @Test

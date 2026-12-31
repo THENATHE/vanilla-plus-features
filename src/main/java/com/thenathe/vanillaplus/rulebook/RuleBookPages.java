@@ -19,8 +19,9 @@ import net.minecraft.world.item.component.WrittenBookContent;
 
 /** Turns a held book into the rule book, and the rule book into the ones players read and take. */
 final class RuleBookPages {
-    static final String ACCEPT_COMMAND = "rules accept";
-    static final String DECLINE_COMMAND = "rules decline";
+    // The book's answers use this mod's own command name: another mod's /rules can't get in their way.
+    static final String ACCEPT_COMMAND = RuleBookCommands.OWN_NAME + " accept";
+    static final String DECLINE_COMMAND = RuleBookCommands.OWN_NAME + " decline";
     /** The mark on copies, inside the item's custom data. */
     static final String COPY_KEY = "vanilla_plus_features:rule_book_copy";
     /** Vanilla's crafting copies originals and first copies, so a "copy of a copy" can't be multiplied. */
